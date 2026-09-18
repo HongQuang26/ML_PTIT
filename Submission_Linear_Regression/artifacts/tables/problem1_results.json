@@ -1,0 +1,48 @@
+{
+  "dataset": {
+    "rows": 241600,
+    "features": 14,
+    "target": "log1p(mean runtime in milliseconds)",
+    "train_rows": 169120,
+    "validation_rows": 36240,
+    "test_rows": 36240,
+    "median_repeated_run_cv": 0.0021467393472249384
+  },
+  "scaling": {
+    "raw_hessian_condition_number": 579875.2915843247,
+    "scaled_hessian_condition_number": 2.883960184178594,
+    "raw_safe_learning_rate": 4.6104085019236406e-05,
+    "selected_scaled_learning_rate": 0.34986632877209717
+  },
+  "gradient_descent_test": {
+    "log_scale": {
+      "rmse": 0.7411288942524297,
+      "mae": 0.5941328646538331,
+      "r2": 0.5570941825734673
+    },
+    "original_scale": {
+      "rmse_ms": 283.14509600274016,
+      "mae_ms": 114.54869330416685,
+      "median_ae_ms": 44.11208697027354
+    },
+    "fit_seconds": 0.4491473030002453,
+    "epochs": 52
+  },
+  "least_squares_test": {
+    "log_scale": {
+      "rmse": 0.7411288942523563,
+      "mae": 0.5941328646521776,
+      "r2": 0.5570941825735551
+    },
+    "original_scale": {
+      "rmse_ms": 283.1450959986001,
+      "mae_ms": 114.54869330277067,
+      "median_ae_ms": 44.11208696909182
+    },
+    "fit_seconds": 0.06099919999996928
+  },
+  "comparison": {
+    "relative_parameter_difference": 1.1682351309606059e-11,
+    "prediction_rmse_difference": 3.946310262261957e-11
+  }
+}
