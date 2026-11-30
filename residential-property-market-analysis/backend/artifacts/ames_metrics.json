@@ -1,0 +1,71 @@
+{
+  "rmse": 33038.91382579811,
+  "mae": 21114.723562819967,
+  "r2": 0.8638523817062378,
+  "model": "XGBoost",
+  "rows": 2930,
+  "fit_rows": 1875,
+  "calibration_rows": 469,
+  "test_rows": 586,
+  "interval_radius": 58938.15625,
+  "coverage": 0.9368600682593856,
+  "median_price": 160000.0,
+  "year_min": 2006,
+  "year_max": 2010,
+  "locations": [
+    "Bloomington_Heights",
+    "Blueste",
+    "Briardale",
+    "Brookside",
+    "Clear_Creek",
+    "College_Creek",
+    "Crawford",
+    "Edwards",
+    "Gilbert",
+    "Green_Hills",
+    "Greens",
+    "Iowa_DOT_and_Rail_Road",
+    "Landmark",
+    "Meadow_Village",
+    "Mitchell",
+    "North_Ames",
+    "Northpark_Villa",
+    "Northridge",
+    "Northridge_Heights",
+    "Northwest_Ames",
+    "Old_Town",
+    "Sawyer",
+    "Sawyer_West",
+    "Somerset",
+    "South_and_West_of_Iowa_State_University",
+    "Stone_Brook",
+    "Timberland",
+    "Veenker"
+  ],
+  "ranges": {
+    "living_area": [
+      672.0,
+      2787.7799999999997
+    ],
+    "lot_area": [
+      1680.0,
+      31385.199999999997
+    ],
+    "bedrooms": [
+      1.0,
+      5.0
+    ],
+    "bathrooms": [
+      1.0,
+      3.0
+    ],
+    "year_built": [
+      1900.0,
+      2008.0
+    ],
+    "sale_year": [
+      2006.0,
+      2010.0
+    ]
+  }
+}
