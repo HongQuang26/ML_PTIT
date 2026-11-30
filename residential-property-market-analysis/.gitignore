@@ -1,0 +1,5 @@
+data_lake/
+__pycache__/
+*.py[cod]
+.venv/
+pipeline/airflow/.env

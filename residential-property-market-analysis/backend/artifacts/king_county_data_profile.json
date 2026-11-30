@@ -1,0 +1,24 @@
+{
+  "rows": 21613,
+  "missing_features": {
+    "living_area": 0,
+    "lot_area": 0,
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "year_built": 0,
+    "sale_year": 0,
+    "location": 0
+  },
+  "missing_targets": 0,
+  "nonpositive_prices": 0,
+  "built_after_sale": 12,
+  "repeated_group_rows": 177,
+  "zero_bedrooms": 13,
+  "price_quantiles": {
+    "0.0": 75000.0,
+    "0.25": 321950.0,
+    "0.5": 450000.0,
+    "0.75": 645000.0,
+    "1.0": 7700000.0
+  }
+}
