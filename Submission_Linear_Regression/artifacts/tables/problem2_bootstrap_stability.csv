@@ -1,4 +1,0 @@
-representation,family,selected_alpha,bootstrap_repetitions,mean_coefficient_sd,mean_validation_prediction_sd
-fourier_k6,OLS,0.0,10,1.6477601739390244,4.485737975300606
-fourier_k6,Ridge,0.1,10,1.5426619016575407,4.386788295745519
-fourier_k6,LASSO,0.01,10,1.2735822315482512,4.062594011550484
