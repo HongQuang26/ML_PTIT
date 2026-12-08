@@ -8,8 +8,8 @@
 - Học phần / lớp: .............................................................
 - Giảng viên hướng dẫn: ...................................................
 - Sinh viên thực hiện / mã sinh viên:
-  - Nguyễn Trọng Nam Khánh - B23DCCE052
   - Nguyễn Hồng Quang - B23DCVT361
+  - Nguyễn Trọng Nam Khánh - B23DCCE052
   - Vũ Dũng - B23DCVT110
 - Thời gian hoàn thành: ....................................................
 
@@ -38,6 +38,29 @@ Phân tích theo giá thực cho thấy một giới hạn quan trọng: trong n
 9. Hạn chế, hướng phát triển và kết luận
 10. Tài liệu tham khảo
 11. Danh mục mã nguồn và phụ lục
+
+<!-- report-figure-list-start -->
+
+## Danh mục hình
+
+- Hình 2.1. Pipeline tiền xử lý và dự đoán
+- Hình 2.2. Minh họa khoảng dự đoán conformal 90%
+- Hình 3.1. Phân bố giá bán và biến đổi log của mục tiêu
+- Hình 3.2. Tương quan giữa các đặc trưng số và giá bán
+- Hình 3.3. Thị trường nhà ở theo năm giao dịch
+- Hình 4.1. Quy trình nghiên cứu và đánh giá mô hình
+- Hình 4.2. Chia dữ liệu và kiểm định chéo theo nhóm
+- Hình 5.1. Kiến trúc hệ thống phân tích và dự đoán
+- Hình 5.2. DAG Airflow và các tầng dữ liệu
+- Hình 6.1. So sánh mô hình bằng cross-validation
+- Hình 6.2. Kết quả của XGBoost trên tập kiểm thử
+- Hình 6.3. Giá dự đoán so với giá giao dịch thực tế
+- Hình 6.4. Thiết kế đánh giá thăm dò theo thời gian
+- Hình 7.1. Chẩn đoán phân bố và xu hướng sai số
+- Hình 7.2. Sai số và độ bao phủ theo phân khúc giá
+- Hình 7.3. Tầm quan trọng đặc trưng theo phép hoán vị
+
+<!-- report-figure-list-end -->
 
 ---
 
@@ -101,6 +124,16 @@ Giá nhà thường lệch phải: số ít căn rất đắt kéo dài đuôi p
 $$\text{house\_age}=\max(\text{sale\_year}-\text{year\_built},0).$$
 
 Một số dòng có năm xây sau năm bán; code giữ dòng đó và cắt tuổi về 0 thay vì suy đoán nguyên nhân. Tại API, đầu vào mới bị từ chối nếu năm xây lớn hơn năm giao dịch.
+
+<!-- report-figure-start:03 -->
+
+![Hình 2.1. Pipeline tiền xử lý và dự đoán](hinh-minh-hoa/png/03_pipeline_tien_xu_ly.png)
+
+**Hình 2.1. Pipeline tạo tuổi nhà, xử lý biến số và khu vực, biến đổi mục tiêu và dự đoán.**
+
+*Lưu ý diễn giải: API vẫn kiểm tra khu vực thuộc danh sách đã biết, dù bộ mã hóa hỗ trợ giá trị chưa gặp.*
+
+<!-- report-figure-end:03 -->
 
 ## 2.3. Các thuật toán hồi quy được so sánh
 
@@ -170,6 +203,16 @@ Sắp xếp $n_{cal}$ residual và chọn phần tử có thứ hạng $k=\lceil
 
 Dưới giả định các điểm hiệu chỉnh và điểm mới trao đổi được, split conformal có kết quả lý thuyết về độ bao phủ biên; điều đó không tự bảo đảm 90% cho từng cá thể, từng phân khúc hay thị trường có phân bố thay đổi [5]. Giao dịch cùng căn có thể phụ thuộc, dữ liệu lại thay đổi theo thời gian và địa lý; tách nhóm không tự chứng minh giả định trao đổi ở mức từng dòng. Dự án vì vậy công bố độ bao phủ **quan sát** thay vì tuyên bố bảo đảm cho ứng dụng thực tế.
 
+<!-- report-figure-start:15 -->
+
+![Hình 2.2. Minh họa khoảng dự đoán conformal 90%](hinh-minh-hoa/png/15_khoang_du_doan_conformal.png)
+
+**Hình 2.2. Khoảng dự đoán cố định theo USD trên các mẫu minh họa trải đều theo giá thực tế.**
+
+*Lưu ý diễn giải: Mẫu minh họa được chọn theo thứ hạng giá, không đại diện ngẫu nhiên; không tính độ bao phủ từ 64 mẫu này.*
+
+<!-- report-figure-end:15 -->
+
 ## 2.7. Permutation importance
 
 Permutation importance đo sự phụ thuộc của mô hình vào một đặc trưng: hoán vị giá trị của đặc trưng đó trên tập đánh giá, sau đó tính mức suy giảm chất lượng. Ở đây thước đo là mức tăng MAE, tối đa 500 mẫu test, hoán vị 5 lần với seed 42. Đặc trưng tương quan có thể chia sẻ thông tin; giá trị importance phụ thuộc mô hình và dữ liệu đánh giá. Nó không chứng minh một thay đổi đặc trưng sẽ gây ra thay đổi giá [7].
@@ -186,6 +229,16 @@ Permutation importance đo sự phụ thuộc của mô hình vào một đặc 
 Ames được nghiên cứu bởi De Cock [1]; tệp CSV dự án khớp SHA-256 với bản [Rdatasets / modeldata](https://vincentarelbundock.github.io/Rdatasets/csv/modeldata/ames.csv). King County có mô tả tại [Center for Spatial Data Science, University of Chicago](https://geodacenter.github.io/data-and-lab/KingCounty-HouseSales2015/) [2]; tệp dự án khớp SHA-256 với [bản CSV được tham chiếu trong dự án](https://raw.githubusercontent.com/jmatth11/King-County-House-Data-Set/master/kc_house_data.csv). Checksum chỉ giúp xác định tệp, không tự chứng minh giấy phép hay quyền tái phân phối. Cần xác minh điều kiện sử dụng của từng bản nguồn trước khi phân phối lại dữ liệu.
 
 Giá trong hai tập không được quy đổi lạm phát hay tỷ giá về hiện tại. Thời gian của King County chỉ bao phủ một phần hai năm 2014 và 2015; số lượng theo năm không đại diện toàn bộ giao dịch cả năm.
+
+<!-- report-figure-start:06 -->
+
+![Hình 3.1. Phân bố giá bán và biến đổi log của mục tiêu](hinh-minh-hoa/png/06_phan_bo_gia_ban.png)
+
+**Hình 3.1. Phân bố giá bán trước và sau biến đổi log1p ở hai thị trường.**
+
+*Lưu ý diễn giải: Hàng trên dùng trục tung log để nhìn thấy cả các đuôi hiếm; dữ liệu không bị cắt theo phân vị.*
+
+<!-- report-figure-end:06 -->
 
 ## 3.2. Kiểm tra tính toàn vẹn
 
@@ -214,6 +267,16 @@ Hash giúp phát hiện tệp thay đổi so với snapshot đã ghi. Khi nguồ
 
 1 ft² xấp xỉ 0,093 m². Cần giữ đúng định nghĩa của từng nguồn: số phòng tắm ở hai tập không hoàn toàn tương đương. Bài làm chỉ chọn một tập đặc trưng để giao diện có thể nhập; không sử dụng tất cả biến mà dữ liệu gốc có thể cung cấp.
 
+<!-- report-figure-start:07 -->
+
+![Hình 3.2. Tương quan giữa các đặc trưng số và giá bán](hinh-minh-hoa/png/07_tuong_quan_dac_trung.png)
+
+**Hình 3.2. Ma trận tương quan hạng Spearman giữa đặc trưng số, tuổi nhà và giá bán.**
+
+*Lưu ý diễn giải: Tương quan không thể hiện quan hệ nhân quả; tuổi nhà được tạo bằng max(năm bán - năm xây, 0).*
+
+<!-- report-figure-end:07 -->
+
 ## 3.4. Chất lượng và các bản ghi bất thường
 
 | Đặc điểm | Ames | King County |
@@ -240,6 +303,16 @@ Các giá trị bất thường không tự động chứng minh dữ liệu sai
 
 Trung vị theo năm mô tả các căn xuất hiện trong mẫu năm đó. Mức thay đổi có thể do thành phần nhà được bán khác nhau; không thể xem trực tiếp đây là chỉ số tăng giá đã điều chỉnh hay quan hệ nhân quả.
 
+<!-- report-figure-start:08 -->
+
+![Hình 3.3. Thị trường nhà ở theo năm giao dịch](hinh-minh-hoa/png/08_thi_truong_theo_nam.png)
+
+**Hình 3.3. Số giao dịch, giá trung vị và giá trung bình theo năm của hai thị trường.**
+
+*Lưu ý diễn giải: Không suy ra chỉ số tăng giá từ các trung vị này; số giao dịch King County không đại diện trọn năm.*
+
+<!-- report-figure-end:08 -->
+
 # 4. Phương pháp và thiết kế thí nghiệm
 
 ## 4.1. Quy trình tổng quát
@@ -264,6 +337,16 @@ Lưu joblib + metrics → API → web demo
 
 Tất cả thống kê tiền xử lý được học trong từng fold hoặc từ tập fit cuối. Test chỉ được dùng để báo cáo, phân tích lỗi và permutation importance sau khi chọn mô hình. Dữ liệu hiệu chỉnh không được dùng để chọn mô hình hay fit lại mô hình cuối.
 
+<!-- report-figure-start:01 -->
+
+![Hình 4.1. Quy trình nghiên cứu và đánh giá mô hình](hinh-minh-hoa/png/01_quy_trinh_nghien_cuu.png)
+
+**Hình 4.1. Quy trình từ dữ liệu lịch sử đến mô hình và ứng dụng dự đoán.**
+
+*Lưu ý diễn giải: Test được dùng chẩn đoán sau lựa chọn; các vòng phát triển tiếp theo cần tập test mới.*
+
+<!-- report-figure-end:01 -->
+
 ## 4.2. Chia mẫu thực tế
 
 | Bộ | Fit | Calibration | Test | Tổng |
@@ -272,6 +355,16 @@ Tất cả thống kê tiền xử lý được học trong từng fold hoặc t
 | King County | 13.821 | 3.468 | 4.324 | 21.613 |
 
 Seed tách development/test là 42; seed tách fit/calibration là 43. Ở King County, tách theo ID căn nhà; các nhóm không giao giữa các tập. Ở Ames không có ID phù hợp trong tệp hiện dùng. Chi tiết và kiểm thử nằm trong `train.py` và `test_project.py`.
+
+<!-- report-figure-start:02 -->
+
+![Hình 4.2. Chia dữ liệu và kiểm định chéo theo nhóm](hinh-minh-hoa/png/02_chia_du_lieu_groupkfold.png)
+
+**Hình 4.2. Số dòng ở ba tập dữ liệu và nguyên lý GroupKFold 5 fold trên tập fit.**
+
+*Lưu ý diễn giải: Ames không có ID nhà phù hợp, nên cách chia này chưa loại trừ hoàn toàn giao dịch lặp.*
+
+<!-- report-figure-end:02 -->
 
 ## 4.3. Thiết kế so sánh và tránh sai lệch lựa chọn
 
@@ -308,7 +401,27 @@ flowchart LR
 
 **Backend** dùng FastAPI và model joblib; bản triển khai hiện tại chạy độc lập trên Vercel. Frontend Sites gọi backend qua địa chỉ cấu hình trong `frontend/public/config.js`. Backend kiểm tra đầu vào, nạp metadata/model với cache, tính dự đoán và trả kết quả JSON. Bản backend Docker/Hugging Face trong thư mục `backend/` là lựa chọn triển khai khác, không phải khẳng định backend hiện tại đang chạy trên Hugging Face.
 
+<!-- report-figure-start:04 -->
+
+![Hình 5.1. Kiến trúc hệ thống phân tích và dự đoán](hinh-minh-hoa/png/04_kien_truc_he_thong.png)
+
+**Hình 5.1. Kiến trúc logic và các cổng được sử dụng khi chạy ứng dụng cục bộ.**
+
+*Lưu ý diễn giải: Địa chỉ trong hình là cấu hình local đã chạy; hình không khẳng định trạng thái các bản triển khai trên cloud.*
+
+<!-- report-figure-end:04 -->
+
 **Pipeline dữ liệu cục bộ** dùng Airflow, PostgreSQL, Parquet và DuckDB. Các bước trong DAG cho Ames và King County gồm `check → ingest → process → quality → train → warehouse`. Bản hiện tại đọc hai snapshot CSV cục bộ đã ghim checksum, **không tự cào hay phát hiện dữ liệu mới**. Theo cấu hình, DAG chạy lúc 00:00 thứ Hai giờ Việt Nam khi Docker Desktop và máy đang hoạt động; `catchup=False`. Model được pipeline tạo nằm trong data lake, không tự thay model API. Hai thị trường đã được kiểm tra từng stage cục bộ; sau thay đổi phạm vi mới, chưa xác minh lại toàn bộ DAG end-to-end trong Airflow khi Docker tắt.
+
+<!-- report-figure-start:05 -->
+
+![Hình 5.2. DAG Airflow và các tầng dữ liệu](hinh-minh-hoa/png/05_airflow_data_lake.png)
+
+**Hình 5.2. Sáu stage xử lý dữ liệu và huấn luyện được định nghĩa trong DAG Airflow.**
+
+*Lưu ý diễn giải: Sơ đồ mô tả thiết kế từ mã nguồn; chưa xác minh toàn bộ DAG Airflow trong phiên này.*
+
+<!-- report-figure-end:05 -->
 
 ## 5.2. Luồng xử lý yêu cầu dự đoán
 
@@ -387,6 +500,16 @@ Bảng dưới làm tròn đến USD; RMSE được trung bình qua 5 fold trên
 
 XGBoost depth 4 có RMSE CV thấp nhất trong các ứng viên đã thử, thấp hơn baseline khoảng 61,9% ở Ames và 49,0% ở King County. Đây là so sánh trong tập và cấu hình đã nêu, không khẳng định XGBoost luôn tốt nhất với mọi tập dữ liệu.
 
+<!-- report-figure-start:09 -->
+
+![Hình 6.1. So sánh mô hình bằng cross-validation](hinh-minh-hoa/png/09_so_sanh_mo_hinh_cv.png)
+
+**Hình 6.1. So sánh RMSE CV của năm cấu hình; XGBoost được chọn ở cả hai thị trường.**
+
+*Lưu ý diễn giải: Thanh sai số biểu thị độ lệch chuẩn giữa fold, không phải khoảng tin cậy; hai panel có thang riêng.*
+
+<!-- report-figure-end:09 -->
+
 ## 6.2. Kết quả trên tập kiểm thử
 
 | Chỉ số | Ames | King County |
@@ -400,6 +523,26 @@ XGBoost depth 4 có RMSE CV thấp nhất trong các ứng viên đã thử, th�
 
 MAE cho biết độ lệch tuyệt đối trung bình theo USD, không có nghĩa mọi ngôi nhà đều sai đúng bằng số đó. R² của hai thị trường được tính trên hai tập test khác nhau; mức độ khó, phân bố giá và khoảng thời gian khác nhau, nên không diễn giải sự chênh lệch như một thí nghiệm kiểm soát.
 
+<!-- report-figure-start:10 -->
+
+![Hình 6.2. Kết quả của XGBoost trên tập kiểm thử](hinh-minh-hoa/png/10_chi_so_tap_kiem_thu.png)
+
+**Hình 6.2. MAE, RMSE và R² kiểm thử của mô hình XGBoost được chọn.**
+
+*Lưu ý diễn giải: Sai số tuyệt đối giữa thị trường chịu ảnh hưởng thang giá; hình không chứng minh mô hình này tốt hơn thị trường kia.*
+
+<!-- report-figure-end:10 -->
+
+<!-- report-figure-start:11 -->
+
+![Hình 6.3. Giá dự đoán so với giá giao dịch thực tế](hinh-minh-hoa/png/11_gia_du_doan_va_thuc_te.png)
+
+**Hình 6.3. Giá thực tế và giá dự đoán trên toàn bộ tập kiểm thử; đường chéo biểu thị dự đoán chính xác.**
+
+*Lưu ý diễn giải: Điểm dưới đường chéo là dự đoán thấp; log chỉ dùng để hiển thị, chỉ số vẫn tính trên USD.*
+
+<!-- report-figure-end:11 -->
+
 ## 6.3. Kiểm tra thăm dò theo thời gian
 
 | Thị trường | Train trước năm cuối | Test năm cuối | MAE | RMSE | R² |
@@ -408,6 +551,16 @@ MAE cho biết độ lệch tuyệt đối trung bình theo USD, không có ngh�
 | King County, test 2015 | 14.497 | 6.980 | 109.086 USD | 194.089 USD | 0,714 |
 
 King County loại 136 dòng lịch sử có ID xuất hiện trong test theo thời gian; Ames loại 0 dòng theo nhóm được sử dụng. Thí nghiệm này đã dùng lại dữ liệu và cấu hình từng được xem xét; kết quả mang tính thăm dò, không thay thế đánh giá trên dữ liệu mới độc lập.
+
+<!-- report-figure-start:16 -->
+
+![Hình 6.4. Thiết kế đánh giá thăm dò theo thời gian](hinh-minh-hoa/png/16_danh_gia_theo_thoi_gian.png)
+
+**Hình 6.4. Thiết kế và kết quả thí nghiệm thăm dò: huấn luyện trên quá khứ, kiểm tra năm cuối.**
+
+*Lưu ý diễn giải: Đây là dữ liệu đã dùng trong nghiên cứu, không phải tập kiểm thử ngoài độc lập; không so trực tiếp với điểm chia nhóm.*
+
+<!-- report-figure-end:16 -->
 
 # 7. Phân tích lỗi và đánh giá mô hình
 
@@ -430,6 +583,26 @@ Sau khi dự đoán test, giá thực được chia thành bốn nhóm bằng `p
 
 Nhóm được xác định bằng giá thực, vì thế không thể áp trực tiếp nhãn nhóm đó cho một căn chưa biết giá lúc sử dụng. Do có các giá trị bằng nhau tại ranh giới, số lượng mỗi nhóm không nhất thiết đúng 25% tuyệt đối. Bao phủ theo nhóm không có bảo đảm lý thuyết 90%; con số bảng là quan sát trên test.
 
+<!-- report-figure-start:12 -->
+
+![Hình 7.1. Chẩn đoán phân bố và xu hướng sai số](hinh-minh-hoa/png/12_chan_doan_sai_so.png)
+
+**Hình 7.1. Phân bố sai số và quan hệ giữa sai số với giá thực tế trên tập kiểm thử.**
+
+*Lưu ý diễn giải: Giữ toàn bộ sai số, kể cả ngoại lệ; hàng trên dùng trục tung log để hiển thị đuôi phân bố.*
+
+<!-- report-figure-end:12 -->
+
+<!-- report-figure-start:14 -->
+
+![Hình 7.2. Sai số và độ bao phủ theo phân khúc giá](hinh-minh-hoa/png/14_sai_so_va_bao_phu_phan_khuc.png)
+
+**Hình 7.2. MAE, sai lệch trung bình và độ bao phủ conformal ở bốn phân khúc giá thực tế.**
+
+*Lưu ý diễn giải: Split conformal không bảo đảm độ bao phủ 90% cho từng phân khúc; e = dự đoán - thực tế.*
+
+<!-- report-figure-end:14 -->
+
 ## 7.2. Tầm quan trọng đặc trưng
 
 | Thị trường | Ba đặc trưng đứng đầu theo tăng MAE khi hoán vị |
@@ -438,6 +611,16 @@ Nhóm được xác định bằng giá thực, vì thế không thể áp trự
 | King County | Diện tích sử dụng, ZIP, diện tích đất |
 
 Kết quả phù hợp với việc diện tích và địa điểm chứa thông tin dự đoán trong các tập này. Tuy nhiên, permutation importance không xác nhận việc tăng diện tích sẽ gây ra mức tăng giá tương ứng; các biến có thể tương quan và ảnh hưởng lẫn nhau.
+
+<!-- report-figure-start:13 -->
+
+![Hình 7.3. Tầm quan trọng đặc trưng theo phép hoán vị](hinh-minh-hoa/png/13_tam_quan_trong_dac_trung.png)
+
+**Hình 7.3. Permutation importance đo bằng mức tăng MAE, kèm độ lệch chuẩn qua các lần hoán vị.**
+
+*Lưu ý diễn giải: Đặc trưng tương quan có thể chia sẻ thông tin; không suy ra mức tăng giá khi thay đổi riêng một đặc trưng.*
+
+<!-- report-figure-end:13 -->
 
 ## 7.3. Các giới hạn chính
 

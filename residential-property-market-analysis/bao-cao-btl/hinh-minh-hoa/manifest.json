@@ -1,0 +1,180 @@
+{
+  "figures": [
+    {
+      "number": 1,
+      "stem": "01_quy_trinh_nghien_cuu",
+      "title": "Quy trình nghiên cứu và đánh giá mô hình",
+      "section": "4.1",
+      "caption": "Hình 4.1. Quy trình từ dữ liệu lịch sử đến mô hình và ứng dụng dự đoán.",
+      "note": "Test được dùng chẩn đoán sau lựa chọn; các vòng phát triển tiếp theo cần tập test mới.",
+      "essential": true,
+      "report_number": "4.1",
+      "image": "hinh-minh-hoa/png/01_quy_trinh_nghien_cuu.png"
+    },
+    {
+      "number": 2,
+      "stem": "02_chia_du_lieu_groupkfold",
+      "title": "Chia dữ liệu và kiểm định chéo theo nhóm",
+      "section": "4.2",
+      "caption": "Hình 4.2. Số dòng ở ba tập dữ liệu và nguyên lý GroupKFold 5 fold trên tập fit.",
+      "note": "Ames không có ID nhà phù hợp, nên cách chia này chưa loại trừ hoàn toàn giao dịch lặp.",
+      "essential": true,
+      "report_number": "4.2",
+      "image": "hinh-minh-hoa/png/02_chia_du_lieu_groupkfold.png"
+    },
+    {
+      "number": 3,
+      "stem": "03_pipeline_tien_xu_ly",
+      "title": "Pipeline tiền xử lý và dự đoán",
+      "section": "2.2 / 4.3",
+      "caption": "Hình 2.1. Pipeline tạo tuổi nhà, xử lý biến số và khu vực, biến đổi mục tiêu và dự đoán.",
+      "note": "API vẫn kiểm tra khu vực thuộc danh sách đã biết, dù bộ mã hóa hỗ trợ giá trị chưa gặp.",
+      "essential": true,
+      "report_number": "2.1",
+      "image": "hinh-minh-hoa/png/03_pipeline_tien_xu_ly.png"
+    },
+    {
+      "number": 4,
+      "stem": "04_kien_truc_he_thong",
+      "title": "Kiến trúc hệ thống phân tích và dự đoán",
+      "section": "5.1",
+      "caption": "Hình 5.1. Kiến trúc logic và các cổng được sử dụng khi chạy ứng dụng cục bộ.",
+      "note": "Địa chỉ trong hình là cấu hình local đã chạy; hình không khẳng định trạng thái các bản triển khai trên cloud.",
+      "essential": true,
+      "report_number": "5.1",
+      "image": "hinh-minh-hoa/png/04_kien_truc_he_thong.png"
+    },
+    {
+      "number": 5,
+      "stem": "05_airflow_data_lake",
+      "title": "DAG Airflow và các tầng dữ liệu",
+      "section": "5.1 / 8",
+      "caption": "Hình 5.2. Sáu stage xử lý dữ liệu và huấn luyện được định nghĩa trong DAG Airflow.",
+      "note": "Sơ đồ mô tả thiết kế từ mã nguồn; chưa xác minh toàn bộ DAG Airflow trong phiên này.",
+      "essential": false,
+      "report_number": "5.2",
+      "image": "hinh-minh-hoa/png/05_airflow_data_lake.png"
+    },
+    {
+      "number": 6,
+      "stem": "06_phan_bo_gia_ban",
+      "title": "Phân bố giá bán và biến đổi log của mục tiêu",
+      "section": "3 / 2.2.3",
+      "caption": "Hình 3.1. Phân bố giá bán trước và sau biến đổi log1p ở hai thị trường.",
+      "note": "Hàng trên dùng trục tung log để nhìn thấy cả các đuôi hiếm; dữ liệu không bị cắt theo phân vị.",
+      "essential": true,
+      "report_number": "3.1",
+      "image": "hinh-minh-hoa/png/06_phan_bo_gia_ban.png"
+    },
+    {
+      "number": 7,
+      "stem": "07_tuong_quan_dac_trung",
+      "title": "Tương quan giữa các đặc trưng số và giá bán",
+      "section": "3 / 7.2",
+      "caption": "Hình 3.2. Ma trận tương quan hạng Spearman giữa đặc trưng số, tuổi nhà và giá bán.",
+      "note": "Tương quan không thể hiện quan hệ nhân quả; tuổi nhà được tạo bằng max(năm bán - năm xây, 0).",
+      "essential": false,
+      "report_number": "3.2",
+      "image": "hinh-minh-hoa/png/07_tuong_quan_dac_trung.png"
+    },
+    {
+      "number": 8,
+      "stem": "08_thi_truong_theo_nam",
+      "title": "Thị trường nhà ở theo năm giao dịch",
+      "section": "3.5",
+      "caption": "Hình 3.3. Số giao dịch, giá trung vị và giá trung bình theo năm của hai thị trường.",
+      "note": "Không suy ra chỉ số tăng giá từ các trung vị này; số giao dịch King County không đại diện trọn năm.",
+      "essential": true,
+      "report_number": "3.3",
+      "image": "hinh-minh-hoa/png/08_thi_truong_theo_nam.png"
+    },
+    {
+      "number": 9,
+      "stem": "09_so_sanh_mo_hinh_cv",
+      "title": "So sánh mô hình bằng cross-validation",
+      "section": "6.1",
+      "caption": "Hình 6.1. So sánh RMSE CV của năm cấu hình; XGBoost được chọn ở cả hai thị trường.",
+      "note": "Thanh sai số biểu thị độ lệch chuẩn giữa fold, không phải khoảng tin cậy; hai panel có thang riêng.",
+      "essential": true,
+      "report_number": "6.1",
+      "image": "hinh-minh-hoa/png/09_so_sanh_mo_hinh_cv.png"
+    },
+    {
+      "number": 10,
+      "stem": "10_chi_so_tap_kiem_thu",
+      "title": "Kết quả của XGBoost trên tập kiểm thử",
+      "section": "6.2",
+      "caption": "Hình 6.2. MAE, RMSE và R² kiểm thử của mô hình XGBoost được chọn.",
+      "note": "Sai số tuyệt đối giữa thị trường chịu ảnh hưởng thang giá; hình không chứng minh mô hình này tốt hơn thị trường kia.",
+      "essential": false,
+      "report_number": "6.2",
+      "image": "hinh-minh-hoa/png/10_chi_so_tap_kiem_thu.png"
+    },
+    {
+      "number": 11,
+      "stem": "11_gia_du_doan_va_thuc_te",
+      "title": "Giá dự đoán so với giá giao dịch thực tế",
+      "section": "6.2 / 7.1",
+      "caption": "Hình 6.3. Giá thực tế và giá dự đoán trên toàn bộ tập kiểm thử; đường chéo biểu thị dự đoán chính xác.",
+      "note": "Điểm dưới đường chéo là dự đoán thấp; log chỉ dùng để hiển thị, chỉ số vẫn tính trên USD.",
+      "essential": true,
+      "report_number": "6.3",
+      "image": "hinh-minh-hoa/png/11_gia_du_doan_va_thuc_te.png"
+    },
+    {
+      "number": 12,
+      "stem": "12_chan_doan_sai_so",
+      "title": "Chẩn đoán phân bố và xu hướng sai số",
+      "section": "7.1",
+      "caption": "Hình 7.1. Phân bố sai số và quan hệ giữa sai số với giá thực tế trên tập kiểm thử.",
+      "note": "Giữ toàn bộ sai số, kể cả ngoại lệ; hàng trên dùng trục tung log để hiển thị đuôi phân bố.",
+      "essential": false,
+      "report_number": "7.1",
+      "image": "hinh-minh-hoa/png/12_chan_doan_sai_so.png"
+    },
+    {
+      "number": 13,
+      "stem": "13_tam_quan_trong_dac_trung",
+      "title": "Tầm quan trọng đặc trưng theo phép hoán vị",
+      "section": "7.2",
+      "caption": "Hình 7.3. Permutation importance đo bằng mức tăng MAE, kèm độ lệch chuẩn qua các lần hoán vị.",
+      "note": "Đặc trưng tương quan có thể chia sẻ thông tin; không suy ra mức tăng giá khi thay đổi riêng một đặc trưng.",
+      "essential": true,
+      "report_number": "7.3",
+      "image": "hinh-minh-hoa/png/13_tam_quan_trong_dac_trung.png"
+    },
+    {
+      "number": 14,
+      "stem": "14_sai_so_va_bao_phu_phan_khuc",
+      "title": "Sai số và độ bao phủ theo phân khúc giá",
+      "section": "7.1 / 2.6",
+      "caption": "Hình 7.2. MAE, sai lệch trung bình và độ bao phủ conformal ở bốn phân khúc giá thực tế.",
+      "note": "Split conformal không bảo đảm độ bao phủ 90% cho từng phân khúc; e = dự đoán - thực tế.",
+      "essential": true,
+      "report_number": "7.2",
+      "image": "hinh-minh-hoa/png/14_sai_so_va_bao_phu_phan_khuc.png"
+    },
+    {
+      "number": 15,
+      "stem": "15_khoang_du_doan_conformal",
+      "title": "Minh họa khoảng dự đoán conformal 90%",
+      "section": "2.6 / 6.2 / 7.1",
+      "caption": "Hình 2.2. Khoảng dự đoán cố định theo USD trên các mẫu minh họa trải đều theo giá thực tế.",
+      "note": "Mẫu minh họa được chọn theo thứ hạng giá, không đại diện ngẫu nhiên; không tính độ bao phủ từ 64 mẫu này.",
+      "essential": false,
+      "report_number": "2.2",
+      "image": "hinh-minh-hoa/png/15_khoang_du_doan_conformal.png"
+    },
+    {
+      "number": 16,
+      "stem": "16_danh_gia_theo_thoi_gian",
+      "title": "Thiết kế đánh giá thăm dò theo thời gian",
+      "section": "4.4 / 6.3",
+      "caption": "Hình 6.4. Thiết kế và kết quả thí nghiệm thăm dò: huấn luyện trên quá khứ, kiểm tra năm cuối.",
+      "note": "Đây là dữ liệu đã dùng trong nghiên cứu, không phải tập kiểm thử ngoài độc lập; không so trực tiếp với điểm chia nhóm.",
+      "essential": false,
+      "report_number": "6.4",
+      "image": "hinh-minh-hoa/png/16_danh_gia_theo_thoi_gian.png"
+    }
+  ]
+}
