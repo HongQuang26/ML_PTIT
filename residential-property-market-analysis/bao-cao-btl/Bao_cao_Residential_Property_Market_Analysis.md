@@ -4,14 +4,14 @@
 
 **Residential Property Market Analysis**
 
-- Trường / khoa: .............................................................
-- Học phần / lớp: .............................................................
-- Giảng viên hướng dẫn: ...................................................
+- Trường / khoa: Học viện Công nghệ Bưu chính Viễn thông
+- Học phần / lớp: E23TTNT02
+- Giảng viên hướng dẫn: Nguyễn Xuân Đức
 - Sinh viên thực hiện / mã sinh viên:
   - Nguyễn Hồng Quang - B23DCVT361
   - Nguyễn Trọng Nam Khánh - B23DCCE052
   - Vũ Dũng - B23DCVT110
-- Thời gian hoàn thành: ....................................................
+- Thời gian hoàn thành: 08/12/2026
 
 ---
 
