@@ -1,0 +1,277 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme{default}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,listings,tikz,hyperref}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{navy}{HTML}{102A3A}\definecolor{teal}{HTML}{007E7C}\definecolor{gold}{HTML}{D59A42}\definecolor{ink}{HTML}{1C3442}\definecolor{muted}{HTML}{526B78}\definecolor{paper}{HTML}{F4F7F7}\definecolor{lightteal}{HTML}{E6F3F1}\definecolor{codebg}{HTML}{EEF3F5}
+\setbeamercolor{normal text}{fg=ink,bg=white}\setbeamercolor{frametitle}{fg=navy}\setbeamercolor{title}{fg=white}\setbeamercolor{structure}{fg=teal}\setbeamercolor{itemize item}{fg=teal}\setbeamercolor{block title}{fg=white,bg=navy}\setbeamercolor{block body}{fg=ink,bg=paper}
+\setbeamertemplate{navigation symbols}{}\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{frametitle}{\vspace{.15cm}\insertframetitle\par\vspace{.06cm}{\color{teal}\rule{.085\paperwidth}{1.6pt}}\vspace{-.15cm}}
+\setbeamertemplate{footline}{\leavevmode\hbox{\hspace{.42cm}\color{muted}\tiny RESIDENTIAL MARKET LAB \hfill MACHINE LEARNING FINAL PROJECT \quad \insertframenumber\hspace{.42cm}}\vspace{.18cm}}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setlength{\parskip}{3pt}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\lstset{language=Python,basicstyle=\ttfamily\scriptsize,keywordstyle=\color{teal}\bfseries,commentstyle=\color{muted},stringstyle=\color{gold},backgroundcolor=\color{codebg},frame=single,rulecolor=\color{codebg},breaklines=true,showstringspaces=false,columns=fullflexible,keepspaces=true}
+\newcommand{\eyebrow}[1]{{\color{teal}\scriptsize\bfseries\MakeUppercase{#1}}}
+\newcommand{\smallnote}[1]{{\color{muted}\scriptsize #1}}
+\newcommand{\metric}[2]{\begin{minipage}[t]{.28\textwidth}\color{teal}\Large\bfseries #1\\[-1pt]\color{muted}\scriptsize #2\end{minipage}}
+\newcommand{\fig}[2]{\includegraphics[width=#1,keepaspectratio]{figures/#2}}
+\title{Residential Property\\Market Analysis}
+\subtitle{An end-to-end machine learning system for historical house-price estimation}
+\author{Machine Learning Final Project}
+\date{\today}
+\begin{document}
+{\setbeamercolor{background canvas}{bg=navy}\begin{frame}[plain]
+\vspace{.35cm}{\color{gold}\small\bfseries MACHINE LEARNING \quad / \quad FINAL PROJECT}\par\vspace{.6cm}
+{\color{white}\fontsize{29}{35}\selectfont\bfseries Residential Property\\Market Analysis}\par\vspace{.35cm}
+{\color{white!75}\large From historical data to interpretable predictions}\par\vspace{.35cm}
+{\color{white!65}\small Ames, Iowa \quad | \quad King County, Washington}\par\vfill
+{\color{white!75}\small Student: \underline{\hspace{3.3cm}} \quad Class / instructor: \underline{\hspace{3.0cm}}}\par\vspace{.2cm}
+{\color{white!55}\scriptsize Historical USD \quad • \quad Research and educational demonstration}
+\end{frame}}
+\begin{frame}{Research question and project objectives}
+\eyebrow{Problem definition}
+\begin{block}{Research question}Given a property's characteristics, location and sale year, how accurately can we estimate its historical sale price, and how uncertain is that estimate?\end{block}
+\begin{columns}[T,onlytextwidth]\column{.48\textwidth}\textbf{Machine learning objectives}\begin{itemize}\item Predict transaction price using supervised regression.\item Compare interpretable and non-linear baselines.\item Quantify predictive uncertainty and inspect errors.\end{itemize}\column{.48\textwidth}\textbf{System objectives}\begin{itemize}\item Reproduce training with a data pipeline.\item Serve models through an independent API.\item Present interactive predictions and explanations.\end{itemize}\end{columns}
+\end{frame}
+\begin{frame}{Problem formulation and scope}
+For each market, let $\mathbf{x}_i$ contain property and transaction attributes and let $y_i>0$ be the sale price in USD.
+\[\widehat y_i = f(\mathbf{x}_i),\qquad f:\mathcal X\rightarrow \mathbb R_{\ge0}\]
+\begin{columns}[T,onlytextwidth]\column{.48\textwidth}\begin{block}{Inputs}Living and lot area, bedrooms, bathrooms, construction year, sale year and neighborhood / ZIP code.\end{block}\column{.48\textwidth}\begin{block}{Outputs}Point estimate, 90\% prediction intervals, feature attribution and diagnostic summaries.\end{block}\end{columns}
+\smallnote{Separate models for each market. Historical USD is not inflation-adjusted; this is not a current appraisal.}
+\end{frame}
+\begin{frame}{The complete workflow}
+\centering\IfFileExists{figures/ml_workflow.pdf}{\fig{.82\textwidth}{ml_workflow.pdf}}{\fbox{ML pipeline diagram}}\\[4pt]
+\smallnote{Only the fitting partition is used to select the point model; calibration and test partitions serve different roles.}
+\end{frame}
+\begin{frame}{Two historical transaction datasets}
+\vspace{.1cm}\begin{columns}[T,onlytextwidth]\column{.49\textwidth}
+\eyebrow{Dataset 01}\par{\Large\bfseries Ames, Iowa}\par\vspace{.15cm}\metric{2,930}{transactions}\metric{2006--10}{sale years}\\[8pt]
+\begin{itemize}\item Neighborhood-based location.\item The project snapshot has no usable property identifier: each row is treated as one group.\item Bedrooms and full bathrooms are integer counts.\end{itemize}
+\column{.49\textwidth}\eyebrow{Dataset 02}\par{\Large\bfseries King County, WA}\par\vspace{.15cm}\metric{21,613}{transactions}\metric{2014--15}{sale years}\\[8pt]
+\begin{itemize}\item ZIP code identifies area.\item Property ID groups repeated transactions across partitions.\item Bathroom counts can include fractions.\end{itemize}\end{columns}
+\vfill\smallnote{Sources: De Cock (2011) and University of Chicago Center for Spatial Data Science; CSV provenance listed in references.}
+\end{frame}
+\begin{frame}{Data provenance and quality}
+\begin{columns}[T,onlytextwidth]\column{.49\textwidth}\textbf{Snapshot and integrity}\begin{itemize}\item Project uses two local CSV snapshots.\item SHA-256 is checked before ingestion.\item Bronze snapshot is copied and verified.\item A checksum identifies bytes; it does not prove redistribution rights.\end{itemize}\column{.49\textwidth}\textbf{Observed anomalies}\begin{itemize}\item No missing values in selected inputs in these snapshots.\item Year built exceeds year sold in 1 Ames and 12 King records.\item Zero-bedroom rows: 8 and 13, respectively.\item Anomalies are retained, not silently relabeled.\end{itemize}\end{columns}
+\vfill\smallnote{King County has repeated property IDs; Ames lacks reliable IDs in the supplied snapshot.}
+\end{frame}
+\begin{frame}{Exploratory analysis: price distributions}
+\centering\IfFileExists{figures/price_distribution.pdf}{\fig{.91\textwidth}{price_distribution.pdf}}{\fbox{Price distribution figure}}\\[-1pt]
+\smallnote{Each market has a different price scale. Distributions describe these historical transactions, not present-day market value.}
+\end{frame}
+\begin{frame}{Feature harmonization}
+\small
+\begin{tabular}{p{.22\textwidth}p{.30\textwidth}p{.30\textwidth}}
+\toprule \textbf{Unified feature} & \textbf{Ames column} & \textbf{King County column}\\\midrule
+Living area & \texttt{Gr\_Liv\_Area} & \texttt{sqft\_living}\\
+Lot area & \texttt{Lot\_Area} & \texttt{sqft\_lot}\\
+Bedrooms & \texttt{Bedroom\_AbvGr} & \texttt{bedrooms}\\
+Bathrooms & \texttt{Full\_Bath} & \texttt{bathrooms}\\
+Built / sold year & \texttt{Year\_Built}, \texttt{Year\_Sold} & \texttt{yr\_built}, year from \texttt{date}\\
+Location & \texttt{Neighborhood} & \texttt{zipcode}\\
+Target & \texttt{Sale\_Price} & \texttt{price}\\\bottomrule
+\end{tabular}\par\vspace{.12cm}\smallnote{Full bathrooms and fractional bathrooms are not equivalent; models are trained separately. Areas are in square feet.}
+\end{frame}
+\begin{frame}{From raw features to model inputs}
+\begin{enumerate}\item \textbf{Engineer age:} $\text{house age}=\max(0,\text{sale year}-\text{year built})$.\item \textbf{Numerical features:} median imputation, then standard scaling.\item \textbf{Categorical location:} most-frequent imputation and one-hot encoding; unseen categories are ignored.\item \textbf{Target:} fit in $z=\log(1+y)$ space; return $\widehat y=\exp(\widehat z)-1$.\end{enumerate}
+\begin{block}{Why a pipeline?}Fit each transformation only within the training fold. This prevents validation data from influencing imputation, scaling and encoding.\end{block}
+\smallnote{Scaling supports Ridge; tree models do not generally require standardization. The log transform compresses the long price tail.}
+\end{frame}
+\begin{frame}[fragile]{Code: leakage-safe preprocessing}
+\begin{lstlisting}
+pre = ColumnTransformer([
+  ('num', Pipeline([('impute', SimpleImputer(strategy='median')),
+                    ('scale', StandardScaler())]), numeric_columns),
+  ('cat', Pipeline([('impute', SimpleImputer(strategy='most_frequent')),
+                    ('encode', OneHotEncoder(handle_unknown='ignore'))]),
+   ['location'])
+])
+model = TransformedTargetRegressor(
+    regressor=Pipeline([('features', feature_engineering),
+                        ('preprocess', pre), ('model', estimator)]),
+    func=np.log1p, inverse_func=np.expm1)
+\end{lstlisting}
+\smallnote{Adapted for slide readability from \texttt{train.py}; transformations are refit inside each cross-validation fold.}
+\end{frame}
+\begin{frame}{Partitioning and leakage control}
+\centering
+\begin{tabular}{lrrr}\toprule
+\textbf{Market} & \textbf{Model fit} & \textbf{Calibration} & \textbf{Test}\\\midrule
+Ames & 1,875 & 469 & 586\\
+King County & 13,821 & 3,468 & 4,324\\\bottomrule
+\end{tabular}\par\vspace{.35cm}
+\begin{columns}[T,onlytextwidth]\column{.48\textwidth}\textbf{Design}\begin{itemize}\item GroupShuffleSplit reserves test, then calibration.\item Five-fold GroupKFold compares candidates on the fit partition only.\item Same ID cannot occur in multiple partitions in King County.\end{itemize}\column{.48\textwidth}\textbf{Interpretation}\begin{itemize}\item Ames assigns one group per row; duplicate properties may still leak.\item Calibration is separate from fitting and model selection.\item The existing test set has been analyzed; subsequent improvements are exploratory.\end{itemize}\end{columns}
+\end{frame}
+\begin{frame}{Candidate models and selection}
+\small\begin{tabular}{p{.21\textwidth}p{.30\textwidth}p{.39\textwidth}}\toprule
+\textbf{Model} & \textbf{Principle} & \textbf{Role / motivation}\\\midrule
+Median baseline & Constant training-set median & A simple non-parametric reference\\
+Ridge regression & Linear model + $L_2$ penalty & Regularized, interpretable baseline\\
+Random forest & Ensemble of randomized decision trees & Nonlinear effects and interactions\\
+XGBoost (two depths) & Sequentially boosted regression trees & Flexible nonlinear model; regularization\\\bottomrule\end{tabular}\par\vspace{.2cm}
+\begin{block}{Selection rule}Minimum mean 5-fold cross-validation RMSE in original USD on the fitting partition.\end{block}
+\smallnote{Cross-validation compares candidates; final test metrics are calculated after selection.}
+\end{frame}
+\begin{frame}{Theory: Ridge and random forest}
+\begin{columns}[T,onlytextwidth]\column{.49\textwidth}\eyebrow{Ridge regression}\[\widehat{\boldsymbol\beta}=\arg\min_{\boldsymbol\beta}\left[\sum_i(y_i-\mathbf{x}_i^\top\boldsymbol\beta)^2+\lambda\lVert\boldsymbol\beta\rVert_2^2\right]\]
+\begin{itemize}\item Shrinkage controls unstable coefficients.\item Encodes approximately linear effects.\end{itemize}
+\column{.49\textwidth}\eyebrow{Random forest}\[\widehat f(\mathbf{x})=\frac{1}{B}\sum_{b=1}^{B}T_b(\mathbf{x})\]
+\begin{itemize}\item Bagging combines randomized trees.\item Averaging can reduce variance.\item Captures nonlinearities and interactions.\end{itemize}\end{columns}
+\vfill\smallnote{Equations show the general methods; the project trains all candidates using the same preprocessing and transformed target.}
+\end{frame}
+\begin{frame}{Theory: gradient-boosted trees}
+\begin{columns}[T,onlytextwidth]\column{.54\textwidth}
+\[\widehat z_i^{(t)}=\widehat z_i^{(t-1)}+\eta f_t(\mathbf{x}_i)\]
+\[\mathcal L^{(t)}=\sum_i \ell\big(z_i,\widehat z_i^{(t)}\big)+\sum_{k=1}^t\Omega(f_k)\]
+\begin{itemize}\item Add trees sequentially to reduce residual loss.\item Penalize tree complexity to control overfitting.\item Row and column sampling introduce regularization.\end{itemize}
+\column{.43\textwidth}\begin{block}{Selected configuration}250 trees\\Maximum depth 4\\Learning rate 0.05\\Row / column sampling 0.85\\Random seed 42\end{block}\smallnote{XGBoost won CV in both markets; an additional depth-3 configuration was compared.}\end{columns}
+\end{frame}
+\begin{frame}[fragile]{Code: group-aware selection}
+\begin{lstlisting}
+fit, calibration, test = split_groups(X, y, groups)
+cv = GroupKFold(n_splits=5)
+for name, estimator in candidates.items():
+    result = cross_validate(
+        make_model(estimator), X.iloc[fit], y.iloc[fit],
+        groups=groups[fit], cv=cv,
+        scoring={'rmse': 'neg_root_mean_squared_error',
+                 'mae': 'neg_mean_absolute_error', 'r2': 'r2'})
+    # Select the lowest mean validation RMSE.
+\end{lstlisting}
+\smallnote{Adapted from \texttt{train.py}. The target transform is reversed before scoring in original price units.}
+\end{frame}
+\begin{frame}{Evaluation metrics}
+\begin{columns}[T,onlytextwidth]\column{.49\textwidth}\eyebrow{Point prediction}\[\operatorname{MAE}=\frac1n\sum_i|y_i-\widehat y_i|\]
+\[\operatorname{RMSE}=\sqrt{\frac1n\sum_i(y_i-\widehat y_i)^2}\]
+\[R^2=1-\frac{\sum_i(y_i-\widehat y_i)^2}{\sum_i(y_i-\overline y)^2}\]
+\column{.49\textwidth}\eyebrow{Interpretation}\begin{itemize}\item MAE: average absolute error in USD.\item RMSE: emphasizes large errors.\item $R^2$: fit relative to a mean predictor, not causality.\item Bias: mean $\widehat y-y$; negative means underprediction.\item Interval: empirical coverage and average width.\end{itemize}\end{columns}
+\end{frame}
+\begin{frame}{Cross-validation: comparing candidate models}
+\centering\IfFileExists{figures/model_cv_rmse.pdf}{\fig{.92\textwidth}{model_cv_rmse.pdf}}{\fbox{Cross-validation RMSE figure}}\\
+\smallnote{Mean RMSE in USD; 5 grouped folds from the fitting partition. Market scales differ; compare models within each panel.}
+\end{frame}
+\begin{frame}{Final point-prediction results}
+\vspace{.1cm}\begin{tabular}{lrrr}\toprule
+\textbf{Market} & \textbf{Test MAE} & \textbf{Test RMSE} & \textbf{Test $R^2$}\\\midrule
+Ames & \$21,115 & \$33,039 & 0.864\\
+King County & \$103,218 & \$195,833 & 0.725\\\bottomrule
+\end{tabular}\par\vspace{.3cm}
+\begin{itemize}\item Selected model: XGBoost for both markets.\item CV RMSE improvement over median baseline: 61.9\% (Ames) and 49.0\% (King).\item Large King County RMSE relative to MAE indicates sensitivity to larger errors.\item These errors are in historical USD and are not directly comparable across markets.\end{itemize}
+\end{frame}
+\begin{frame}{Error analysis: predicted versus actual}
+\centering\IfFileExists{figures/predicted_vs_actual.pdf}{\fig{.90\textwidth}{predicted_vs_actual.pdf}}{\fbox{Error analysis figure}}\\
+\smallnote{Points below the diagonal are underpredictions. Axes are clipped at the 99th percentile of actual prices; extreme points are omitted.}
+\end{frame}
+\begin{frame}{Why uncertainty must accompany a prediction}
+\begin{columns}[T,onlytextwidth]\column{.48\textwidth}\textbf{Point estimate alone}\begin{itemize}\item A single price obscures potential error.\item Errors change with price and property characteristics.\item Expensive properties are difficult for the fitted model.\end{itemize}\column{.48\textwidth}\textbf{Prediction interval}\begin{itemize}\item Provide lower and upper plausible outcomes.\item Assess coverage \emph{and} interval width.\item A 90\% target is a population-level objective under assumptions, not a guarantee for a specific house.\end{itemize}\end{columns}
+\begin{block}{Trade-off}Narrower intervals are useful only if they maintain adequate empirical coverage.\end{block}
+\end{frame}
+\begin{frame}{Split conformal prediction: baseline}
+\begin{enumerate}\item Fit the point model on the fit partition.\item On the separate calibration partition, compute $r_i=|y_i-\widehat y_i|$.\item With $n_c$ calibration examples, choose the $k$th sorted residual, where $k=\lceil(n_c+1)(1-\alpha)\rceil$ and $\alpha=0.1$.\item Predict $[\max(0,\widehat y-q),\widehat y+q]$.\end{enumerate}
+\vspace{.1cm}\smallnote{A finite-sample marginal coverage statement requires exchangeability; grouped transactions, temporal or spatial shift can violate it. Coverage is not guaranteed within every group.}
+\end{frame}
+\begin{frame}{CQR: adapting intervals to each property}
+\textbf{Conformalized Quantile Regression} fits lower and upper conditional quantiles and then calibrates their prediction intervals.
+\begin{enumerate}\item Fit models for the 5th and 95th percentiles on the training partition.\item Sort the two predicted endpoints; on calibration data compute
+\[s_i=\max\{\widehat q_{.05}(\mathbf{x}_i)-y_i,\;y_i-\widehat q_{.95}(\mathbf{x}_i)\}.\]
+\item Use the conformal order statistic; this implementation clamps correction to $\ge0$.\item Expand both endpoints by the correction and clip prices below zero.\end{enumerate}
+\smallnote{CQR is an experimental interval; the point estimate comes from the separate point model and need not lie inside it.}
+\end{frame}
+\begin{frame}[fragile]{Code: calibration and CQR bounds}
+\begin{lstlisting}
+cal_lo, cal_hi = bounds(lower.predict(X_cal),
+                        upper.predict(X_cal), 0)
+score = np.maximum(cal_lo - y_cal, y_cal - cal_hi)
+correction = max(0., conformal_radius(score))
+lo, hi = bounds(lower.predict(X_test),
+                upper.predict(X_test), correction)
+covered = (y_test >= lo) & (y_test <= hi)
+\end{lstlisting}
+\smallnote{Adapted from \texttt{cqr.py}. Endpoint ordering and non-negative prices are handled by \texttt{bounds}.}
+\end{frame}
+\begin{frame}{CQR versus fixed-width conformal}
+\centering\IfFileExists{figures/coverage_comparison.pdf}{\fig{.92\textwidth}{coverage_comparison.pdf}}{\fbox{Coverage figure}}\\
+\smallnote{High-price group = upper quartile by \emph{actual} test price, known only after sale. Existing test set: exploratory comparison, not a fresh independent test.}
+\end{frame}
+\begin{frame}{Coverage and width: interpret the trade-off}
+\small\begin{tabular}{llrrr}\toprule
+\textbf{Market} & \textbf{Method} & \textbf{Overall coverage} & \textbf{Top-price coverage} & \textbf{Mean width}\\\midrule
+Ames & Fixed conformal & 93.7\% & 78.2\% & \$117,866\\
+Ames & CQR & 91.0\% & 81.0\% & \$100,178\\
+King & Fixed conformal & 89.6\% & 65.4\% & \$418,804\\
+King & CQR & 89.4\% & 82.4\% & \$483,483\\\bottomrule\end{tabular}\par\vspace{.3cm}
+\begin{itemize}\item CQR improves observed high-price coverage but broadens the average interval in King County.\item Neither method guarantees 90\% coverage in a given subgroup.\item Evaluate the trade-off on a new independent dataset before claiming improvement.\end{itemize}
+\end{frame}
+\begin{frame}{Model explainability at two levels}
+\begin{columns}[T,onlytextwidth]\column{.49\textwidth}\eyebrow{Global: permutation importance}\begin{itemize}\item Shuffle one feature in a test sample and measure the increase in MAE.\item Summarizes reliance across observations.\item Correlated inputs can share importance.\end{itemize}\column{.49\textwidth}\eyebrow{Local: TreeSHAP}\begin{itemize}\item XGBoost \texttt{pred\_contribs} explains one prediction.\item One-hot contributions are aggregated for location.\item House age and year variables are correlated; attributions are not causal effects.\end{itemize}\end{columns}
+\[\widehat z = \phi_0+\sum_{j=1}^{p}\phi_j,\qquad \widehat y=\operatorname{expm1}(\widehat z)\]
+\smallnote{Attributions $\phi_j$ are in log-price space, not USD. The non-linear inverse makes them non-additive in dollars.}
+\end{frame}
+\begin{frame}[fragile]{Code: explaining a single prediction}
+\begin{lstlisting}
+engineered = pipeline.named_steps['features'].transform(frame)
+processed = pipeline.named_steps['preprocess'].transform(engineered)
+booster = pipeline.named_steps['model'].get_booster()
+contrib = booster.predict(xgb.DMatrix(processed),
+                          pred_contribs=True)[0]
+# contrib[-1]: reference; preceding entries: feature effects
+# Their sum is the prediction on the log1p(price) scale.
+\end{lstlisting}
+\smallnote{Adapted from \texttt{backend/api.py}. TreeSHAP describes model behavior; it does not establish causal effects.}
+\end{frame}
+\begin{frame}{Evaluation beyond a random holdout}
+\begin{columns}[T,onlytextwidth]\column{.5\textwidth}\eyebrow{Temporal diagnostic}\begin{itemize}\item Fixed model trained before the final sale year.\item Ames: test in 2010; RMSE \$27,730; $R^2=0.862$.\item King: test in 2015; RMSE \$194,089; $R^2=0.714$.\item King excludes earlier rows for test property IDs.\end{itemize}\column{.47\textwidth}\eyebrow{Limitations}\begin{itemize}\item The dataset was already used to examine candidates: exploratory, not independent evaluation.\item Split sizes and periods differ from the random holdout; do not interpret differences causally.\item Newer, external and geographic holdouts are needed.\end{itemize}\end{columns}
+\end{frame}
+\begin{frame}{Data engineering and orchestration}
+\centering\begin{tikzpicture}[node distance=0.18cm,box/.style={draw=teal!35,rounded corners=3pt,fill=lightteal,minimum width=2cm,minimum height=.9cm,align=center,font=\small\bfseries}, arr/.style={-{Latex[length=2mm]},thick,teal}]
+\node[box] (source) {Local CSV\\snapshots};
+\node[box,right=of source] (check) {Check\\SHA-256};
+\node[box,right=of check] (bronze) {Bronze\\verified CSV};
+\node[box,right=of bronze] (silver) {Silver\\Parquet};
+\node[box,right=of silver] (gold) {Gold\\models};
+\node[box,right=of gold] (warehouse) {DuckDB\\warehouse};
+\draw[arr] (source)--(check);\draw[arr] (check)--(bronze);\draw[arr] (bronze)--(silver);\draw[arr] (silver)--(gold);\draw[arr] (gold)--(warehouse);
+\node[above=.6cm of bronze, text=navy,font=\large\bfseries] {Apache Airflow orchestrates each stage};
+\node[below=.65cm of silver, text=muted,align=center,font=\small] {Quality checks precede training. New artifacts require manual deployment.};
+\end{tikzpicture}\\[4pt]
+\smallnote{Airflow runs locally in Docker at 00:00 Monday, Asia/Ho\_Chi\_Minh; retries and checksums support repeatability.}
+\end{frame}
+\begin{frame}{Pipeline stages and operational boundaries}
+\small\begin{tabular}{p{.17\textwidth}p{.72\textwidth}}\toprule
+\textbf{Stage} & \textbf{Purpose}\\\midrule
+Check & Verify SHA-256; compare source and code fingerprints.\\
+Ingest & Preserve a verified bronze CSV snapshot.\\
+Process & Harmonize fields and save silver Parquet.\\
+Quality & Validate row count, target, group IDs and data splits.\\
+Train & Run model comparison, diagnostics and CQR; save gold artifacts.\\
+Warehouse & Store run metrics and yearly aggregates in DuckDB.\\\bottomrule\end{tabular}\par\vspace{.15cm}
+\smallnote{No web scraping or new data discovery is implemented. Data/code unchanged $\Rightarrow$ processing is skipped. New model artifacts are not deployed automatically.}
+\end{frame}
+\begin{frame}{Deployment architecture}
+\centering\IfFileExists{figures/system_architecture.pdf}{\fig{.82\textwidth}{system_architecture.pdf}}{\fbox{Application architecture diagram}}\\[4pt]
+\smallnote{Frontend and backend are independent. The backend validates inputs and serves trusted serialized artifacts.}
+\end{frame}
+\begin{frame}{Interactive application: end-to-end user journey}
+\begin{enumerate}\item Choose Ames or King County, then choose a property preset.\item Adjust area, rooms, year and neighborhood / ZIP.\item Submit a prediction request to the FastAPI backend.\item Compare the point estimate with fixed conformal and experimental CQR intervals.\item Expand TreeSHAP explanation, pin a scenario and compare alternatives.\item Inspect metrics, feature importance, historical trends and error segments.\end{enumerate}
+\vspace{.1cm}\href{https://residential-market-lab-hq.rockyhyssop2.chatgpt.site/}{\textbf{Open the live demonstration}}\quad | \quad \href{https://residential-market-api.vercel.app/docs}{API documentation}
+\vfill\smallnote{A change in a model prediction after editing an input is not evidence of a causal price change.}
+\end{frame}
+\begin{frame}{Live demo: deployed research dashboard}
+\centering\includegraphics[width=.91\textwidth,height=.68\textheight,keepaspectratio]{figures/demo.png}\\[3pt]
+\smallnote{Screenshot of the live dashboard, 2 December 2026. The application interface is in Vietnamese; the presentation is in English.}
+\end{frame}
+\begin{frame}{Limitations, risks and responsible interpretation}
+\begin{itemize}\item \textbf{Time:} Ames 2006--2010 and King 2014--2015; no inflation adjustment or current appraisal.\item \textbf{Geography:} two US markets only; results cannot be generalized to all regions.\item \textbf{Data:} Ames lacks reliable property IDs; atypical records are retained; user inputs omit many quality characteristics.\item \textbf{Testing:} existing test data informed diagnostics; fresh holdout needed for future changes.\item \textbf{Uncertainty:} temporal/spatial shifts and repeated properties can violate exchangeability; subgroup coverage is not guaranteed.\item \textbf{Interpretation:} feature importance and SHAP show model behavior, not causal impacts.\end{itemize}
+\end{frame}
+\begin{frame}{Conclusion and future work}
+\begin{columns}[T,onlytextwidth]\column{.49\textwidth}\eyebrow{What was achieved}\begin{itemize}\item End-to-end regression and deployment for two datasets.\item Group-aware selection and error analysis.\item Calibrated uncertainty with experimental adaptive intervals.\item Per-prediction explanations and interactive comparison.\end{itemize}\column{.49\textwidth}\eyebrow{Next research steps}\begin{itemize}\item Fresh temporal and geographic holdouts.\item More informative, available-at-prediction features.\item Improve high-price calibration and error after independent evaluation.\item Incorporate licensed recent data and monitor distribution drift.\end{itemize}\end{columns}
+\vfill\textbf{Takeaway:} predictive accuracy, uncertainty and transparent limitations must be evaluated together.
+\end{frame}
+\begin{frame}{References: data and models}
+\scriptsize\begin{enumerate}\item De Cock, D. (2011). Ames, Iowa: Alternative to the Boston Housing Data. \href{https://doi.org/10.1080/10691898.2011.11889627}{Journal of Statistics Education}. Dataset snapshot: \href{https://vincentarelbundock.github.io/Rdatasets/csv/modeldata/ames.csv}{Rdatasets / modeldata}.\item University of Chicago, Center for Spatial Data Science. \href{https://geodacenter.github.io/data-and-lab/KingCounty-HouseSales2015/}{2014--15 Home Sales in King County}; project CSV: \href{https://raw.githubusercontent.com/jmatth11/King-County-House-Data-Set/master/kc_house_data.csv}{snapshot}.\item Hoerl, A. E. and Kennard, R. W. (1970). \href{https://doi.org/10.1080/00401706.1970.10488634}{Ridge Regression}.\item Breiman, L. (2001). \href{https://doi.org/10.1023/A:1010933404324}{Random Forests}.\item Chen, T. and Guestrin, C. (2016). \href{https://arxiv.org/abs/1603.02754}{XGBoost: A Scalable Tree Boosting System}.\end{enumerate}
+\end{frame}
+\begin{frame}{References: validation and uncertainty}
+\scriptsize\begin{enumerate}\setcounter{enumi}{5}\item Lei, J. et al. (2018). \href{https://arxiv.org/abs/1604.04173}{Distribution-Free Predictive Inference for Regression}.\item Romano, Y., Patterson, E. and Candès, E. (2019). \href{https://proceedings.neurips.cc/paper_files/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html}{Conformalized Quantile Regression}, NeurIPS.\item scikit-learn. \href{https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html}{GroupKFold} and \href{https://scikit-learn.org/stable/modules/permutation_importance.html}{permutation importance}.\item Lundberg, S. M. and Lee, S.-I. (2017). \href{https://arxiv.org/abs/1705.07874}{A Unified Approach to Interpreting Model Predictions}.\item Project files: \texttt{train.py}, \texttt{cqr.py}, \texttt{backend/api.py}, \texttt{artifacts/}, and \texttt{pipeline/}.\end{enumerate}
+\end{frame}
+{\setbeamercolor{background canvas}{bg=navy}\begin{frame}[plain]\vfill\centering{\color{gold}\small\bfseries MACHINE LEARNING FINAL PROJECT}\par\vspace{.4cm}{\color{white}\fontsize{32}{38}\selectfont\bfseries Thank you}\par\vspace{.25cm}{\color{white!70}\large Questions \& discussion}\par\vfill\end{frame}}
+\end{document}

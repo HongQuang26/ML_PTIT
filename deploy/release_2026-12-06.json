@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-06",
+  "backend": {
+    "deployment_id": "dpl_DzKoWxAnNKzdaHLitNwp3csK1k8B",
+    "url": "https://residential-market-api.vercel.app",
+    "status": "READY"
+  },
+  "frontend": {
+    "version": 8,
+    "deployment_id": "appgdep_6b154af3f9c08191abe576ecd071507b",
+    "commit": "2e0a3ddf53db67b3be1c9dd9ba3f6317267fc402",
+    "url": "https://residential-market-lab-hq.rockyhyssop2.chatgpt.site",
+    "status": "succeeded"
+  },
+  "verification": [
+    "Both markets: production prediction, CQR, SHAP and invalid input rejection",
+    "Public frontend: prediction and CQR breakdown rendered; no browser errors observed"
+  ]
+}

@@ -24,8 +24,9 @@ class PipelineTests(unittest.TestCase):
                 metrics={'mae':1.,'rmse':2.,'r2':.9,'model':'test','rows':len(x),'fit_rows':100,'calibration_rows':20,'test_rows':20}
                 (us.original.OUT/f'{name}_metrics.json').write_text(json.dumps(metrics))
                 (us.original.OUT/f'{name}_model.joblib').write_bytes(b'test')
-            with patch.object(us.original,'run',side_effect=fake_training):
+            with patch.object(us.original,'run',side_effect=fake_training), patch('cqr.run_cqr') as train_cqr:
                 us.execute('train',market,key)
+                train_cqr.assert_called_once()
             us.execute('warehouse',market,key)
             self.assertTrue(latest.exists())
             db=duckdb.connect(str(Path(tmp)/'us'/'warehouse'/'markets.duckdb'),read_only=True)
@@ -36,6 +37,17 @@ class PipelineTests(unittest.TestCase):
             self.assertTrue(json.loads((path/'state.json').read_text())['unchanged'])
             us.execute('ingest',market,'unchanged-run')
             self.assertFalse((path/'ingest.done').exists())
+
+    def test_training_rejects_silver_modified_after_quality(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(us,'LAKE',Path(tmp)):
+            for stage in ('check','ingest','process','quality'):
+                us.execute(stage,'ames','tampered')
+            folder,_=us.paths('ames','tampered')
+            with (folder/'silver.parquet').open('ab') as file:
+                file.write(b'changed')
+            with patch.object(us.original,'run') as train, self.assertRaisesRegex(ValueError,'Silver'):
+                us.execute('train','ames','tampered')
+            train.assert_not_called()
 
     def test_rejects_changed_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(us,'LAKE',Path(tmp)), patch.object(us,'expected_hash',return_value='0'*64):

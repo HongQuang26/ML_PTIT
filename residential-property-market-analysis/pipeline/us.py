@@ -53,7 +53,7 @@ def execute(stage,market,run_key):
         if statefile.exists():return
         source=ROOT/'data'/f'{market}.csv';sha=digest(source)
         if sha!=expected_hash(market):raise ValueError('Nguồn dữ liệu không khớp SHA256SUMS.')
-        code={str(p.relative_to(ROOT)):digest(p) for p in [Path(__file__).resolve(),ROOT/'train.py',ROOT/'features.py']}
+        code={str(p.relative_to(ROOT)):digest(p) for p in [Path(__file__).resolve(),ROOT/'train.py',ROOT/'cqr.py',ROOT/'features.py']}
         prev=json.loads(latest.read_text()) if latest.exists() else {}
         state={'market':market,'run_key':run_key,'sha256':sha,'code_sha256':code,'unchanged':sha==prev.get('sha256') and code==prev.get('code_sha256'),'status':'checked'}
         save(statefile,state);return
@@ -92,17 +92,22 @@ def execute(stage,market,run_key):
         silver=folder/'silver.parquet'
         if digest(silver)!=state['silver_sha256']:raise ValueError('Silver không khớp checksum.')
         frame=pd.read_parquet(silver)
-        if len(frame)<100 or frame.target.isna().any() or (frame.target<=0).any() or frame.group_id.isna().any():raise ValueError('Không đạt kiểm tra chất lượng.')
+        if len(frame)<100 or not np.isfinite(frame.target).all() or np.isinf(frame[original.FEATURES[:-1]].to_numpy(dtype=float)).any() or (frame.target<=0).any() or frame.group_id.isna().any():raise ValueError('Không đạt kiểm tra chất lượng.')
         fit,cal,test=original.split_groups(frame[original.FEATURES],frame.target,frame.group_id.to_numpy())
         if min(len(fit),len(cal),len(test))==0:raise ValueError('Không đủ dữ liệu để chia tập.')
         state['quality']={'rows':len(frame),'fit_rows':len(fit),'calibration_rows':len(cal),'test_rows':len(test)}
     elif stage=='train':
+        if digest(folder/'silver.parquet')!=state['silver_sha256']:
+            raise ValueError('Silver thay đổi sau bước kiểm tra chất lượng.')
         frame=pd.read_parquet(folder/'silver.parquet')
         out=folder/'gold';out.mkdir(mode=0o700,exist_ok=True)
         prev_out,prev_loader=original.OUT,original.load_data
         original.OUT=out
         original.load_data=lambda name: (frame[original.FEATURES].copy(),frame.target.copy(),frame.group_id.to_numpy()) if name==market else (_ for _ in ()).throw(ValueError('Unknown market'))
-        try:original.run(market)
+        try:
+            original.run(market)
+            from cqr import run_cqr
+            run_cqr(market, loader=original.load_data, output=out)
         finally:original.OUT,original.load_data=prev_out,prev_loader
         metrics=json.loads((out/f'{market}_metrics.json').read_text())
         if not all(np.isfinite(metrics[k]) for k in ['mae','rmse','r2']):raise ValueError('Chỉ số mô hình không hợp lệ.')

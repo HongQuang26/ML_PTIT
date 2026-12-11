@@ -460,7 +460,7 @@ Khi rà soát hệ thống đã phát hiện trường hợp tính `max(0, predi
 1. Khôi phục hai tệp `data/ames.csv`, `data/king_county.csv` từ nguồn đã nêu và so sánh với `SHA256SUMS`.
 2. Tạo môi trường Python 3.11; cài numpy 1.26.4, pandas 2.2.3, scikit-learn 1.5.2, XGBoost 2.1.3, joblib 1.4.2; macOS có thể cần OpenMP.
 3. Ở gốc dự án, chạy `python train.py`; sau đó chạy `python -m unittest -v` và `python bao_cao.py`.
-4. Backend cục bộ: cài `backend/requirements.txt`, chạy `uvicorn api:app --host 127.0.0.1 --port 8000` từ `backend/`.
+4. Backend cục bộ: cài `backend/requirements.txt`, chạy `python -m uvicorn api:app`, với `--host 127.0.0.1` và `--port 8000` từ `backend/`.
 5. Frontend: trong `frontend/`, chạy `npm ci` rồi `npm run dev`; cấu hình địa chỉ API trong `frontend/public/config.js` theo hướng dẫn `README.md`.
 6. Để dùng Airflow, xem `pipeline/airflow/README.md`; kết quả pipeline lưu trong data lake, không tự công bố model.
 
@@ -478,7 +478,7 @@ Bản giao diện công khai đã được kiểm tra thao tác chọn thị tr�
 2. Đánh giá theo thời gian và theo khu vực giữ riêng để đo mức giảm chất lượng khi chuyển thị trường hoặc khi phân bố thay đổi.
 3. Nghiên cứu thêm đặc trưng chất lượng nhà, vị trí và thời điểm nếu có thể thu thập mà không gây rò rỉ hoặc vi phạm quyền riêng tư.
 4. So sánh các cách biểu diễn mục tiêu và hàm mất mát nhằm giảm sai số ở các phân khúc; lựa chọn bằng validation trên train, không chọn bằng test cuối.
-5. Nghiên cứu **Conformalized Quantile Regression** [8] hoặc khoảng dự đoán thích ứng theo thang sai số. Đây là hướng đề xuất, **chưa được triển khai hay kiểm chứng trong dự án**. Cần giữ tập calibration/test phù hợp và đánh giá độ bao phủ lẫn độ rộng khoảng ở từng nhóm.
+5. **Conformalized Quantile Regression** [8] đã được triển khai bằng hai mô hình phân vị XGBoost và tập hiệu chỉnh riêng. Kết quả hiện tại là thăm dò trên test đã được phân tích; bước tiếp theo là kiểm chứng độc lập, đánh giá cả độ bao phủ và độ rộng theo từng nhóm.
 6. Theo dõi sai số và dịch chuyển phân bố sau triển khai; định kỳ đánh giá lại khi có nhãn giao dịch thực và quyền sử dụng phù hợp.
 
 Không thể kết luận một hướng đề xuất chắc chắn cải thiện mô hình hiện có nếu chưa có thí nghiệm so sánh công bằng trên dữ liệu độc lập.
@@ -537,3 +537,23 @@ Mã nguồn đầy đủ do dự án tự viết và các file cấu hình cần
 | `pipeline/airflow/compose.yaml` | Các dịch vụ Airflow và PostgreSQL cục bộ |
 
 Phụ lục và ZIP không chứa mật khẩu, `.env`, Git metadata, thư viện đã cài, data lake, dữ liệu thô hay model nhị phân. Tham khảo danh mục đi kèm để biết từng tệp được đóng gói và các giới hạn tái lập.
+
+## Cập nhật mô hình và hệ thống ngày 11/12/2026
+
+CQR và TreeSHAP đã được triển khai; các kết quả gốc về mô hình điểm không thay đổi. CQR fit hai phân vị 5% và 95% trên tập fit, tính điểm hiệu chỉnh trên calibration bằng `max(lower-y, y-upper)`, rồi mở rộng hai đầu bằng phân vị conformal không âm. Cận được đưa về USD, sắp thứ tự và chặn dưới ở 0.
+
+| Thị trường | Phương pháp | Bao phủ chung | Bao phủ nhóm giá thực cao nhất | Độ rộng trung bình USD |
+|---|---|---:|---:|---:|
+| Ames | Split conformal | 93,7% | 78,2% | 117.866 |
+| Ames | CQR | 91,0% | 81,0% | 100.178 |
+| King County | Split conformal | 89,6% | 65,4% | 418.804 |
+| King County | CQR | 89,4% | 82,4% | 483.483 |
+
+Ở King County, độ bao phủ nhóm giá thấp giảm từ 98,3% xuống 82,2%. Vì vậy CQR có đánh đổi, không tốt hơn ở mọi nhóm. Các nhóm dùng giá thực sau giao dịch; không biết nhãn nhóm này khi dự đoán một căn mới. Test đã được dùng để nghiên cứu; các so sánh bổ sung không phải kiểm thử độc lập. Giả định trao đổi không tự được bảo đảm chỉ nhờ chia nhóm ID.
+
+TreeSHAP sử dụng `pred_contribs` của XGBoost. Giá trị tham chiếu cộng với các đóng góp khớp đầu ra trên thang log1p(giá), không phải mức tác động cộng theo USD hoặc quan hệ nhân quả. Tuổi nhà và các biến năm có tương quan.
+
+`prepare_deploy.py` xác nhận dự đoán, độ bao phủ, độ rộng và các nhóm CQR trước khi đồng bộ hai gói API. Pipeline kiểm tra lại checksum silver trước huấn luyện. Các sửa đổi này tăng độ vững của hệ thống và tính nhất quán của artifact; không phải bằng chứng tăng độ chính xác mô hình điểm.
+
+Slide chính thức là `slides/ml-focused/Machine_Learning_Presentation.tex`: 24 slide chính và 4 phụ lục, kèm lời thuyết trình hai người trong `speaking-script/`. Các bản slide trước đó được giữ để tham khảo lịch sử.
+

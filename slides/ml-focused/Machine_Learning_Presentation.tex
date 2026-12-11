@@ -1,0 +1,510 @@
+% Self-contained Beamer presentation: no external images or data files required.
+% Compile with XeLaTeX (twice) or Tectonic. No shell-escape is required.
+% Edit the six member fields below. All charts use project artifacts (December 2026).
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{amsmath,amssymb,booktabs,array,tikz,listings,hyperref}
+\usetikzlibrary{calc,positioning,arrows.meta}
+\definecolor{Ink}{HTML}{19253E}\definecolor{Indigo}{HTML}{5659D6}
+\definecolor{Teal}{HTML}{007F83}\definecolor{Orange}{HTML}{D66F36}
+\definecolor{Muted}{HTML}{52617C}\definecolor{Fog}{HTML}{F2F4FA}
+\definecolor{Line}{HTML}{D9DFEC}\definecolor{Soft}{HTML}{E9EAFE}
+\newcommand{\MemberOne}{[Full name]}
+\newcommand{\MemberOneID}{[Student ID]}
+\newcommand{\MemberTwo}{[Full name]}
+\newcommand{\MemberTwoID}{[Student ID]}
+\newcommand{\MemberThree}{[Full name]}
+\newcommand{\MemberThreeID}{[Student ID]}
+\newcommand{\GroupClass}{[Group / Class]}
+\newif\ifbackup\backupfalse
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Indigo}
+\setbeamercolor{frametitle}{fg=Ink}
+\setbeamercolor{block title}{fg=Indigo,bg=Soft}
+\setbeamercolor{block body}{fg=Ink,bg=Fog}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\color{Teal}\small\raisebox{.15ex}{\rule{.65ex}{.65ex}}}
+\setbeamersize{text margin left=.65cm,text margin right=.65cm}
+\setbeamertemplate{frametitle}{\vspace{.12cm}{\color{Indigo}\fontsize{8}{10}\selectfont\bfseries\MakeUppercase{\insertsectionhead}}\par\vspace{.08cm}\insertframetitle\par\vspace{.10cm}{\color{Line}\hrule}\vspace{.02cm}}
+\setbeamertemplate{footline}{\hbox to\paperwidth{\hspace{.65cm}\color{Muted}\fontsize{7}{9}\selectfont MACHINE LEARNING\quad /\quad RESIDENTIAL MARKET ANALYSIS\hfill\ifbackup APPENDIX \else RESEARCH PRESENTATION \fi\quad\insertframenumber\hspace{.65cm}}\vspace{.15cm}}
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Indigo,pdftitle={Machine Learning: Residential Property Market Analysis},pdfauthor={Machine Learning Project Team}}
+\lstset{language=Python,basicstyle=\ttfamily\scriptsize,keywordstyle=\color{Indigo}\bfseries,stringstyle=\color{Teal},commentstyle=\color{Muted},backgroundcolor=\color{Fog},frame=single,rulecolor=\color{Line},breaklines=true,showstringspaces=false,columns=fullflexible,keepspaces=true,xleftmargin=3pt,xrightmargin=3pt}
+\newcommand{\kicker}[1]{{\color{Indigo}\small\bfseries #1}}
+\newcommand{\source}[1]{\par\vspace{.10cm}{\color{Muted}\fontsize{8}{10}\selectfont #1}}
+\newcommand{\takeaway}[1]{\par\vspace{.12cm}\colorbox{Fog}{\parbox{.95\textwidth}{\vspace{3pt}\small\textcolor{Teal}{\bfseries Key point}\quad #1\vspace{3pt}}}}
+\tikzset{flow/.style={draw=Line,fill=Fog,rounded corners=4pt,align=center,text=Ink,minimum height=.95cm,font=\small},arrow/.style={-{Latex[length=2mm]},thick,Indigo}}
+\begin{document}
+% 01 / Course cover
+{\setbeamercolor{background canvas}{bg=Ink}\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[Indigo] ($(current page.north east)+(-4.4,0)$) rectangle (current page.south east);
+\foreach \i in {0,...,5}{\draw[white,opacity=.10] ($(current page.east)+(-4.2,{-2.5+\i})$)--($(current page.east)+(.2,{-2.5+\i})$);}
+\draw[white!80,line width=1.6pt] ($(current page.east)+(-3.8,-.1)$)--($(current page.east)+(-2.2,1.2)$)--($(current page.east)+(-.6,-.1)$);
+\draw[white!80,line width=1.6pt] ($(current page.east)+(-3.5,-.05)$)--($(current page.east)+(-3.5,-1.4)$)--($(current page.east)+(-.9,-1.4)$)--($(current page.east)+(-.9,-.05)$);
+\draw[white,opacity=.55] ($(current page.east)+(-2.7,-.5)$) rectangle ($(current page.east)+(-2.2,-1)$);
+\fill[white] ($(current page.east)+(-1.6,.8)$) circle(2pt);
+\fill[white] ($(current page.east)+(-2.1,.25)$) circle(2pt);
+\fill[white] ($(current page.east)+(-1.1,1.8)$) circle(2pt);
+\end{tikzpicture}
+{\color{white!60}\small FINAL COURSE PROJECT}\par\vspace{.30cm}
+{\color{white}\fontsize{28}{32}\selectfont\bfseries MACHINE LEARNING}\par
+{\color{white!70}\large Học máy}\par\vspace{.36cm}
+{\color{white}\Large\bfseries Residential Property\\Market Analysis}\par\vspace{.40cm}
+{\color{white!80}\normalsize Lecturer: Thầy N.X Đức}\\[5pt]
+{\color{white!60}\small \GroupClass}\par\vfill
+{\color{white!60}\small Predict. Calibrate. Explain.}
+\end{frame}}
+\section{The project team}
+\begin{frame}{Meet our team}
+\vspace{.15cm}\kicker{Three members. One research workflow.}\par\vspace{.32cm}
+\begin{tabular}{p{.12\textwidth}p{.46\textwidth}p{.28\textwidth}}
+\toprule\textbf{Member} & \textbf{Full name} & \textbf{Student ID}\\\midrule
+01 & \MemberOne & \MemberOneID\\[13pt]
+02 & \MemberTwo & \MemberTwoID\\[13pt]
+03 & \MemberThree & \MemberThreeID\\\bottomrule
+\end{tabular}\par\vspace{.35cm}
+{\color{Muted}\small Group / class: \GroupClass}\par\vfill
+\source{Edit the member and ID commands at the top of this LaTeX file.}
+\end{frame}
+\section{Problem and data}
+\begin{frame}{Estimate a price. Understand its uncertainty.}
+\begin{columns}[T,onlytextwidth]\column{.55\textwidth}
+\kicker{The learning task}\par\vspace{.1cm}
+Given a property's attributes, location and sale year, estimate its historical transaction price.
+\[\widehat y=f(\mathbf x),\qquad y>0\]
+\begin{itemize}\item Supervised tabular regression.\item Separate models for two local markets.\item Evaluate accuracy, uncertainty and errors.\end{itemize}
+\column{.40\textwidth}
+\begin{tikzpicture}[node distance=.28cm]
+\node[flow,text width=4.3cm] (x) {Property + location + year};
+\node[flow,below=of x,fill=Soft,text width=4.3cm] (m) {Trained regression model};
+\node[flow,below=of m,text width=4.3cm] (y) {Price + interval + explanation};
+\draw[arrow](x)--(m);\draw[arrow](m)--(y);
+\end{tikzpicture}
+\end{columns}
+\takeaway{Outputs are historical USD estimates; current market appraisal is outside this study.}
+\end{frame}
+\begin{frame}{Two datasets, two distinct markets}
+\begin{columns}[T,onlytextwidth]\column{.47\textwidth}
+\kicker{AMES, IOWA}\par\vspace{.15cm}{\color{Indigo}\LARGE\bfseries 2,930}\quad transactions\\[6pt]
+\textbf{2006--2010}\quad /\quad 28 neighborhoods in fit data
+\begin{itemize}\item Target: \texttt{Sale\_Price}.\item Snapshot has no reliable property ID.\item Full bathrooms only.\end{itemize}
+\column{.47\textwidth}\kicker{KING COUNTY, WASHINGTON}\par\vspace{.15cm}{\color{Teal}\LARGE\bfseries 21,613}\quad transactions\\[6pt]
+\textbf{2014--2015}\quad /\quad ZIP-based location
+\begin{itemize}\item Target: \texttt{price}.\item Property ID groups repeated sales.\item Fractional bathroom counts.\end{itemize}
+\end{columns}
+\source{Sources: De Cock (2011), Rdatasets/modeldata Ames snapshot; University of Chicago King County description and project CSV snapshot. Full links in references.}
+\takeaway{Different feature semantics and price scales motivate separate models.}
+\end{frame}
+\begin{frame}{Price distributions motivate a log target}
+% BEGIN GENERATED:HISTOGRAM
+\centering\begin{tikzpicture}[x=1.68cm,y=6.4cm]
+\node[font=\bfseries,text=Ink] at (1.500,0.480) {Ames};
+\fill[Indigo,rounded corners=.4pt] (0.0100,0) rectangle (0.1400,0.00068);
+\fill[Indigo,rounded corners=.4pt] (0.1600,0) rectangle (0.2900,0.00000);
+\fill[Indigo,rounded corners=.4pt] (0.3100,0) rectangle (0.4400,0.00000);
+\fill[Indigo,rounded corners=.4pt] (0.4600,0) rectangle (0.5900,0.00171);
+\fill[Indigo,rounded corners=.4pt] (0.6100,0) rectangle (0.7400,0.00444);
+\fill[Indigo,rounded corners=.4pt] (0.7600,0) rectangle (0.8900,0.02014);
+\fill[Indigo,rounded corners=.4pt] (0.9100,0) rectangle (1.0400,0.10614);
+\fill[Indigo,rounded corners=.4pt] (1.0600,0) rectangle (1.1900,0.35051);
+\fill[Indigo,rounded corners=.4pt] (1.2100,0) rectangle (1.3400,0.29693);
+\fill[Indigo,rounded corners=.4pt] (1.3600,0) rectangle (1.4900,0.15358);
+\fill[Indigo,rounded corners=.4pt] (1.5100,0) rectangle (1.6400,0.05461);
+\fill[Indigo,rounded corners=.4pt] (1.6600,0) rectangle (1.7900,0.01058);
+\fill[Indigo,rounded corners=.4pt] (1.8100,0) rectangle (1.9400,0.00068);
+\fill[Indigo,rounded corners=.4pt] (1.9600,0) rectangle (2.0900,0.00000);
+\fill[Indigo,rounded corners=.4pt] (2.1100,0) rectangle (2.2400,0.00000);
+\fill[Indigo,rounded corners=.4pt] (2.2600,0) rectangle (2.3900,0.00000);
+\fill[Indigo,rounded corners=.4pt] (2.4100,0) rectangle (2.5400,0.00000);
+\fill[Indigo,rounded corners=.4pt] (2.5600,0) rectangle (2.6900,0.00000);
+\fill[Indigo,rounded corners=.4pt] (2.7100,0) rectangle (2.8400,0.00000);
+\fill[Indigo,rounded corners=.4pt] (2.8600,0) rectangle (2.9900,0.00000);
+\draw[Muted] (0,.4)--(0,0)--(3,0);
+\node[font=\fontsize{7}{8}\selectfont,anchor=east,text=Muted] at (-0.035,0.000) {0\%};
+\node[font=\fontsize{7}{8}\selectfont,anchor=east,text=Muted] at (-0.035,0.200) {20\%};
+\node[font=\fontsize{7}{8}\selectfont,anchor=east,text=Muted] at (-0.035,0.400) {40\%};
+\node[font=\fontsize{7}{8}\selectfont,anchor=north] at (0.000,-0.030) {10,000};
+\node[font=\fontsize{7}{8}\selectfont,anchor=north] at (1.000,-0.030) {100,000};
+\node[font=\fontsize{7}{8}\selectfont,anchor=north] at (2.000,-0.030) {1,000,000};
+\node[font=\fontsize{7}{8}\selectfont,anchor=north] at (3.000,-0.030) {10,000,000};
+\node[font=\scriptsize,text=Muted] at (1.500,-0.095) {Price (USD; logarithmic axis)};
+\end{tikzpicture}\hspace{.7cm}\begin{tikzpicture}[x=1.68cm,y=6.4cm]
+\node[font=\bfseries,text=Ink] at (1.500,0.480) {King County};
+\fill[Teal,rounded corners=.4pt] (0.0100,0) rectangle (0.1400,0.00000);
+\fill[Teal,rounded corners=.4pt] (0.1600,0) rectangle (0.2900,0.00000);
+\fill[Teal,rounded corners=.4pt] (0.3100,0) rectangle (0.4400,0.00000);
+\fill[Teal,rounded corners=.4pt] (0.4600,0) rectangle (0.5900,0.00000);
+\fill[Teal,rounded corners=.4pt] (0.6100,0) rectangle (0.7400,0.00000);
+\fill[Teal,rounded corners=.4pt] (0.7600,0) rectangle (0.8900,0.00009);
+\fill[Teal,rounded corners=.4pt] (0.9100,0) rectangle (1.0400,0.00231);
+\fill[Teal,rounded corners=.4pt] (1.0600,0) rectangle (1.1900,0.00911);
+\fill[Teal,rounded corners=.4pt] (1.2100,0) rectangle (1.3400,0.05325);
+\fill[Teal,rounded corners=.4pt] (1.3600,0) rectangle (1.4900,0.17522);
+\fill[Teal,rounded corners=.4pt] (1.5100,0) rectangle (1.6400,0.25050);
+\fill[Teal,rounded corners=.4pt] (1.6600,0) rectangle (1.7900,0.24888);
+\fill[Teal,rounded corners=.4pt] (1.8100,0) rectangle (1.9400,0.16222);
+\fill[Teal,rounded corners=.4pt] (1.9600,0) rectangle (2.0900,0.05839);
+\fill[Teal,rounded corners=.4pt] (2.1100,0) rectangle (2.2400,0.02577);
+\fill[Teal,rounded corners=.4pt] (2.2600,0) rectangle (2.3900,0.00981);
+\fill[Teal,rounded corners=.4pt] (2.4100,0) rectangle (2.5400,0.00342);
+\fill[Teal,rounded corners=.4pt] (2.5600,0) rectangle (2.6900,0.00069);
+\fill[Teal,rounded corners=.4pt] (2.7100,0) rectangle (2.8400,0.00028);
+\fill[Teal,rounded corners=.4pt] (2.8600,0) rectangle (2.9900,0.00005);
+\draw[Muted] (0,.4)--(0,0)--(3,0);
+\node[font=\fontsize{7}{8}\selectfont,anchor=east,text=Muted] at (-0.035,0.000) {0\%};
+\node[font=\fontsize{7}{8}\selectfont,anchor=east,text=Muted] at (-0.035,0.200) {20\%};
+\node[font=\fontsize{7}{8}\selectfont,anchor=east,text=Muted] at (-0.035,0.400) {40\%};
+\node[font=\fontsize{7}{8}\selectfont,anchor=north] at (0.000,-0.030) {10,000};
+\node[font=\fontsize{7}{8}\selectfont,anchor=north] at (1.000,-0.030) {100,000};
+\node[font=\fontsize{7}{8}\selectfont,anchor=north] at (2.000,-0.030) {1,000,000};
+\node[font=\fontsize{7}{8}\selectfont,anchor=north] at (3.000,-0.030) {10,000,000};
+\node[font=\scriptsize,text=Muted] at (1.500,-0.095) {Price (USD; logarithmic axis)};
+\end{tikzpicture}
+
+% END GENERATED:HISTOGRAM
+\takeaway{Fit on $z=\log(1+y)$; return USD with $\widehat y=\exp(\widehat z)-1$. This compresses the price tail.}
+\source{Y-axis: share of transactions. Plots use log10(price) for readable axes; training uses log1p(price). Each histogram is normalized within its market.}
+\end{frame}
+\begin{frame}{Choose features available at prediction time}
+\begin{columns}[T,onlytextwidth]\column{.52\textwidth}
+\kicker{Unified inputs}\begin{itemize}\item Living area and lot area (ft$^2$).\item Bedrooms and bathrooms.\item Construction year and sale year.\item Neighborhood / ZIP code as a category.\end{itemize}
+\[\text{house age}=\max(0,\text{sale year}-\text{built year})\]
+\column{.44\textwidth}\kicker{Data quality decisions}\begin{itemize}\item No missing values in selected snapshot inputs; imputation remains in the pipeline.\item Built-after-sale records: 1 Ames, 12 King. Age clipped at zero.\item Atypical records retained rather than silently relabeled.\end{itemize}\end{columns}
+\source{The compact feature set supports the input form but omits many quality attributes. This can limit predictive accuracy.}
+\end{frame}
+\section{Experimental design}
+\begin{frame}{Split before fitting anything}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[Indigo,rounded corners=3pt](0,0)rectangle(7.55,.75);
+\fill[Teal](7.55,0)rectangle(9.44,.75);
+\fill[Orange,rounded corners=3pt](9.44,0)rectangle(11.8,.75);
+\node[white,font=\bfseries]at(3.77,.38){FIT $\sim$64\%};\node[white,font=\small\bfseries]at(8.5,.38){CAL $\sim$16\%};\node[white,font=\small\bfseries]at(10.62,.38){TEST $\sim$20\%};
+\node[align=center,text=Muted,font=\small]at(3.77,-.5){5-fold grouped CV\\select and fit the point model};
+\node[align=center,text=Muted,font=\small]at(8.5,-.5){interval\\calibration};
+\node[align=center,text=Muted,font=\small]at(10.62,-.5){final metrics\\and diagnostics};
+\end{tikzpicture}\par\vspace{.25cm}
+\begin{tabular}{lrrr}\toprule&\textbf{Fit}&\textbf{Calibration}&\textbf{Test}\\\midrule Ames&1,875&469&586\\King County&13,821&3,468&4,324\\\bottomrule\end{tabular}
+\source{GroupShuffleSplit by property ID in King; one group per row in Ames. Exact proportions vary with group size. Ames may still contain repeated properties.}
+\end{frame}
+\begin{frame}[fragile]{Preprocessing belongs inside cross-validation}
+\begin{columns}[T,onlytextwidth]\column{.44\textwidth}
+\kicker{Why these steps?}\begin{itemize}\item Median imputation: robust fallback for numeric inputs.\item Standardization: supports Ridge regularization.\item One-hot location: avoids numeric ordering of ZIP codes.\end{itemize}
+\column{.53\textwidth}\begin{lstlisting}
+model = TransformedTargetRegressor(
+  regressor=Pipeline([
+    ('features', feature_engineering),
+    ('preprocess', preprocessor),
+    ('model', estimator)]),
+  func=np.log1p,
+  inverse_func=np.expm1)
+\end{lstlisting}\small Transformations are refit in each training fold. Test data never fit the encoders or scalers.\end{columns}
+\source{Adapted from train.py. Numeric pipeline: median + StandardScaler; categorical: mode + OneHotEncoder(handle\_unknown='ignore').}
+\end{frame}
+\begin{frame}{Compare simple and flexible model families}
+\small\begin{tabular}{p{.20\textwidth}p{.31\textwidth}p{.37\textwidth}}\toprule
+\textbf{Candidate}&\textbf{Learning principle}&\textbf{Reason to include it}\\\midrule
+Median baseline&Constant training median&Minimum reference performance\\[6pt]
+Ridge ($\alpha=10$)&Linear fit with $L_2$ shrinkage&Regularized linear baseline\\[6pt]
+Random forest&Average of randomized trees&Nonlinear effects and interactions\\[6pt]
+XGBoost&Sequential regularized trees&Flexible fit; compare depths 3 and 4\\\bottomrule\end{tabular}
+\takeaway{All candidates use the same input features, partitions and target transformation.}
+\end{frame}
+\begin{frame}{XGBoost learns through incremental corrections}
+\begin{columns}[T,onlytextwidth]\column{.55\textwidth}
+\[\widehat z^{(t)}(\mathbf x)=\widehat z^{(t-1)}(\mathbf x)+\eta f_t(\mathbf x)\]
+\[\mathcal L=\sum_i\ell(z_i,\widehat z_i)+\sum_t\Omega(f_t)\]
+\begin{tikzpicture}[node distance=.25cm]
+\node[flow,minimum width=1.5cm] (a) {Tree 1};\node[flow,right=of a,minimum width=1.5cm] (b) {Tree 2};\node[flow,right=of b,minimum width=1.5cm] (c) {Tree $t$};
+\draw[arrow](a)--(b);\draw[arrow](b)--node[above,font=\small]{$\cdots$}(c);
+\end{tikzpicture}
+\column{.40\textwidth}\kicker{Selected configuration}\begin{itemize}\item 250 trees; maximum depth 4.\item Learning rate $\eta=0.05$.\item Row and column subsampling: 0.85.\item Seed 42; two CPU threads.\end{itemize}
+\end{columns}\source{Boosting fits in log-price space. Depth, shrinkage and sampling constrain complexity; the tested grid is deliberately small.}
+\end{frame}
+\begin{frame}[fragile]{Select by validation error, then evaluate}
+\begin{lstlisting}
+cv = GroupKFold(n_splits=5)
+for name, estimator in candidates.items():
+    result = cross_validate(
+        make_model(estimator), X.iloc[fit], y.iloc[fit],
+        groups=groups[fit], cv=cv,
+        scoring={'rmse': 'neg_root_mean_squared_error',
+                 'mae': 'neg_mean_absolute_error', 'r2': 'r2'})
+    # Choose the lowest mean CV RMSE; fit once on the fit subset.
+\end{lstlisting}
+\takeaway{Model selection uses the fit partition only; metrics are computed after reversing the log target transform.}
+\source{Adapted from train.py. No hyperparameter choice uses the calibration labels or the original test scores. Later CQR analysis reuses the examined test set.}
+\end{frame}
+\section{Results and diagnostics}
+\begin{frame}{One score cannot describe every error}
+\begin{columns}[T,onlytextwidth]\column{.48\textwidth}
+\[\mathrm{MAE}=\frac1n\sum_i|y_i-\widehat y_i|\]
+\[\mathrm{RMSE}=\sqrt{\frac1n\sum_i(y_i-\widehat y_i)^2}\]
+\[R^2=1-\frac{\sum_i(y_i-\widehat y_i)^2}{\sum_i(y_i-\overline y)^2}\]
+\column{.47\textwidth}\kicker{Read the metrics together}\begin{itemize}\item MAE: mean error magnitude in USD.\item RMSE: emphasizes costly large errors.\item $R^2$: fit relative to a mean predictor.\item Bias $=\operatorname{mean}(\widehat y-y)$: direction of systematic error.\end{itemize}\end{columns}
+\source{Interval quality is evaluated separately using coverage and width. $R^2$ is not a causal explanation.}
+\end{frame}
+\begin{frame}{XGBoost wins the tested CV comparison}
+% BEGIN GENERATED:CVPLOT
+\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\bfseries,text=Ink] at (3.100,3.800) {Ames};
+\node[anchor=west,font=\scriptsize] at (0.000,3.100) {XGBoost d4};
+\fill[Indigo,rounded corners=1pt] (1.85,2.960) rectangle (2.827,3.240);
+\draw[Muted] (2.791,3.100)--(2.863,3.100);
+\node[anchor=west,font=\scriptsize] at (5.000,3.100) {29.6};
+\node[anchor=west,font=\scriptsize] at (0.000,2.520) {XGBoost d3};
+\fill[Teal!45,rounded corners=1pt] (1.85,2.380) rectangle (2.847,2.660);
+\draw[Muted] (2.812,2.520)--(2.883,2.520);
+\node[anchor=west,font=\scriptsize] at (5.000,2.520) {30.2};
+\node[anchor=west,font=\scriptsize] at (0.000,1.940) {Random forest};
+\fill[Teal!45,rounded corners=1pt] (1.85,1.800) rectangle (2.921,2.080);
+\draw[Muted] (2.841,1.940)--(3.001,1.940);
+\node[anchor=west,font=\scriptsize] at (5.000,1.940) {32.4};
+\node[anchor=west,font=\scriptsize] at (0.000,1.360) {Ridge};
+\fill[Teal!45,rounded corners=1pt] (1.85,1.220) rectangle (2.935,1.500);
+\draw[Muted] (2.867,1.360)--(3.003,1.360);
+\node[anchor=west,font=\scriptsize] at (5.000,1.360) {32.8};
+\node[anchor=west,font=\scriptsize] at (0.000,0.780) {Median};
+\fill[Teal!45,rounded corners=1pt] (1.85,0.640) rectangle (4.415,0.920);
+\draw[Muted] (4.231,0.780)--(4.600,0.780);
+\node[anchor=west,font=\scriptsize] at (5.000,0.780) {77.6};
+\node[font=\scriptsize,text=Muted] at (3.100,-0.050) {RMSE (USD thousands); lower is better};
+\path (0,-.25) rectangle (6.15,4);\end{tikzpicture}\hspace{.1cm}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\bfseries,text=Ink] at (3.100,3.800) {King County};
+\node[anchor=west,font=\scriptsize] at (0.000,3.100) {XGBoost d4};
+\fill[Indigo,rounded corners=1pt] (1.85,2.960) rectangle (2.932,3.240);
+\draw[Muted] (2.864,3.100)--(2.999,3.100);
+\node[anchor=west,font=\scriptsize] at (5.000,3.100) {188.9};
+\node[anchor=west,font=\scriptsize] at (0.000,2.520) {Random forest};
+\fill[Teal!45,rounded corners=1pt] (1.85,2.380) rectangle (2.972,2.660);
+\draw[Muted] (2.909,2.520)--(3.035,2.520);
+\node[anchor=west,font=\scriptsize] at (5.000,2.520) {195.9};
+\node[anchor=west,font=\scriptsize] at (0.000,1.940) {XGBoost d3};
+\fill[Teal!45,rounded corners=1pt] (1.85,1.800) rectangle (2.982,2.080);
+\draw[Muted] (2.922,1.940)--(3.042,1.940);
+\node[anchor=west,font=\scriptsize] at (5.000,1.940) {197.8};
+\node[anchor=west,font=\scriptsize] at (0.000,1.360) {Ridge};
+\fill[Teal!45,rounded corners=1pt] (1.85,1.220) rectangle (3.521,1.500);
+\draw[Muted] (2.442,1.360)--(4.600,1.360);
+\node[anchor=west,font=\scriptsize] at (5.000,1.360) {291.9};
+\node[anchor=west,font=\scriptsize] at (0.000,0.780) {Median};
+\fill[Teal!45,rounded corners=1pt] (1.85,0.640) rectangle (3.971,0.920);
+\draw[Muted] (3.878,0.780)--(4.063,0.780);
+\node[anchor=west,font=\scriptsize] at (5.000,0.780) {370.4};
+\node[font=\scriptsize,text=Muted] at (3.100,-0.050) {RMSE (USD thousands); lower is better};
+\path (0,-.25) rectangle (6.15,4);\end{tikzpicture}
+
+% END GENERATED:CVPLOT
+\takeaway{CV RMSE reduction versus the median baseline: 61.9\% in Ames; 49.0\% in King County.}
+\source{Mean and fold standard deviation over 5 grouped folds. Compare candidates within each market; the two price scales differ.}
+\end{frame}
+\begin{frame}{Held-out point estimates: good fit, uneven errors}
+\vspace{.2cm}\centering
+\begin{tabular}{lrrr}\toprule\textbf{Test set}&\textbf{MAE}&\textbf{RMSE}&\textbf{$R^2$}\\\midrule
+Ames&\$21,115&\$33,039&0.864\\[8pt]
+King County&\$103,218&\$195,833&0.725\\\bottomrule\end{tabular}\par\vspace{.35cm}
+\begin{columns}[T,onlytextwidth]\column{.48\textwidth}\raggedright\kicker{What this supports}\par XGBoost outperforms the simple reference in cross-validation and provides useful aggregate fit.
+\column{.48\textwidth}\raggedright\kicker{What it does not show}\par A high aggregate score does not imply small errors for expensive or unusual properties.\end{columns}
+\source{Existing model artifacts were revalidated during the audit; no new accuracy gain is claimed from robustness changes.}
+\end{frame}
+\begin{frame}{The expensive-house segment is the weak point}
+% BEGIN GENERATED:ERRORPLOT
+\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\bfseries] at (2.600,3.650) {Ames};
+\node[font=\scriptsize,text=Muted] at (2.600,3.250) {Mean absolute error (USD thousands)};
+\fill[Teal,rounded corners=1pt] (0.850,.35) rectangle (1.450,1.163);
+\node[font=\scriptsize] at (1.150,1.343) {16.6};
+\node[font=\scriptsize,text=Muted] at (1.150,0.080) {Q1};
+\fill[Teal,rounded corners=1pt] (1.980,.35) rectangle (2.580,0.962);
+\node[font=\scriptsize] at (2.280,1.142) {12.5};
+\node[font=\scriptsize,text=Muted] at (2.280,0.080) {Q2};
+\fill[Teal,rounded corners=1pt] (3.110,.35) rectangle (3.710,1.232);
+\node[font=\scriptsize] at (3.410,1.412) {18.0};
+\node[font=\scriptsize,text=Muted] at (3.410,0.080) {Q3};
+\fill[Orange,rounded corners=1pt] (4.240,.35) rectangle (4.840,2.180);
+\node[font=\scriptsize] at (4.540,2.360) {37.4};
+\node[font=\scriptsize,text=Muted] at (4.540,0.080) {Q4};
+\draw[Line] (.6,2.8)--(.6,.35)--(5.1,.35);\node[anchor=east,font=\fontsize{7}{8}\selectfont,text=Muted] at (0.500,0.350) {0};
+\node[anchor=east,font=\fontsize{7}{8}\selectfont,text=Muted] at (0.500,1.575) {25};
+\node[anchor=east,font=\fontsize{7}{8}\selectfont,text=Muted] at (0.500,2.800) {50};
+\node[font=\scriptsize,text=Muted] at (2.800,-0.300) {Actual price quartile (Q4 = most expensive)};
+\path (0,-.55) rectangle (6,3.9);\end{tikzpicture}\hspace{.15cm}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\bfseries] at (2.600,3.650) {King County};
+\node[font=\scriptsize,text=Muted] at (2.600,3.250) {Mean absolute error (USD thousands)};
+\fill[Teal,rounded corners=1pt] (0.850,.35) rectangle (1.450,0.937);
+\node[font=\scriptsize] at (1.150,1.117) {59.9};
+\node[font=\scriptsize,text=Muted] at (1.150,0.080) {Q1};
+\fill[Teal,rounded corners=1pt] (1.980,.35) rectangle (2.580,0.890);
+\node[font=\scriptsize] at (2.280,1.070) {55.1};
+\node[font=\scriptsize,text=Muted] at (2.280,0.080) {Q2};
+\fill[Teal,rounded corners=1pt] (3.110,.35) rectangle (3.710,1.143);
+\node[font=\scriptsize] at (3.410,1.323) {80.9};
+\node[font=\scriptsize,text=Muted] at (3.410,0.080) {Q3};
+\fill[Orange,rounded corners=1pt] (4.240,.35) rectangle (4.840,2.497);
+\node[font=\scriptsize] at (4.540,2.677) {219.1};
+\node[font=\scriptsize,text=Muted] at (4.540,0.080) {Q4};
+\draw[Line] (.6,2.8)--(.6,.35)--(5.1,.35);\node[anchor=east,font=\fontsize{7}{8}\selectfont,text=Muted] at (0.500,0.350) {0};
+\node[anchor=east,font=\fontsize{7}{8}\selectfont,text=Muted] at (0.500,1.575) {125};
+\node[anchor=east,font=\fontsize{7}{8}\selectfont,text=Muted] at (0.500,2.800) {250};
+\node[font=\scriptsize,text=Muted] at (2.800,-0.300) {Actual price quartile (Q4 = most expensive)};
+\path (0,-.55) rectangle (6,3.9);\end{tikzpicture}
+
+% END GENERATED:ERRORPLOT
+\takeaway{King Q4: mean bias $-\$166,990$; 78.3\% of these houses are underpredicted.}
+\source{Each panel has its own labeled y-scale. Quartiles use actual test price and are diagnostic groups known after the sale; they cannot label a new input before its price is observed.}
+\end{frame}
+\section{Uncertainty and interpretation}
+\begin{frame}{Split conformal: calibrate a prediction interval}
+\begin{columns}[T,onlytextwidth]\column{.52\textwidth}
+\begin{enumerate}\item Fit the point model on the fit subset.\item On calibration data: $r_i=|y_i-\widehat y_i|$.\item Select the conformal residual quantile $q$.\item Return $[\max(0,\widehat y-q),\widehat y+q]$.\end{enumerate}
+\column{.43\textwidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[Muted](0,0)--(5.2,0);\draw[Indigo,line width=9pt](.6,0)--(4.6,0);\fill[Teal](2.6,0)circle(4pt);
+\node[above=.3cm,align=center]at(2.6,0){Point\\$\widehat y$};\node[below=.25cm]at(.6,0){$\widehat y-q$};\node[below=.25cm]at(4.6,0){$\widehat y+q$};
+\node[text=Muted,align=center,font=\small]at(2.6,-1.15){One USD radius per market\\can misfit different price levels.};
+\end{tikzpicture}\end{columns}
+\takeaway{The 90\% target is marginal under exchangeability. Group splitting alone does not establish this assumption or guarantee coverage for each price group.}
+\end{frame}
+\begin{frame}{CQR adapts the interval to the property}
+\begin{columns}[T,onlytextwidth]\column{.54\textwidth}
+\kicker{Conformalized Quantile Regression}\begin{itemize}\item Fit XGBoost quantiles at 5\% and 95\%.\item Invert predictions to USD and sort endpoints.\item Calibrate a correction using separate data.\end{itemize}
+\[s_i=\max(\widehat q_{.05}(\mathbf x_i)-y_i,\; y_i-\widehat q_{.95}(\mathbf x_i))\]
+\column{.42\textwidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\l/\r/\lab in {1.4/1.3/3.4/A,0.4/.6/4.4/B}{\draw[Line](0,\y)--(4.9,\y);\draw[Teal,line width=7pt](\l,\y)--(\r,\y);\node[left,text=Muted]at(0,\y){\lab};}
+\node[align=center,text=Muted,font=\small]at(2.5,-.45){Different inputs\\can receive different widths.};
+\end{tikzpicture}\end{columns}
+\source{This implementation clamps the conformal correction to $\ge0$ and clips prices at zero. CQR and the point estimator are separate models.}
+\end{frame}
+\begin{frame}{Adaptive intervals bring a measurable trade-off}
+% BEGIN GENERATED:CQRCHART
+\centering\begin{tikzpicture}[x=1cm,y=.84cm]
+\node[font=\bfseries] at (2.500,3.200) {Ames};
+\fill[Indigo] (0.650,.35) rectangle (0.930,2.456);
+\node[font=\fontsize{6.5}{7}\selectfont] at (0.790,2.586) {98};
+\fill[Teal] (1.000,.35) rectangle (1.280,2.282);
+\node[font=\fontsize{6.5}{7}\selectfont] at (1.140,2.412) {90};
+\node[font=\scriptsize,text=Muted] at (0.970,0.080) {Q1};
+\fill[Indigo] (1.830,.35) rectangle (2.110,2.485);
+\node[font=\fontsize{6.5}{7}\selectfont] at (1.970,2.615) {99};
+\fill[Teal] (2.180,.35) rectangle (2.460,2.441);
+\node[font=\fontsize{6.5}{7}\selectfont] at (2.320,2.571) {97};
+\node[font=\scriptsize,text=Muted] at (2.150,0.080) {Q2};
+\fill[Indigo] (3.010,.35) rectangle (3.290,2.485);
+\node[font=\fontsize{6.5}{7}\selectfont] at (3.150,2.615) {99};
+\fill[Teal] (3.360,.35) rectangle (3.640,2.410);
+\node[font=\fontsize{6.5}{7}\selectfont] at (3.500,2.540) {96};
+\node[font=\scriptsize,text=Muted] at (3.330,0.080) {Q3};
+\fill[Indigo] (4.190,.35) rectangle (4.470,2.032);
+\node[font=\fontsize{6.5}{7}\selectfont] at (4.330,2.162) {78};
+\fill[Teal] (4.540,.35) rectangle (4.820,2.090);
+\node[font=\fontsize{6.5}{7}\selectfont] at (4.680,2.220) {81};
+\node[font=\scriptsize,text=Muted] at (4.510,0.080) {Q4};
+\draw[Orange,dashed] (.4,2.285)--(5.2,2.285);\node[font=\scriptsize,text=Orange] at (5.200,2.650) {90\%};
+\path (0,-.1) rectangle (6,3.5);\end{tikzpicture}\hspace{.1cm}\begin{tikzpicture}[x=1cm,y=.84cm]
+\node[font=\bfseries] at (2.500,3.200) {King County};
+\fill[Indigo] (0.650,.35) rectangle (0.930,2.464);
+\node[font=\fontsize{6.5}{7}\selectfont] at (0.790,2.594) {98};
+\fill[Teal] (1.000,.35) rectangle (1.280,2.118);
+\node[font=\fontsize{6.5}{7}\selectfont] at (1.140,2.248) {82};
+\node[font=\scriptsize,text=Muted] at (0.970,0.080) {Q1};
+\fill[Indigo] (1.830,.35) rectangle (2.110,2.451);
+\node[font=\fontsize{6.5}{7}\selectfont] at (1.970,2.581) {98};
+\fill[Teal] (2.180,.35) rectangle (2.460,2.443);
+\node[font=\fontsize{6.5}{7}\selectfont] at (2.320,2.573) {97};
+\node[font=\scriptsize,text=Muted] at (2.150,0.080) {Q2};
+\fill[Indigo] (3.010,.35) rectangle (3.290,2.425);
+\node[font=\fontsize{6.5}{7}\selectfont] at (3.150,2.555) {97};
+\fill[Teal] (3.360,.35) rectangle (3.640,2.404);
+\node[font=\fontsize{6.5}{7}\selectfont] at (3.500,2.534) {96};
+\node[font=\scriptsize,text=Muted] at (3.330,0.080) {Q3};
+\fill[Indigo] (4.190,.35) rectangle (4.470,1.757);
+\node[font=\fontsize{6.5}{7}\selectfont] at (4.330,1.887) {65};
+\fill[Teal] (4.540,.35) rectangle (4.820,2.122);
+\node[font=\fontsize{6.5}{7}\selectfont] at (4.680,2.252) {82};
+\node[font=\scriptsize,text=Muted] at (4.510,0.080) {Q4};
+\draw[Orange,dashed] (.4,2.285)--(5.2,2.285);\node[font=\scriptsize,text=Orange] at (5.200,2.650) {90\%};
+\path (0,-.1) rectangle (6,3.5);\end{tikzpicture}\par
+{\small\textcolor{Indigo}{\rule{9pt}{7pt}} Fixed conformal\quad\textcolor{Teal}{\rule{9pt}{7pt}} CQR\quad \textcolor{Orange}{---} 90\% target}\par\vspace{.12cm}
+\small\begin{tabular}{lcc}\toprule & \textbf{Ames} & \textbf{King County}\\\midrule Mean width (fixed $\rightarrow$ CQR)&\$117,866 $\rightarrow$ \$100,178&\$418,804 $\rightarrow$ \$483,483\\\bottomrule\end{tabular}
+\source{King: Q4 coverage rises 65.4\% $\rightarrow$ 82.4\%, but Q1 falls 98.3\% $\rightarrow$ 82.2\%. Bars show coverage (\%); Q1--Q4 are actual-price quartiles.}
+
+% END GENERATED:CQRCHART
+\source{Exploratory reused-test comparison; subgroup coverage is not guaranteed.}
+\end{frame}
+\begin{frame}{Explain global reliance and local predictions}
+\begin{columns}[T,onlytextwidth]\column{.48\textwidth}
+\kicker{GLOBAL / PERMUTATION}\par\vspace{.1cm}Shuffle one input, then measure the increase in test MAE.
+\begin{itemize}\item Top Ames inputs: living area, built year, lot area.\item Top King inputs: living area, location, lot area.\end{itemize}
+\column{.48\textwidth}\kicker{LOCAL / TREESHAP}\par\vspace{.1cm}Allocate one model output around a reference value.
+\[\widehat z=\phi_0+\sum_j\phi_j\]
+\begin{itemize}\item Native XGBoost feature contributions.\item One-hot location values are grouped.\end{itemize}\end{columns}
+\takeaway{SHAP values add in log1p(price), not USD. Correlated inputs and model attributions do not establish causality.}
+\source{Permutation importance: up to 500 test rows, 5 repeats, calculated after point-model selection.}
+\end{frame}
+\begin{frame}{One hypothetical property, a complete response}
+\begin{columns}[T,onlytextwidth]\column{.43\textwidth}\kicker{AMES / BLOOMINGTON HEIGHTS}\begin{itemize}\item 1,800 ft$^2$ living; 8,000 ft$^2$ lot.\item 3 bedrooms; 2 full bathrooms.\item Built 1970; transaction year 2010.\end{itemize}
+\column{.53\textwidth}{\color{Indigo}\LARGE\bfseries \$162,769}\par\small Predicted historical sale price\\[9pt]
+\textbf{Fixed interval}\quad \$103,831--\$221,707\\[4pt]
+\textbf{CQR interval}\quad \$123,037--\$215,242\\[9pt]
+\small\textbf{Local contribution example}\\Living area $+0.124$; built year $-0.077$ (log-price).\end{columns}
+\source{Illustrative input verified through the API; it has no ground-truth sale price. A CQR interval need not contain the estimate from the separate point model.}
+\end{frame}
+\section{Validity and conclusions}
+\begin{frame}{A time-based check tests a different scenario}
+\begin{columns}[T,onlytextwidth]\column{.47\textwidth}\kicker{AMES}\par\vspace{.15cm}{\Large\bfseries Before 2010 $\rightarrow$ 2010}\\[8pt]
+Train 2,589; test 341\\[7pt]RMSE \$27,730\quad $R^2=0.862$
+\column{.47\textwidth}\kicker{KING COUNTY}\par\vspace{.15cm}{\Large\bfseries 2014 $\rightarrow$ 2015}\\[8pt]
+Train 14,497; test 6,980\\[7pt]RMSE \$194,089\quad $R^2=0.714$\end{columns}
+\vspace{.3cm}\begin{itemize}\item King excludes 136 earlier transactions with test property IDs.\item Fixed model configuration; this dataset has been examined before.\item Different test periods and sizes prevent a causal comparison with the random holdout.\end{itemize}
+\source{These are exploratory temporal diagnostics, not a fresh external evaluation.}
+\end{frame}
+\begin{frame}{What should be tested next?}
+\begin{columns}[T,onlytextwidth]\column{.47\textwidth}\kicker{CURRENT LIMITS}\begin{itemize}\item Historical data from two US markets.\item Ames has no reliable property IDs.\item Compact inputs omit quality attributes.\item CQR reuses an examined test set.\end{itemize}
+\column{.49\textwidth}\kicker{RESEARCH PRIORITIES}\begin{itemize}\item New temporal and geographic holdouts.\item More informative features available at inference.\item Independent evaluation of high-price error and interval coverage.\end{itemize}\end{columns}
+\takeaway{Better validation is more valuable than tuning repeatedly against the same test results.}
+\source{Supporting prototype: a separate web/API demo and a local Airflow pipeline reproduce and present the ML workflow; deployment is not the research contribution.}
+\end{frame}
+\begin{frame}{Selected references}
+\small\begin{enumerate}\item De Cock (2011). \href{https://doi.org/10.1080/10691898.2011.11889627}{Ames, Iowa housing data}; snapshot: \href{https://vincentarelbundock.github.io/Rdatasets/csv/modeldata/ames.csv}{Rdatasets/modeldata}.\item University of Chicago. \href{https://geodacenter.github.io/data-and-lab/KingCounty-HouseSales2015/}{King County home sales}; project \href{https://raw.githubusercontent.com/jmatth11/King-County-House-Data-Set/master/kc_house_data.csv}{CSV snapshot}.\item Chen and Guestrin (2016). \href{https://arxiv.org/abs/1603.02754}{XGBoost: A Scalable Tree Boosting System}.\item Romano, Patterson and Candès (2019). \href{https://proceedings.neurips.cc/paper_files/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html}{Conformalized Quantile Regression}.\item Lundberg and Lee (2017). \href{https://arxiv.org/abs/1705.07874}{A Unified Approach to Interpreting Model Predictions}.\end{enumerate}
+\source{Implementation evidence: train.py, cqr.py, features.py, saved artifacts and API tests. Dataset identity checksums do not establish redistribution rights.}
+\end{frame}
+{\setbeamercolor{background canvas}{bg=Ink}\begin{frame}[plain]
+\vspace{.2cm}{\color{white!60}\small CONCLUSIONS}\par\vspace{.5cm}
+{\color{white}\fontsize{28}{34}\selectfont\bfseries Accuracy is the start.\\Reliability is the goal.}\par\vspace{.5cm}
+{\color{white!75}\large Group-aware evaluation. Calibrated uncertainty.\\Transparent model explanations.}\par\vfill
+{\color{white}\Large\bfseries Questions \& discussion}
+\end{frame}}
+\appendix\backuptrue\setcounter{framenumber}{0}
+\section{Appendix / supporting detail}
+\begin{frame}{Feature mapping and source semantics}
+\small\begin{tabular}{lll}\toprule\textbf{Unified feature}&\textbf{Ames}&\textbf{King County}\\\midrule
+Living area&Gr\_Liv\_Area&sqft\_living\\Lot area&Lot\_Area&sqft\_lot\\Bedrooms&Bedroom\_AbvGr&bedrooms\\Bathrooms&Full\_Bath&bathrooms\\Built year&Year\_Built&yr\_built\\Sale year&Year\_Sold&year from date\\Location&Neighborhood&zipcode\\Target&Sale\_Price&price\\\bottomrule\end{tabular}
+\source{Ames full-bath counts differ from King fractional counts. Unknown locations are ignored by the fitted encoder; API input is limited to the market's fitted locations.}
+\end{frame}
+\begin{frame}{Ridge and random forest: theoretical baselines}
+\begin{columns}[T,onlytextwidth]\column{.49\textwidth}\kicker{RIDGE}\[\widehat\beta=\arg\min_\beta\sum_i(z_i-\mathbf x_i^\top\beta)^2+\lambda\lVert\beta\rVert_2^2\]
+\begin{itemize}\item Shrink unstable linear coefficients.\item Standardization makes the penalty comparable across inputs.\end{itemize}
+\column{.47\textwidth}\kicker{RANDOM FOREST}\[\widehat z(\mathbf x)=B^{-1}\sum_{b=1}^{B}T_b(\mathbf x)\]
+\begin{itemize}\item Bootstrap samples and randomized feature choices.\item Average trees to reduce variance.\end{itemize}\end{columns}
+\source{The project uses log1p targets for both. RF: 80 trees, min\_samples\_leaf=3, max\_features=0.8.}
+\end{frame}
+\begin{frame}[fragile]{The finite-sample conformal correction}
+\[k=\left\lceil(n_c+1)(1-\alpha)\right\rceil,\qquad \alpha=0.1\]
+\begin{lstlisting}
+rank = int(np.ceil((len(scores)+1)*(1-alpha)))
+q = (np.partition(scores, rank-1)[rank-1]
+     if rank <= len(scores) else float('inf'))
+# CQR uses signed interval nonconformity scores:
+s = np.maximum(cal_lo-y_cal, y_cal-cal_hi)
+correction = max(0., conformal_radius(s))
+lo, hi = bounds(q05.predict(X), q95.predict(X), correction)
+\end{lstlisting}
+\source{Simplified from train.py/cqr.py. The implementation checks empty/nonfinite inputs, sorts crossing endpoints and clips negative prices. Tiny calibration samples can require an infinite radius.}
+\end{frame}
+\begin{frame}{Questions to prepare for the defense}
+\small\textbf{Why XGBoost?} Lowest mean grouped CV RMSE among the tested candidates; not a universal best model.\par\vspace{.12cm}
+\textbf{Why not use the test set for tuning?} Repeated choices informed by its labels make reported generalization optimistic.\par\vspace{.12cm}
+\textbf{Does 90\% apply to one house?} Conformal validity is marginal under assumptions; it is not a per-house or subgroup guarantee.\par\vspace{.12cm}
+\textbf{Why does CQR not always win?} Interval width and subgroup coverage trade off; King Q1 coverage decreases as Q4 improves.\par\vspace{.12cm}
+\textbf{Can SHAP recommend a renovation?} No. Its contributions explain the fitted model, not the causal effect of an intervention.
+\end{frame}
+\end{document}

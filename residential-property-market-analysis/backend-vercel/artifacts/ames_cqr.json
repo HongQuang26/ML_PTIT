@@ -1,0 +1,32 @@
+{
+  "correction": 7563.71875,
+  "coverage": 0.909556313993174,
+  "mean_width": 100178.4296875,
+  "segments": [
+    {
+      "segment": "low",
+      "count": 148,
+      "coverage": 0.8986486486486487,
+      "mean_width": 76902.421875
+    },
+    {
+      "segment": "medium_low",
+      "count": 147,
+      "coverage": 0.9727891156462585,
+      "mean_width": 81027.765625
+    },
+    {
+      "segment": "medium_high",
+      "count": 144,
+      "coverage": 0.9583333333333334,
+      "mean_width": 92672.1484375
+    },
+    {
+      "segment": "high",
+      "count": 147,
+      "coverage": 0.8095238095238095,
+      "mean_width": 150116.5625
+    }
+  ],
+  "test_is_exploratory": true
+}

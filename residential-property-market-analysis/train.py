@@ -35,9 +35,12 @@ def load_data(name):
         groups = d['id'].to_numpy()
     else:
         raise ValueError(f'Unknown dataset: {name}')
-    if y.isna().any() or (y <= 0).any() or pd.isna(groups).any():
+    if not np.isfinite(y).all() or (y <= 0).any() or pd.isna(groups).any():
         raise ValueError(f'{name}: missing group/price or non-positive price')
     x.columns = FEATURES
+    numeric = x[FEATURES[:-1]].to_numpy(dtype=float)
+    if np.isinf(numeric).any() or x.isna().all().any():
+        raise ValueError(f'{name}: infinite inputs or entirely missing feature')
     x['location'] = x['location'].map(lambda value: str(value) if pd.notna(value) else np.nan)
     return x, y, groups
 
@@ -51,6 +54,8 @@ def make_model(model):
     ]), func=np.log1p, inverse_func=np.expm1)
 
 def scores(y, pred):
+    if not np.isfinite(y).all() or not np.isfinite(pred).all():
+        raise ValueError('Non-finite targets or predictions')
     return {'rmse': float(np.sqrt(mean_squared_error(y, pred))), 'mae': float(mean_absolute_error(y, pred)), 'r2': float(r2_score(y, pred))}
 
 def split_groups(x, y, groups):
@@ -59,7 +64,8 @@ def split_groups(x, y, groups):
     return development[fit_local], development[cal_local], test
 
 def conformal_radius(residuals, alpha=.1):
-    if len(residuals) == 0 or not 0 < alpha < 1:
+    residuals = np.asarray(residuals, dtype=float)
+    if residuals.ndim != 1 or residuals.size == 0 or not np.isfinite(residuals).all() or not 0 < alpha < 1:
         raise ValueError('Calibration residuals and alpha must be valid')
     rank = int(np.ceil((len(residuals)+1)*(1-alpha)))
     # For tiny calibration samples the finite-sample conformal interval is infinite.
@@ -74,6 +80,7 @@ def temporal_split(x, groups):
     return fit, test
 
 def run(name):
+    OUT.mkdir(parents=True, exist_ok=True)
     x, y, groups = load_data(name)
     fit, cal, test = split_groups(x, y, groups)
     candidates = {
@@ -132,3 +139,6 @@ if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
     for dataset in ['ames','king_county']:
         run(dataset)
+    from cqr import run_cqr
+    for dataset in ['ames','king_county']:
+        run_cqr(dataset)

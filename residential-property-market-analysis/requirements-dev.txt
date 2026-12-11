@@ -1,0 +1,3 @@
+-r backend/requirements.txt
+-r pipeline/requirements.txt
+httpx==0.27.2

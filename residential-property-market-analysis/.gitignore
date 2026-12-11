@@ -3,3 +3,11 @@ __pycache__/
 *.py[cod]
 .venv/
 pipeline/airflow/.env
+
+node_modules/
+dist/
+.env
+.env.*
+.openai/
+.vercel/
+.DS_Store

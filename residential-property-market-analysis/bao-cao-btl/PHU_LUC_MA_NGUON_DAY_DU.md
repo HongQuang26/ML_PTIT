@@ -1,67 +1,33 @@
-# PHỤ LỤC — TOÀN BỘ MÃ NGUỒN VÀ CẤU HÌNH DỰ ÁN
+# PHỤ LỤC MÃ NGUỒN — cập nhật 11/12/2026
 
-Phụ lục này là bản chụp trực tiếp các tệp mã nguồn và cấu hình văn bản của dự án Ames và King County. Các khối dưới đây được chép từ tệp tương ứng, không rút gọn. Tệp ZIP `MA_NGUON_DU_AN.zip` chứa cùng nội dung, giữ nguyên byte từng file và cấu trúc đường dẫn tương đối.
+Bản chụp mã nguồn và cấu hình hiện tại. Không gồm dữ liệu, model nhị phân, môi trường cài đặt, Git metadata hoặc bí mật. Các tệp dữ liệu và mô hình của dự án được lưu riêng trong repository.
 
-**Không bao gồm:** `pipeline/airflow/.env` (bí mật và mật khẩu); `.git/`, `node_modules/`, `.venv/`, `__pycache__/`, `dist/` (metadata, dependency hoặc build sinh tự động); `data_lake/` (dữ liệu vận hành và giao dịch có thể nhạy cảm); `data/*.csv` (dữ liệu đầu vào không phải mã nguồn và cần xem điều kiện sử dụng); `artifacts/`, `backend/artifacts/`, `backend-vercel/artifacts/` (mô hình nhị phân và kết quả chạy, không phải mã nguồn). Tệp `SHA256SUMS` vẫn được kèm để xác minh dữ liệu nguồn. Sau khi giải nén cần bổ sung dữ liệu, mô hình và tạo `.env` mới theo hướng dẫn của dự án; ZIP này không phải gói chạy tức thì.
+## .gitignore
 
-## Danh mục tệp
+SHA-256: `d31258ddf35bd54feaa8af631014673c6d0362bb94e3dcbc280b075347383edb`
 
-- `.gitignore` — SHA-256 `caeb5389d8afdd978adabfb6437b0a5baf01be93207e2bc4c624a8be4eddd24d`
-- `README.md` — SHA-256 `d21e417792472077509b3253d961c6e8bc6d96b796570af6420b8748b3f745f7`
-- `BAO_CAO_KET_QUA.md` — SHA-256 `23ca41011a279b47ca498f639c40e80ce59b9cfe089ed35bfb1fcb4544f25ad0`
-- `SHA256SUMS` — SHA-256 `d90529df1195870b9457502babf6c8808d2214578b5e492d496a295c08ecd00a`
-- `train.py` — SHA-256 `8cb1688c64fd3b3cbf0c05d68cc2b4c42969d1cb74380c2eab717308a6f5051d`
-- `features.py` — SHA-256 `9c5173e97897c7db2beadc0fd62d0c915d1b92c099b3e984fa6e599639396492`
-- `bao_cao.py` — SHA-256 `7bfbe84cfbaca03c1ea4f0a6a030e3cd5e419ff43cc2b835408de20f3d4857a9`
-- `test_project.py` — SHA-256 `08148f506a7098282c8834c1685caa3bef304df9a3c8477ff768e13c164fd6e8`
-- `backend-vercel/api.py` — SHA-256 `a1af6f5154c2c8a6f40092f670f0db1b882df39e0979024715de6874913e7946`
-- `backend-vercel/features.py` — SHA-256 `9c5173e97897c7db2beadc0fd62d0c915d1b92c099b3e984fa6e599639396492`
-- `backend-vercel/main.py` — SHA-256 `9a8b74761a6f0c50f5115c523b295beef66341fc0abb128db44fa7c9a8b9e99e`
-- `backend-vercel/requirements.txt` — SHA-256 `deeb1f489fdd817c35aea54c451f929e479be00f8b6e3153fcfe3d599f7985c0`
-- `backend/.dockerignore` — SHA-256 `1aaaaaf78e611a8dfc194d4bd30c2092e18849c6e33bf175a6bef3979668bfb5`
-- `backend/Dockerfile` — SHA-256 `3a68719ee105ecc8294cc5c7fdb75c7325dbfb578165f9da2a42ed019b5512a9`
-- `backend/README.md` — SHA-256 `f92572e361a4c2a7f5597003d565d6d722c84e2bf526d35f2f9d21f28b7b5374`
-- `backend/api.py` — SHA-256 `bd6979df47312bc6c32e0d8f026ea5774acaa3e7da25c40aeb24968231c77c4b`
-- `backend/app.py` — SHA-256 `4ede5c82b71bdaba0f7e7eb7a9d41829042b670eb9a0e57a2ac9996d1dd33760`
-- `backend/features.py` — SHA-256 `9c5173e97897c7db2beadc0fd62d0c915d1b92c099b3e984fa6e599639396492`
-- `backend/packages.txt` — SHA-256 `be37c19d7b9818aa5f65e2603202fd89b535a787e5c2b2e51bf3a44b37a993c8`
-- `backend/requirements.txt` — SHA-256 `27aa6f779e18ebd59ce77a04289c1d9407b5f55df9cdd5ada0ab3c837bc11c86`
-- `backend/test_api.py` — SHA-256 `7526979e49eeb7ce981b9985365f227a4a4c491ad1ce136aac4c0dc54c55a00f`
-- `frontend/.gitignore` — SHA-256 `3a3bcf768c25d0483b1e4b81f5a2879def4f8160c994929ae3a997511dbd84ae`
-- `frontend/.openai/hosting.json` — SHA-256 `bedb219fa5062f18a902318595a0e2e4659cf326cdc4030d4a7d20b9b242ad22`
-- `frontend/index.html` — SHA-256 `b041820bf52aeb0d9be1456a6fd7d9db8e37f44208ccd877b849713dab2a8c80`
-- `frontend/package-lock.json` — SHA-256 `71d355216fa46b8e5274c849a4019d232fc9463f1e5b7fba99055155a8fdaa82`
-- `frontend/package.json` — SHA-256 `0827cc939c53b29e2db530acdad7bad219d02b735f9d3ea63389a0a213f47c3e`
-- `frontend/public/config.js` — SHA-256 `f074d5903b16b58b6d976b941c4dd0e8636eb804958050ff2b22d24f057b1792`
-- `frontend/src/Charts.jsx` — SHA-256 `0b56450e2cda553161640b5494b4d2a2d10d01af536b5ae2aae23400a749c8b9`
-- `frontend/src/main.jsx` — SHA-256 `39674286ff538a685e6ae7efbe7238ee28c1f42216543e2f3a540261d5275b70`
-- `frontend/src/scenarios.js` — SHA-256 `7c4e3cfe8cd3136aeea8f9544b9a28c8b631d03e1ba282405b9d5f4690678edf`
-- `frontend/src/scenarios.test.js` — SHA-256 `ea312d0a95cf7bb5f3a85a4c5aba832d0d311812db1cb0d7df3954ed6205ae92`
-- `frontend/src/style.css` — SHA-256 `b3bcf96ca55818fe84dd8dd2f3370290aba93ebc4b9961c591527b77398e07cf`
-- `pipeline/README.md` — SHA-256 `7eb0c4d3ccdc89deac7ca0792fe668a3938e4ac94d359af33c1e502b08575fa0`
-- `pipeline/airflow/Dockerfile` — SHA-256 `a88c8149cf7e30b424aa344a4f5db7cfe0d3324fae151eeacb6a18c9fbed1518`
-- `pipeline/airflow/README.md` — SHA-256 `404050cfbd7f8db8f5bab639ae12677092d3c22917952f08da4ff2f7573c1a83`
-- `pipeline/airflow/compose.yaml` — SHA-256 `4c128721f48624ce430f71a480cff92f7e3ba75117a567421b6686615902f6df`
-- `pipeline/airflow/dags/property_pipeline.py` — SHA-256 `b0ef658217d7704ad3c2e55448d48e81c5047d8050c682b0ec8e4ad4e42f8dcc`
-- `pipeline/airflow/init_env.py` — SHA-256 `5b8e4c58f478b2e76eb0116f427b0020dc7778117499fe4c443c2979d1bacb0c`
-- `pipeline/airflow/requirements-ml.txt` — SHA-256 `c2ba466b517f28ddb2f19c5f0ccde99314dbfbe05722f2ca4da2a95b17dff930`
-- `pipeline/requirements.txt` — SHA-256 `d7fd42f4edcb2bd1adb28f9474a67a58047166971b99f2d4bf3c3b282b140f73`
-- `pipeline/test_us.py` — SHA-256 `d58d7ce9ce7f28338f46f594b1e8c4422308b4b1fad1dde1bdba11b562eeda60`
-- `pipeline/us.py` — SHA-256 `aca64be11545bf708d1da13157dcf00e5784a889418491b497b77d2133accc49`
-
-## `.gitignore`
-
-````
+````text
 data_lake/
 __pycache__/
 *.py[cod]
 .venv/
 pipeline/airflow/.env
+
+node_modules/
+dist/
+.env
+.env.*
+.openai/
+.vercel/
+.DS_Store
+
 ````
 
-## `README.md`
+## README.md
 
-````markdown
+SHA-256: `c5644b6d396568b9dac1842ced7436d1534996b6efc4d85b5d88a9d11b744471`
+
+````text
 # Residential Market Lab · frontend / backend riêng
 
 Dự án phân tích hai bộ dữ liệu Ames và King County, được triển khai theo kiến trúc frontend React/Vite độc lập với API FastAPI. Backend nạp pipeline đã huấn luyện và trả dự đoán cùng khoảng dự đoán conformal; frontend trình bày thị trường, mô hình và sai số. Đây là dữ liệu lịch sử, không đại diện định giá hiện tại.
@@ -86,7 +52,7 @@ npm ci
 npm run dev
 ```
 
-Mở địa chỉ Vite hiển thị; frontend hiện gọi API Vercel đã triển khai. Để gọi backend cục bộ, đặt `window.MARKET_API_URL = '';` trong `frontend/public/config.js`; khi chạy trên localhost, ứng dụng sẽ dùng `http://127.0.0.1:8000`. API có tài liệu tương tác tại `http://127.0.0.1:8000/docs`. Để trỏ đến backend khác, sửa `frontend/public/config.js` thành `window.MARKET_API_URL = 'https://<backend-host>';` và build lại. Không đặt bí mật trong frontend. API chỉ cung cấp dữ liệu học thuật và dự đoán công khai, không có thông tin cá nhân hoặc xác thực; CORS cho phép mọi origin, không cho credentials.
+Mở địa chỉ Vite hiển thị; khi chạy trên localhost, frontend mặc định gọi backend tại `http://127.0.0.1:8000`. Có thể dùng `VITE_API_URL` để ghi đè URL cho môi trường phát triển hoặc preview; biến này được ưu tiên trước cấu hình trong `config.js`. API có tài liệu tương tác tại `http://127.0.0.1:8000/docs`. Để trỏ đến backend khác, sửa `frontend/public/config.js` thành `window.MARKET_API_URL = 'https://<backend-host>';` và build lại. Không đặt bí mật trong frontend. API chỉ cung cấp dữ liệu học thuật và dự đoán công khai, không có thông tin cá nhân hoặc xác thực; CORS cho phép mọi origin, không cho credentials.
 
 ## Triển khai hiện tại
 
@@ -98,7 +64,7 @@ Tạo Space **Docker**, chọn CPU Basic và thiết lập công khai nếu cầ
 
 ## Kiểm thử và tái lập
 
-Trong `backend/`, cài thêm `httpx==0.27.2` rồi chạy `python -m unittest -v`. Ở thư mục gốc: `python train.py`, `python -m unittest -v`, sau đó `python bao_cao.py` để tái tạo báo cáo. Môi trường huấn luyện cần `numpy==1.26.4`, `pandas==2.2.3`, `scikit-learn==1.5.2`, `xgboost==2.1.3`, `joblib==1.4.2`. Sau khi huấn luyện phải sao chép `features.py` và `artifacts/` mới vào `backend/`; kiểm thử lại và triển khai lại backend, frontend sẽ dùng dữ liệu mới. Chỉ nạp file joblib đáng tin cậy.
+Trong `backend/`, cài thêm `httpx==0.27.2` rồi chạy `python -m unittest -v`. Ở thư mục gốc: `python train.py`, `python -m unittest -v`, sau đó `python bao_cao.py` để tái tạo báo cáo. Môi trường huấn luyện cần `numpy==1.26.4`, `pandas==2.2.3`, `scikit-learn==1.5.2`, `xgboost==2.1.3`, `joblib==1.4.2`. Sau khi huấn luyện, chạy `python prepare_deploy.py` từ thư mục gốc. Lệnh kiểm tra lại dự đoán, số liệu và hiệu chỉnh trên cả hai thị trường trước khi đồng bộ mã API, mô hình và JSON sang `backend/` và `backend-vercel/`. Chạy kiểm thử rồi triển khai lại backend; frontend sẽ dùng dữ liệu mới. Chỉ nạp file joblib đáng tin cậy.
 
 Xem [báo cáo phân tích](BAO_CAO_KET_QUA.md) để biết cách chia nhóm, đánh giá theo thời gian, nguồn dữ liệu và giới hạn của khoảng dự đoán. Tập kiểm thử đã dùng để chẩn đoán; nếu tiếp tục tinh chỉnh theo kết quả này cần một bộ kiểm thử mới hoặc đánh giá lồng nhau.
 
@@ -109,269 +75,637 @@ Xem [pipeline/README.md](pipeline/README.md) để kiểm tra và xử lý hai b
 ### Điều phối tự động
 
 Xem [hướng dẫn Apache Airflow và DuckDB](pipeline/airflow/README.md) để chạy DAG kiểm tra dữ liệu, kiểm tra chất lượng và huấn luyện vào 00:00 thứ Hai giờ Việt Nam.
-````
 
-## `BAO_CAO_KET_QUA.md`
+## Thử nghiệm bổ sung: CQR và giải thích từng dự đoán
 
-````markdown
-# Báo cáo thực nghiệm: Residential Property Market Analysis
+Chạy `python cqr.py` để huấn luyện hai mô hình phân vị 5%/95% và hiệu chỉnh split conformal trên tập hiệu chỉnh tách biệt. Lệnh `python train.py` cũng huấn luyện CQR sau mô hình cơ sở. Chạy `python prepare_deploy.py` để kiểm tra và đóng gói đồng bộ các tệp CQR cùng mô hình điểm cho hai backend. Giá dự đoán điểm vẫn từ mô hình cơ sở, không phải trung điểm của khoảng CQR.
 
-## Mục tiêu và phương pháp
+Trên tập kiểm thử cũ đã được dùng để chẩn đoán, độ bao phủ CQR tổng thể là 90,96% ở Ames và 89,43% ở King County; trong nhóm 25% giá thực cao nhất lần lượt là 80,95% và 82,44%. Split conformal cơ sở đạt tương ứng 78,2% và 65,4% ở nhóm giá cao. Phân nhóm theo giá thực chỉ thực hiện sau khi biết giá. Đây là so sánh thăm dò, không phải kiểm thử độc lập; bao phủ biên cần giả định tính trao đổi và không bảo đảm bao phủ cho từng nhóm hoặc căn nhà. Khoảng CQR rộng trung bình khoảng 100.178 USD và 483.483 USD, tương ứng. Cần đánh giá lại trên dữ liệu độc lập, đặc biệt dữ liệu gần đây, trước khi đưa ra kết luận về hiệu quả.
 
-Dự đoán giá giao dịch của từng căn nhà theo đặc điểm và vị trí, phân tích thị trường, sai số và độ bất định. Ames, Iowa (2006–2010) và King County, Washington (2014–2015) được huấn luyện riêng. Đơn vị là USD lịch sử; không điều chỉnh lạm phát và không sử dụng để định giá nhà hiện tại. Nguồn, điều kiện sử dụng và lệnh chạy có trong [README](README.md).
+API bổ sung TreeSHAP bằng cơ chế `pred_contribs` của XGBoost. Đóng góp cộng trên thang `log1p(giá)` và có giá trị tham chiếu; không phải mức thay đổi giá bằng USD hay bằng chứng nhân quả. Biến tuổi nhà tương quan với năm xây và năm bán, vì vậy cần thận trọng khi diễn giải từng đóng góp. Xem [phân tích nhà giá cao](artifacts/high_price_analysis.md), tái tạo bằng `python analyze_high_price.py`.
 
-Phân chia theo nhóm căn nhà (King County dùng ID, Ames không có ID nên dùng mỗi dòng một nhóm). Tập kiểm thử và hiệu chỉnh được giữ ngoài việc chọn mô hình. Bên trong tập huấn luyện, sử dụng GroupKFold 5 fold để so sánh dự đoán trung vị, Ridge, Random Forest và hai cấu hình XGBoost; lựa chọn theo RMSE trung bình. Tiền xử lý được fit trong từng fold. Giá được biến đổi log1p khi fit và trở về USD bằng expm1. Các đặc trưng gồm diện tích sử dụng và đất, phòng ngủ, phòng tắm, năm xây, năm bán, khu vực và tuổi nhà. Số phòng tắm Ames chỉ tính phòng tắm đầy đủ, trong khi King County tính cả phòng tắm một phần.
+## Kiểm thử sau thay đổi
 
-Sai số và tầm quan trọng dưới đây chỉ dùng để phân tích sau lựa chọn, không dùng để chọn lại mô hình. Thí nghiệm theo năm là thăm dò trên cùng bộ dữ liệu, không phải đánh giá trên bộ dữ liệu ngoài độc lập.
+Cài môi trường đầy đủ bằng `pip install -r requirements-dev.txt`. Chạy từ thư mục gốc: `python -m unittest -v test_project test_high_price_analysis test_release`. Chạy API tại `backend/`: `python -m unittest -v test_api`. Để dùng cùng bộ kiểm thử cho gói Vercel, từ `backend-vercel/` chạy `PYTHONPATH=.:../backend python -m unittest -v test_api`. Pipeline: từ `pipeline/` chạy `python -m unittest -v test_us`. Frontend: `npm test` và `npm run build`.
 
-## Ames: dữ liệu và kết quả
-
-Có 2,930 dòng; giá trung vị 160,000 USD; các tập huấn luyện/hiệu chỉnh/kiểm thử có 1,875/469/586 dòng. Dữ liệu có 0 giá trị thiếu trong các đặc trưng đầu vào, 1 dòng năm xây sau năm bán, 8 dòng có 0 phòng ngủ và không có ID căn nhà để xác định giao dịch lặp. Các bản ghi lạ được giữ nguyên; năm xây sau năm bán cho tuổi nhà bằng 0. Không tự suy diễn các giá trị này là lỗi chắc chắn.
-
-### Thị trường theo năm
-
-| Năm | Số giao dịch | Giá trung vị ($) | Giá trung bình ($) |
-|---|---|---|---|
-| 2006 | 625 | 159,500 | 181,762 |
-| 2007 | 694 | 165,125 | 185,138 |
-| 2008 | 622 | 161,000 | 178,842 |
-| 2009 | 648 | 160,850 | 181,405 |
-| 2010 | 341 | 155,000 | 172,598 |
-
-Giá trung vị theo năm mô tả tập căn được bán trong năm đó; thay đổi có thể do cơ cấu căn nhà, không suy ra chỉ số tăng giá hay quan hệ nhân quả. King County chỉ bao phủ một phần của năm 2014 và 2015, nên số giao dịch từng năm không đại diện tổng giao dịch cả năm.
-
-### Cross-validation và kiểm thử
-
-| Mô hình | RMSE CV ($) | Độ lệch RMSE ($) | MAE CV ($) | R² CV |
-|---|---|---|---|---|
-| XGBoost | 29,557 | 1,092 | 20,098 | 0.846 |
-| XGBoost (depth 3) | 30,170 | 1,083 | 20,478 | 0.839 |
-| Random Forest | 32,401 | 2,410 | 21,332 | 0.816 |
-| Ridge | 32,823 | 2,045 | 22,769 | 0.811 |
-| Median baseline | 77,605 | 5,584 | 52,268 | -0.054 |
-
-Chọn **XGBoost** theo RMSE CV; RMSE CV thấp hơn đối chứng trung vị 61.9%. Trên tập kiểm thử: RMSE **33,039 USD**, MAE **21,115 USD**, R² **0.864**. Khoảng dự đoán hiệu chỉnh có bán kính 58,938 USD, độ bao phủ thực nghiệm 93.7%, so với mức mục tiêu 90%.
-
-### Sai số và độ bao phủ theo giá
-
-| Phân khúc giá thực tế | Số căn | Giá trung vị ($) | MAE ($) | Sai lệch trung bình ($) | Bao phủ thực nghiệm |
-|---|---|---|---|---|---|
-| Thấp | 148 | 111,000 | 16,590 | 6,948 | 98.0% |
-| Trung bình thấp | 147 | 145,400 | 12,487 | -3,688 | 99.3% |
-| Trung bình cao | 144 | 191,875 | 17,993 | 3,954 | 99.3% |
-| Cao | 147 | 285,000 | 37,356 | -16,700 | 78.2% |
-
-Ở nhóm giá cao, độ bao phủ thực nghiệm là **78.2%** và sai lệch trung bình là **-16,700 USD**. Kết quả này cho thấy độ bao phủ chung không phản ánh đồng đều mọi phân khúc. Sai lệch = dự đoán trừ giá thực. Phân khúc được xác định theo giá thực tế sau kiểm thử để chẩn đoán, không thể xác định từ giá thực chưa biết khi dự đoán. Bao phủ trong từng nhóm chỉ là thống kê quan sát; phương pháp không bảo đảm 90% cho từng nhóm. Theo permutation importance (tối đa 500 căn kiểm thử), ba đặc trưng đứng đầu là diện tích sử dụng, năm xây, diện tích đất. Các biến tương quan có thể chia sẻ tầm quan trọng; đây không phải kết luận nhân quả.
-
-### Kiểm tra theo thời gian
-
-Huấn luyện cấu hình XGBoost cố định trên các năm trước 2010 (2,589 dòng), kiểm tra trên năm 2010 (341 dòng): RMSE **27,730 USD**, MAE **20,139 USD**, R² **0.862**. Đã bỏ 0 dòng trước đó có cùng nhóm với tập kiểm tra theo thời gian. Đây là phép thử bổ sung với cấu hình cố định đã từng được xét trên bộ dữ liệu này; kết quả mang tính thăm dò, không phải kiểm thử ngoài hay so sánh nhân quả với kết quả chia ngẫu nhiên vì tập và kích thước khác nhau.
-
-## King County: dữ liệu và kết quả
-
-Có 21,613 dòng; giá trung vị 450,000 USD; các tập huấn luyện/hiệu chỉnh/kiểm thử có 13,821/3,468/4,324 dòng. Dữ liệu có 0 giá trị thiếu trong các đặc trưng đầu vào, 12 dòng năm xây sau năm bán, 13 dòng có 0 phòng ngủ và 177 dòng vượt quá số nhóm ID. Các bản ghi lạ được giữ nguyên; năm xây sau năm bán cho tuổi nhà bằng 0. Không tự suy diễn các giá trị này là lỗi chắc chắn.
-
-### Thị trường theo năm
-
-| Năm | Số giao dịch | Giá trung vị ($) | Giá trung bình ($) |
-|---|---|---|---|
-| 2014 | 14633 | 450,000 | 539,181 |
-| 2015 | 6980 | 450,500 | 541,989 |
-
-Giá trung vị theo năm mô tả tập căn được bán trong năm đó; thay đổi có thể do cơ cấu căn nhà, không suy ra chỉ số tăng giá hay quan hệ nhân quả. King County chỉ bao phủ một phần của năm 2014 và 2015, nên số giao dịch từng năm không đại diện tổng giao dịch cả năm.
-
-### Cross-validation và kiểm thử
-
-| Mô hình | RMSE CV ($) | Độ lệch RMSE ($) | MAE CV ($) | R² CV |
-|---|---|---|---|---|
-| XGBoost | 188,947 | 11,808 | 101,663 | 0.724 |
-| Random Forest | 195,932 | 11,017 | 102,890 | 0.703 |
-| XGBoost (depth 3) | 197,794 | 10,481 | 109,019 | 0.697 |
-| Ridge | 291,910 | 188,444 | 94,901 | 0.035 |
-| Median baseline | 370,430 | 16,104 | 220,580 | -0.061 |
-
-Chọn **XGBoost** theo RMSE CV; RMSE CV thấp hơn đối chứng trung vị 49.0%. Trên tập kiểm thử: RMSE **195,833 USD**, MAE **103,218 USD**, R² **0.725**. Khoảng dự đoán hiệu chỉnh có bán kính 209,471 USD, độ bao phủ thực nghiệm 89.6%, so với mức mục tiêu 90%.
-
-### Sai số và độ bao phủ theo giá
-
-| Phân khúc giá thực tế | Số căn | Giá trung vị ($) | MAE ($) | Sai lệch trung bình ($) | Bao phủ thực nghiệm |
-|---|---|---|---|---|---|
-| Thấp | 1081 | 259,000 | 59,932 | 53,731 | 98.3% |
-| Trung bình thấp | 1086 | 387,932 | 55,086 | 19,362 | 97.7% |
-| Trung bình cao | 1092 | 538,000 | 80,906 | -23,897 | 96.5% |
-| Cao | 1065 | 845,800 | 219,114 | -166,990 | 65.4% |
-
-Ở nhóm giá cao, độ bao phủ thực nghiệm là **65.4%** và sai lệch trung bình là **-166,990 USD**. Kết quả này cho thấy độ bao phủ chung không phản ánh đồng đều mọi phân khúc. Sai lệch = dự đoán trừ giá thực. Phân khúc được xác định theo giá thực tế sau kiểm thử để chẩn đoán, không thể xác định từ giá thực chưa biết khi dự đoán. Bao phủ trong từng nhóm chỉ là thống kê quan sát; phương pháp không bảo đảm 90% cho từng nhóm. Theo permutation importance (tối đa 500 căn kiểm thử), ba đặc trưng đứng đầu là diện tích sử dụng, khu vực, diện tích đất. Các biến tương quan có thể chia sẻ tầm quan trọng; đây không phải kết luận nhân quả.
-
-### Kiểm tra theo thời gian
-
-Huấn luyện cấu hình XGBoost cố định trên các năm trước 2015 (14,497 dòng), kiểm tra trên năm 2015 (6,980 dòng): RMSE **194,089 USD**, MAE **109,086 USD**, R² **0.714**. Đã bỏ 136 dòng trước đó có cùng nhóm với tập kiểm tra theo thời gian. Đây là phép thử bổ sung với cấu hình cố định đã từng được xét trên bộ dữ liệu này; kết quả mang tính thăm dò, không phải kiểm thử ngoài hay so sánh nhân quả với kết quả chia ngẫu nhiên vì tập và kích thước khác nhau.
-
-## Độ bất định, giới hạn và hướng mở rộng
-
-Split conformal tính phân vị của sai số tuyệt đối trên tập hiệu chỉnh tách biệt; khoảng cố định theo USD có thể rộng với căn giá thấp và hẹp với căn giá cao. Bảo đảm độ bao phủ biên cần giả định tính trao đổi của điểm hiệu chỉnh và điểm mới; các căn cùng nhóm và thay đổi thời gian/không gian có thể vi phạm điều kiện này. Phân chia theo ID không tự nó bảo đảm giả định conformal cho các giao dịch phụ thuộc. Tham khảo [JMLR 2024](https://jmlr.org/papers/v25/23-1553.html) và [Conformal Prediction: A Data Perspective](https://doi.org/10.1145/3736575).
-
-Rủi ro còn lại: dữ liệu cũ; Ames thiếu ID trong bản hiện dùng (có các dòng trùng tọa độ); chưa đánh giá trên thị trường ngoài mẫu hoặc theo vùng địa lý giữ riêng; chỉ dùng một số đặc trưng để hỗ trợ biểu mẫu. Dữ liệu ngoại lệ được giữ lại, vì vậy có thể ảnh hưởng RMSE. Không nên xem R² là tỷ lệ thay đổi giá do mô hình gây ra. Các kết quả kiểm thử đã được dùng để phân tích; muốn tiếp tục điều chỉnh mô hình cần một bộ kiểm thử mới hoặc đánh giá lồng nhau.
-
-Hướng nghiên cứu thêm: [Skew-adaptive conformal prediction, bản thảo 2026](https://arxiv.org/abs/2605.16145) điều chỉnh khoảng theo độ lệch và thang sai số cục bộ; dự án này chưa triển khai hay đánh giá phương pháp đó. Có thể nghiên cứu thêm đánh giá theo không gian, dữ liệu mới và đặc trưng chất lượng nhà, với quy trình lựa chọn mô hình trên tập huấn luyện riêng.
-````
-
-## `SHA256SUMS`
+`prepare_deploy.py` sinh `artifacts/manifest.json` cho mỗi gói, lưu SHA-256 của mã API và tệp phục vụ. Không chỉnh tay các JSON đã đóng gói; dữ liệu huấn luyện và số liệu gốc ở `artifacts/` cấp dự án là nguồn đầu vào. JSON tổng hợp giúp backend tránh đọc lại CSV để tạo thống kê khi khởi động.
 
 ````
+
+## SHA256SUMS
+
+SHA-256: `d90529df1195870b9457502babf6c8808d2214578b5e492d496a295c08ecd00a`
+
+````text
 500eea48e9175223a10ac7ccbc4d57b79693d4a1132628b6269c7c781e974141  data/ames.csv
 d0875baa0251b21d4bdc9d2ae940a4fe0bb6009824f23dd0e2a5b2bf04557b7e  data/king_county.csv
+
 ````
 
-## `train.py`
+## analyze_high_price.py
+
+SHA-256: `38f7a56d868a71279112b2b945208fecb7704b02b108bf0c25906fe673c2cae8`
 
 ````python
+"""Summarize saved held-out predictions; this script never fits or selects a model."""
+import bisect
+import csv
+import math
 from pathlib import Path
-import json
-import numpy as np
-import pandas as pd
-import joblib
-from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.dummy import DummyRegressor
-from sklearn.impute import SimpleImputer
-from sklearn.inspection import permutation_importance
-from sklearn.linear_model import Ridge
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from sklearn.model_selection import GroupKFold, GroupShuffleSplit, cross_validate
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler, FunctionTransformer
-from xgboost import XGBRegressor
-from features import engineer
+from statistics import mean, median
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'artifacts'
-SEED = 42
-FEATURES = ['living_area', 'lot_area', 'bedrooms', 'bathrooms', 'year_built', 'sale_year', 'location']
 
-def load_data(name):
-    if name == 'ames':
-        d = pd.read_csv(ROOT / 'data/ames.csv')
-        x = d[['Gr_Liv_Area','Lot_Area','Bedroom_AbvGr','Full_Bath','Year_Built','Year_Sold','Neighborhood']].copy()
-        y = d['Sale_Price']
-        groups = np.arange(len(d))
-    elif name == 'king_county':
-        d = pd.read_csv(ROOT / 'data/king_county.csv')
-        d['sale_year'] = pd.to_numeric(d['date'].astype(str).str[:4])
-        x = d[['sqft_living','sqft_lot','bedrooms','bathrooms','yr_built','sale_year','zipcode']].copy()
-        y = d['price']
-        groups = d['id'].to_numpy()
-    else:
-        raise ValueError(f'Unknown dataset: {name}')
-    if y.isna().any() or (y <= 0).any() or pd.isna(groups).any():
-        raise ValueError(f'{name}: missing group/price or non-positive price')
-    x.columns = FEATURES
-    x['location'] = x['location'].map(lambda value: str(value) if pd.notna(value) else np.nan)
-    return x, y, groups
 
-def make_model(model):
-    pre = ColumnTransformer([
-        ('num', Pipeline([('impute', SimpleImputer(strategy='median')), ('scale', StandardScaler())]), FEATURES[:-1] + ['house_age']),
-        ('cat', Pipeline([('impute', SimpleImputer(strategy='most_frequent')), ('encode', OneHotEncoder(handle_unknown='ignore'))]), ['location'])
-    ])
-    return TransformedTargetRegressor(regressor=Pipeline([
-        ('features', FunctionTransformer(engineer, validate=False)), ('preprocess', pre), ('model', model)
-    ]), func=np.log1p, inverse_func=np.expm1)
+def quantile(values, q):
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * q
+    low = math.floor(position)
+    high = math.ceil(position)
+    return ordered[low] + (ordered[high] - ordered[low]) * (position - low)
 
-def scores(y, pred):
-    return {'rmse': float(np.sqrt(mean_squared_error(y, pred))), 'mae': float(mean_absolute_error(y, pred)), 'r2': float(r2_score(y, pred))}
 
-def split_groups(x, y, groups):
-    development, test = next(GroupShuffleSplit(n_splits=1, test_size=.2, random_state=SEED).split(x, y, groups))
-    fit_local, cal_local = next(GroupShuffleSplit(n_splits=1, test_size=.2, random_state=SEED+1).split(x.iloc[development], y.iloc[development], groups[development]))
-    return development[fit_local], development[cal_local], test
+def summarize(rows, field):
+    cuts = [quantile([r[field] for r in rows], q) for q in (.25, .5, .75)]
+    groups = [[] for _ in range(4)]
+    for row in rows:
+        groups[bisect.bisect_left(cuts, row[field])].append(row)
+    result = []
+    for group in groups:
+        if not group:
+            result.append(None)
+            continue
+        errors = [r['predicted'] - r['actual'] for r in group]
+        coverage = sum(r['covered'] for r in group) / len(group)
+        # Wilson interval describes uncertainty in a proportion under independent sampling.
+        z, n = 1.96, len(group)
+        denominator = 1 + z*z/n
+        center = (coverage + z*z/(2*n)) / denominator
+        margin = z * math.sqrt(coverage*(1-coverage)/n + z*z/(4*n*n)) / denominator
+        result.append({'n': n, 'median': median(r['actual'] for r in group),
+                       'mae': mean(abs(e) for e in errors), 'bias': mean(errors),
+                       'under': sum(e < 0 for e in errors)/n, 'coverage': coverage,
+                       'ci_low': max(0, center-margin), 'ci_high': min(1, center+margin)})
+    return cuts, result
 
-def conformal_radius(residuals, alpha=.1):
-    if len(residuals) == 0 or not 0 < alpha < 1:
-        raise ValueError('Calibration residuals and alpha must be valid')
-    rank = int(np.ceil((len(residuals)+1)*(1-alpha)))
-    # For tiny calibration samples the finite-sample conformal interval is infinite.
-    if rank > len(residuals):
-        return float('inf')
-    return float(np.partition(residuals, rank-1)[rank-1])
 
-def temporal_split(x, groups):
-    last_year = int(x.sale_year.max())
-    test = np.flatnonzero(x.sale_year.to_numpy() == last_year)
-    fit = np.flatnonzero((x.sale_year.to_numpy() < last_year) & ~np.isin(groups, groups[test]))
-    return fit, test
+def load(name):
+    with (ROOT / 'artifacts' / f'{name}_test_predictions.csv').open(newline='', encoding='utf-8') as file:
+        rows = []
+        for row in csv.DictReader(file):
+            covered = row['covered'].strip().lower()
+            if covered not in ('true', 'false'):
+                raise ValueError('Invalid coverage value')
+            rows.append({'actual': float(row['actual']), 'predicted': float(row['predicted']),
+                         'covered': covered == 'true'})
+    if not rows or any(not math.isfinite(r[k]) for r in rows for k in ('actual', 'predicted')):
+        raise ValueError('Empty or non-finite predictions')
+    return rows
 
-def run(name):
-    x, y, groups = load_data(name)
-    fit, cal, test = split_groups(x, y, groups)
-    candidates = {
-        'Median baseline': DummyRegressor(strategy='median'),
-        'Ridge': Ridge(alpha=10.0),
-        'Random Forest': RandomForestRegressor(n_estimators=80, min_samples_leaf=3, max_features=.8, n_jobs=2, random_state=SEED),
-        'XGBoost': XGBRegressor(n_estimators=250, max_depth=4, learning_rate=.05, subsample=.85, colsample_bytree=.85, n_jobs=2, random_state=SEED),
-        'XGBoost (depth 3)': XGBRegressor(n_estimators=250, max_depth=3, learning_rate=.05, subsample=.85, colsample_bytree=.85, n_jobs=2, random_state=SEED),
-    }
-    cv = GroupKFold(n_splits=5)
-    rows = []
-    for label, estimator in candidates.items():
-        print(f'{name}: {label}', flush=True)
-        cvresult = cross_validate(make_model(estimator), x.iloc[fit], y.iloc[fit], groups=groups[fit], cv=cv,
-                                  scoring={'rmse':'neg_root_mean_squared_error','mae':'neg_mean_absolute_error','r2':'r2'}, n_jobs=1)
-        rows.append({'model':label, 'cv_rmse':float(-cvresult['test_rmse'].mean()), 'cv_rmse_std':float(cvresult['test_rmse'].std()), 'cv_mae':float(-cvresult['test_mae'].mean()), 'cv_r2':float(cvresult['test_r2'].mean())})
-    results = pd.DataFrame(rows).sort_values('cv_rmse')
-    winner = results.iloc[0]['model']
-    model = make_model(candidates[winner]).fit(x.iloc[fit], y.iloc[fit])
-    residuals = np.abs(y.iloc[cal].to_numpy() - model.predict(x.iloc[cal]))
-    radius = conformal_radius(residuals)
-    pred = model.predict(x.iloc[test])
-    metrics = scores(y.iloc[test], pred)
-    metrics.update({'model':winner, 'rows':len(x), 'fit_rows':len(fit), 'calibration_rows':len(cal), 'test_rows':len(test), 'interval_radius':radius, 'coverage':float(np.mean(np.abs(y.iloc[test].to_numpy()-pred)<=radius)), 'median_price':float(y.median()), 'year_min':int(x.sale_year.min()), 'year_max':int(x.sale_year.max()), 'locations':sorted(x.iloc[fit].location.dropna().unique().tolist()), 'ranges': {col: [float(x.iloc[fit][col].quantile(.01)), float(x.iloc[fit][col].quantile(.99))] for col in FEATURES[:-1]}})
-    errors = x.iloc[test].copy()
-    errors['actual'] = y.iloc[test].to_numpy(); errors['predicted'] = pred
-    errors['error'] = errors['predicted'] - errors['actual']
-    errors['covered'] = errors['error'].abs() <= radius
-    errors.to_csv(OUT / f'{name}_test_predictions.csv', index=False)
-    # Permutation uses a sample of the untouched test set only after selection.
-    sample = np.random.RandomState(SEED).choice(len(test), min(500,len(test)), replace=False)
-    importance = permutation_importance(model, x.iloc[test].iloc[sample], y.iloc[test].iloc[sample], scoring='neg_mean_absolute_error', n_repeats=5, random_state=SEED, n_jobs=1)
-    pd.DataFrame({'feature':FEATURES,'importance':importance.importances_mean,'std':importance.importances_std}).sort_values('importance',ascending=False).to_csv(OUT / f'{name}_importance.csv',index=False)
-    results.to_csv(OUT / f'{name}_cv.csv', index=False)
-    profile = {'rows':len(x), 'missing_features':x.isna().sum().to_dict(),
-               'missing_targets':int(y.isna().sum()), 'nonpositive_prices':int((y <= 0).sum()),
-               'built_after_sale':int((x.year_built > x.sale_year).sum()),
-               'repeated_group_rows':int(len(groups)-len(np.unique(groups))),
-               'zero_bedrooms':int((x.bedrooms == 0).sum()),
-               'price_quantiles':{str(k):float(v) for k,v in y.quantile([0,.25,.5,.75,1]).items()}}
-    (OUT / f'{name}_data_profile.json').write_text(json.dumps(profile, indent=2))
-    pd.DataFrame({'year':x.sale_year, 'price':y}).groupby('year').price.agg(['size','median','mean']).reset_index().to_csv(OUT / f'{name}_yearly.csv', index=False)
-    # This fixed-configuration diagnostic reuses previously examined data.
-    last_year = int(x.sale_year.max())
-    temporal_fit, temporal_test = temporal_split(x, groups)
-    temporal_model = make_model(XGBRegressor(n_estimators=250, max_depth=4, learning_rate=.05, subsample=.85, colsample_bytree=.85, n_jobs=2, random_state=SEED))
-    temporal_model.fit(x.iloc[temporal_fit], y.iloc[temporal_fit])
-    temporal_scores = scores(y.iloc[temporal_test], temporal_model.predict(x.iloc[temporal_test]))
-    temporal_scores.update({'test_year':last_year, 'train_rows':len(temporal_fit), 'test_rows':len(temporal_test), 'excluded_repeat_rows':int((x.sale_year < last_year).sum() - len(temporal_fit))})
-    (OUT / f'{name}_temporal.json').write_text(json.dumps(temporal_scores, indent=2))
-    (OUT / f'{name}_metrics.json').write_text(json.dumps(metrics, indent=2))
-    joblib.dump(model, OUT / f'{name}_model.joblib', compress=3)
-    print(name, json.dumps({k:v for k,v in metrics.items() if k!='locations'}), flush=True)
+
+def table(rows, field):
+    cuts, groups = summarize(rows, field)
+    lines = [f"Ngưỡng tứ phân vị (USD): {', '.join(f'{v:,.0f}' for v in cuts)}.", '',
+             '| Nhóm | Số căn | Giá thực trung vị ($) | MAE ($) | Sai lệch ($) | Dự đoán thấp | Bao phủ | KTC Wilson 95% |',
+             '|---|---:|---:|---:|---:|---:|---:|---:|']
+    for i, group in enumerate(groups, 1):
+        if group is None:
+            lines.append(f'| Q{i} | 0 | — | — | — | — | — | — |')
+            continue
+        lines.append(f"| Q{i} | {group['n']:,} | {group['median']:,.0f} | {group['mae']:,.0f} | {group['bias']:,.0f} | {group['under']:.1%} | {group['coverage']:.1%} | {group['ci_low']:.1%}–{group['ci_high']:.1%} |")
+    return '\n'.join(lines)
+
+
+def main():
+    report = ['# Phân tích sai số dự đoán theo phân khúc', '',
+              'Phân tích mô tả từ các dự đoán kiểm thử đã lưu của mô hình hiện tại, không huấn luyện hay chọn lại mô hình. Sai lệch = dự đoán − giá thực; âm nghĩa là trung bình dự đoán thấp. Bao phủ là tỉ lệ giá thực nằm trong khoảng split conformal hiện tại.', '',
+              'Các nhóm dùng ngưỡng tứ phân vị nội bộ của chính tập kiểm thử; giá trị bằng ngưỡng được xếp vào nhóm thấp hơn nên số căn có thể không bằng nhau. Nhóm theo giá thực chỉ biết sau giao dịch. Nhóm theo giá dự đoán có thể nhận biết khi dự đoán, nhưng ngưỡng dưới đây chỉ mang tính mô tả tập kiểm thử và không phải ngưỡng triển khai.', '',
+              'Khoảng Wilson cho độ bao phủ là phép xấp xỉ mô tả, giả định các quan sát độc lập; giao dịch liên quan hoặc thay đổi theo thời gian có thể vi phạm giả định. Đây không phải bảo đảm độ bao phủ cho từng phân khúc. Không dùng kết quả này vừa để điều chỉnh mô hình vừa báo cáo là kiểm thử độc lập.', '']
+    for name, label in [('ames', 'Ames'), ('king_county', 'King County')]:
+        rows = load(name)
+        report += [f'## {label}', '', '### Phân nhóm theo giá thực', '', table(rows, 'actual'), '',
+                   '### Phân nhóm theo giá dự đoán', '', table(rows, 'predicted'), '']
+    report += ['## Hướng kiểm chứng tiếp theo', '',
+               '- Thử khoảng dự đoán thích ứng và so sánh độ bao phủ, độ rộng và sai lệch theo nhóm trên bộ kiểm thử mới.',
+               '- Đánh giá đặc trưng chất lượng, vị trí và các mô hình khác bằng dữ liệu huấn luyện; chỉ chọn đặc trưng có thể thu thập khi dự đoán.',
+               '- Dữ liệu giao dịch là lịch sử; không suy diễn kết quả thành định giá hiện tại hay quan hệ nhân quả.', '']
+    output = ROOT / 'artifacts' / 'high_price_analysis.md'
+    output.write_text('\n'.join(report), encoding='utf-8')
+    print(output)
+
 
 if __name__ == '__main__':
-    OUT.mkdir(exist_ok=True)
-    for dataset in ['ames','king_county']:
-        run(dataset)
+    main()
+
 ````
 
-## `features.py`
+## backend/.dockerignore
+
+SHA-256: `1aaaaaf78e611a8dfc194d4bd30c2092e18849c6e33bf175a6bef3979668bfb5`
+
+````text
+__pycache__/
+*.pyc
+.venv/
+.git/
+
+````
+
+## backend/Dockerfile
+
+SHA-256: `3a68719ee105ecc8294cc5c7fdb75c7325dbfb578165f9da2a42ed019b5512a9`
+
+````text
+FROM python:3.11-slim
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/* && useradd -m -u 1000 user
+USER user
+ENV HOME=/home/user PATH=/home/user/.local/bin:$PATH
+WORKDIR /home/user/app
+COPY --chown=user requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY --chown=user . .
+EXPOSE 7860
+CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "7860"]
+
+````
+
+## backend/README.md
+
+SHA-256: `f92572e361a4c2a7f5597003d565d6d722c84e2bf526d35f2f9d21f28b7b5374`
+
+````text
+---
+title: Residential Market Lab API
+emoji: 🏠
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+---
+# Residential Market Lab API
+FastAPI phục vụ phân tích dữ liệu và dự đoán giá nhà lịch sử. Dùng Dockerfile để chạy trên Hugging Face Docker Spaces hoặc Render. Xem `/docs` để kiểm thử API. Space Docker yêu cầu nền tảng và tài khoản cho phép sử dụng CPU/Docker; bản Vercel đang được sử dụng cho triển khai công khai.
+
+````
+
+## backend/api.py
+
+SHA-256: `d359b3c68d1be3583928d1fade4037ae8e574c204801dd6d28c4cec8b6c036be`
+
+````python
+from functools import lru_cache
+import json
+from pathlib import Path
+from typing import Literal
+
+import joblib
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+ROOT = Path(__file__).resolve().parent
+ART = ROOT / 'artifacts' if (ROOT / 'artifacts').is_dir() else ROOT
+app = FastAPI(title='Residential Market Lab API', version='1.0.0')
+app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
+
+def load_market(art, key):
+    packed = art / f'{key}_market.json'
+    if packed.exists():
+        result = json.loads(packed.read_text())
+        cqr = art / f'{key}_cqr.json'
+        result['cqr'] = json.loads(cqr.read_text()) if cqr.exists() else None
+        return result
+    metrics = json.loads((art / f'{key}_metrics.json').read_text())
+    temporal = json.loads((art / f'{key}_temporal.json').read_text())
+    profile = json.loads((art / f'{key}_data_profile.json').read_text())
+    cv = pd.read_csv(art / f'{key}_cv.csv').round(4).to_dict('records')
+    yearly = pd.read_csv(art / f'{key}_yearly.csv').round(2).to_dict('records')
+    importance = pd.read_csv(art / f'{key}_importance.csv').round(2).to_dict('records')
+    errors = pd.read_csv(art / f'{key}_test_predictions.csv')
+    errors['segment'] = pd.qcut(errors.actual, 4, labels=['Thấp', 'Trung bình thấp', 'Trung bình cao', 'Cao'])
+    errors['absolute_error'] = errors.error.abs()
+    grouped = errors.groupby('segment', observed=True).agg(count=('actual','size'), median=('actual','median'), mae=('absolute_error','mean'), bias=('error','mean'), coverage=('covered','mean')).reset_index()
+    segments = grouped.to_dict('records')
+    metrics['interval_mean_width'] = float((errors.predicted + metrics['interval_radius'] - (errors.predicted - metrics['interval_radius']).clip(lower=0)).mean())
+    points = errors.sample(min(400, len(errors)), random_state=42)[['actual','predicted']].round(2).to_dict('records')
+    cqr_file = art / f'{key}_cqr.json'
+    return {'id': key, 'name': 'Ames, Iowa' if key == 'ames' else 'King County, Washington', 'metrics':metrics, 'temporal':temporal, 'profile':profile, 'cv':cv, 'yearly':yearly, 'importance':importance, 'segments':segments, 'points':points, 'cqr': json.loads(cqr_file.read_text()) if cqr_file.exists() else None}
+
+@lru_cache(maxsize=2)
+def read_market(key: str):
+    return load_market(ART, key)
+
+@lru_cache(maxsize=2)
+def read_model(key: str):
+    return joblib.load(ART / f'{key}_model.joblib')
+
+@lru_cache(maxsize=2)
+def read_cqr_models(key: str):
+    paths = [ART / f'{key}_cqr_{bound}.joblib' for bound in ('lower', 'upper')]
+    present = [path.exists() for path in paths]
+    if any(present) and not all(present):
+        raise HTTPException(503, 'Bộ mô hình CQR chưa đầy đủ.')
+    return [joblib.load(path) for path in paths] if all(present) else None
+
+def explain_prediction(model, frame):
+    pipeline = model.regressor_
+    if not hasattr(pipeline.named_steps['model'], 'get_booster'):
+        return None
+    engineered = pipeline.named_steps['features'].transform(frame)
+    processed = pipeline.named_steps['preprocess'].transform(engineered)
+    booster = pipeline.named_steps['model'].get_booster()
+    values = booster.predict(xgb.DMatrix(processed), pred_contribs=True)[0]
+    names = pipeline.named_steps['preprocess'].get_feature_names_out()
+    if len(names) != len(values)-1 or not np.isfinite(values).all():
+        raise HTTPException(500, 'Không tính được giải thích hợp lệ.')
+    grouped = {}
+    for name, value in zip(names, values[:-1]):
+        feature = 'location' if name.startswith('cat__') else name.removeprefix('num__')
+        grouped[feature] = grouped.get(feature, 0.) + float(value)
+    features = [{'feature': name, 'contribution': value} for name, value in grouped.items()]
+    return {'base_log_price': float(values[-1]), 'predicted_log_price': float(values.sum()), 'features': features}
+
+Market = Literal['ames', 'king_county']
+
+class PredictionInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    market: Market
+    living_area: float = Field(ge=300, le=15000, allow_inf_nan=False)
+    lot_area: float = Field(ge=300, le=2000000, allow_inf_nan=False)
+    bedrooms: int = Field(ge=0, le=15)
+    bathrooms: float = Field(ge=0, le=10, allow_inf_nan=False)
+    year_built: int = Field(ge=1800, le=2015)
+    sale_year: int = Field(ge=2006, le=2015)
+    location: str = Field(min_length=1, max_length=100)
+
+    @model_validator(mode='after')
+    def validate_period(self):
+        if self.year_built > self.sale_year:
+            raise ValueError('Năm xây dựng phải trước hoặc bằng năm giao dịch.')
+        return self
+
+@app.get('/api/health')
+def health():
+    return {'status':'ok'}
+
+@app.get('/api/markets/{market}')
+def market_info(market: Market):
+    return read_market(market)
+
+@app.post('/api/predict')
+def predict(item: PredictionInput):
+    market = read_market(item.market)
+    m = market['metrics']
+    if item.location not in m['locations']:
+        raise HTTPException(422, 'Khu vực không thuộc tập huấn luyện của thị trường đã chọn.')
+    if not m['year_min'] <= item.sale_year <= m['year_max']:
+        raise HTTPException(422, 'Năm giao dịch nằm ngoài giai đoạn của dữ liệu.')
+    if item.market == 'ames' and item.bathrooms % 1 != 0:
+        raise HTTPException(422, 'Ames chỉ sử dụng số phòng tắm đầy đủ.')
+    if item.market == 'king_county' and item.bathrooms * 4 % 1 != 0:
+        raise HTTPException(422, 'Số phòng tắm King County phải theo bước 0,25.')
+    row = item.model_dump(exclude={'market'})
+    frame = pd.DataFrame([row])
+    model = read_model(item.market)
+    prediction = float(model.predict(frame)[0])
+    if not np.isfinite(prediction):
+        raise HTTPException(500, 'Không tính được dự đoán hợp lệ.')
+    prediction = max(0, prediction)
+    radius = m['interval_radius']
+    if not np.isfinite(radius) or radius < 0:
+        raise HTTPException(503, 'Mô hình chưa có khoảng hiệu chỉnh hợp lệ.')
+    cqr = None
+    quantile_models = read_cqr_models(item.market)
+    if (market.get('cqr') is None) != (quantile_models is None):
+        raise HTTPException(503, 'Bộ mô hình và số liệu CQR chưa đồng bộ.')
+    if market.get('cqr') is not None:
+        bounds = [float(model.predict(frame)[0]) for model in quantile_models]
+        if not np.isfinite(bounds).all():
+            raise HTTPException(500, 'Không tính được khoảng dự đoán hợp lệ.')
+        correction = market['cqr']['correction']
+        if not np.isfinite(correction) or correction < 0:
+            raise HTTPException(503, 'Mô hình CQR chưa có hiệu chỉnh hợp lệ.')
+        cqr = {'lower': max(0, min(bounds) - correction), 'upper': max(0, max(bounds) + correction)}
+    warnings = [col for col in ['living_area','lot_area','bedrooms','bathrooms','year_built'] if not m['ranges'][col][0] <= row[col] <= m['ranges'][col][1]]
+    return {'prediction':prediction, 'lower':max(0,prediction-radius), 'upper':prediction+radius, 'warnings':warnings, 'explanation': explain_prediction(model, frame), 'cqr': cqr}
+
+
+````
+
+## backend/app.py
+
+SHA-256: `4ede5c82b71bdaba0f7e7eb7a9d41829042b670eb9a0e57a2ac9996d1dd33760`
+
+````python
+import uvicorn
+
+if __name__ == '__main__':
+    uvicorn.run('api:app', host='0.0.0.0', port=7860)
+
+````
+
+## backend/features.py
+
+SHA-256: `9c5173e97897c7db2beadc0fd62d0c915d1b92c099b3e984fa6e599639396492`
 
 ````python
 def engineer(frame):
     frame = frame.copy()
     frame['house_age'] = (frame['sale_year'] - frame['year_built']).clip(lower=0)
     return frame
+
 ````
 
-## `bao_cao.py`
+## backend/packages.txt
+
+SHA-256: `be37c19d7b9818aa5f65e2603202fd89b535a787e5c2b2e51bf3a44b37a993c8`
+
+````text
+libgomp1
+
+````
+
+## backend/requirements.txt
+
+SHA-256: `27aa6f779e18ebd59ce77a04289c1d9407b5f55df9cdd5ada0ab3c837bc11c86`
+
+````text
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+xgboost==2.1.3
+joblib==1.4.2
+fastapi==0.115.5
+uvicorn==0.32.1
+
+````
+
+## backend/test_api.py
+
+SHA-256: `980273674cc584da4eee489f423d3a86b7bbcc594d05c023d687842e39ebdc2c`
+
+````python
+import unittest
+import math
+from copy import deepcopy
+import api
+from unittest.mock import patch
+from fastapi.testclient import TestClient
+from api import app
+
+class ApiTest(unittest.TestCase):
+    def setUp(self):
+        self.client = TestClient(app)
+    def test_markets_and_predictions(self):
+        self.assertEqual(self.client.get('/api/health').json()['status'], 'ok')
+        for market in ('ames', 'king_county'):
+            r = self.client.get(f'/api/markets/{market}')
+            self.assertEqual(r.status_code, 200)
+            m = r.json()['metrics']
+            request = {'market':market,'living_area':1800,'lot_area':8000,'bedrooms':3,'bathrooms':2,'year_built':1970,'sale_year':m['year_max'],'location':m['locations'][0]}
+            result = self.client.post('/api/predict', json=request)
+            self.assertEqual(result.status_code, 200, result.text)
+            body = result.json()
+            self.assertLessEqual(body['lower'], body['prediction'])
+            self.assertGreaterEqual(body['upper'], body['prediction'])
+            self.assertIsNotNone(market_data := r.json()['cqr'])
+            self.assertTrue(market_data['test_is_exploratory'])
+            self.assertGreaterEqual(body['cqr']['lower'], 0)
+            self.assertGreaterEqual(body['cqr']['upper'], body['cqr']['lower'])
+            explanation = body['explanation']
+            self.assertEqual(len(explanation['features']), 8)
+            self.assertAlmostEqual(explanation['base_log_price'] + sum(f['contribution'] for f in explanation['features']), explanation['predicted_log_price'], places=4)
+            self.assertAlmostEqual(math.log1p(body['prediction']), explanation['predicted_log_price'], places=4)
+            request['location'] = 'not-a-location'
+            self.assertEqual(self.client.post('/api/predict', json=request).status_code, 422)
+            request['location'] = m['locations'][0]; request['year_built'] = 2015; request['sale_year'] = 2006
+            self.assertEqual(self.client.post('/api/predict', json=request).status_code, 422)
+    def test_nonfinite_predictions_return_error(self):
+        m = self.client.get('/api/markets/ames').json()['metrics']
+        request = {'market':'ames','living_area':1800,'lot_area':8000,'bedrooms':3,'bathrooms':2,'year_built':1970,'sale_year':m['year_max'],'location':m['locations'][0]}
+        for invalid in (float('nan'), float('inf'), float('-inf')):
+            with self.subTest(invalid=invalid), patch('api.read_model') as model:
+                model.return_value.predict.return_value = [invalid]
+                self.assertEqual(self.client.post('/api/predict', json=request).status_code, 500)
+
+    def test_removed_international_market(self):
+        self.assertEqual(self.client.get('/api/vietnam').status_code, 404)
+        self.assertEqual(self.client.post('/api/vietnam/predict', json={}).status_code, 404)
+        self.assertEqual(self.client.get('/api/markets/vietnam').status_code, 422)
+
+    def test_invalid_configuration_and_partial_bundles_fail_explicitly(self):
+        market = api.read_market('ames')
+        request = {'market':'ames','living_area':1800,'lot_area':8000,'bedrooms':3,'bathrooms':2,'year_built':1970,'sale_year':2010,'location':market['metrics']['locations'][0]}
+        invalid = deepcopy(market)
+        invalid['metrics']['interval_radius'] = float('nan')
+        with patch('api.read_market', return_value=invalid):
+            self.assertEqual(self.client.post('/api/predict', json=request).status_code, 503)
+        invalid = deepcopy(market)
+        invalid['cqr']['correction'] = -1.
+        with patch('api.read_market', return_value=invalid):
+            self.assertEqual(self.client.post('/api/predict', json=request).status_code, 503)
+        with patch('api.read_cqr_models', return_value=None):
+            self.assertEqual(self.client.post('/api/predict', json=request).status_code, 503)
+        self.assertEqual(self.client.post('/api/predict', json={**request,'unrecognized':1}).status_code, 422)
+        request.update(market='king_county',sale_year=2015,location='98001',bathrooms=2.1)
+        self.assertEqual(self.client.post('/api/predict', json=request).status_code, 422)
+
+    def test_input_bounds(self):
+        r = self.client.post('/api/predict', json={'market':'ames','living_area':-1,'lot_area':8000,'bedrooms':3,'bathrooms':2,'year_built':1970,'sale_year':2010,'location':'anything'})
+        self.assertEqual(r.status_code, 422)
+
+if __name__ == '__main__':
+    unittest.main()
+
+````
+
+## backend-vercel/api.py
+
+SHA-256: `d359b3c68d1be3583928d1fade4037ae8e574c204801dd6d28c4cec8b6c036be`
+
+````python
+from functools import lru_cache
+import json
+from pathlib import Path
+from typing import Literal
+
+import joblib
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+ROOT = Path(__file__).resolve().parent
+ART = ROOT / 'artifacts' if (ROOT / 'artifacts').is_dir() else ROOT
+app = FastAPI(title='Residential Market Lab API', version='1.0.0')
+app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
+
+def load_market(art, key):
+    packed = art / f'{key}_market.json'
+    if packed.exists():
+        result = json.loads(packed.read_text())
+        cqr = art / f'{key}_cqr.json'
+        result['cqr'] = json.loads(cqr.read_text()) if cqr.exists() else None
+        return result
+    metrics = json.loads((art / f'{key}_metrics.json').read_text())
+    temporal = json.loads((art / f'{key}_temporal.json').read_text())
+    profile = json.loads((art / f'{key}_data_profile.json').read_text())
+    cv = pd.read_csv(art / f'{key}_cv.csv').round(4).to_dict('records')
+    yearly = pd.read_csv(art / f'{key}_yearly.csv').round(2).to_dict('records')
+    importance = pd.read_csv(art / f'{key}_importance.csv').round(2).to_dict('records')
+    errors = pd.read_csv(art / f'{key}_test_predictions.csv')
+    errors['segment'] = pd.qcut(errors.actual, 4, labels=['Thấp', 'Trung bình thấp', 'Trung bình cao', 'Cao'])
+    errors['absolute_error'] = errors.error.abs()
+    grouped = errors.groupby('segment', observed=True).agg(count=('actual','size'), median=('actual','median'), mae=('absolute_error','mean'), bias=('error','mean'), coverage=('covered','mean')).reset_index()
+    segments = grouped.to_dict('records')
+    metrics['interval_mean_width'] = float((errors.predicted + metrics['interval_radius'] - (errors.predicted - metrics['interval_radius']).clip(lower=0)).mean())
+    points = errors.sample(min(400, len(errors)), random_state=42)[['actual','predicted']].round(2).to_dict('records')
+    cqr_file = art / f'{key}_cqr.json'
+    return {'id': key, 'name': 'Ames, Iowa' if key == 'ames' else 'King County, Washington', 'metrics':metrics, 'temporal':temporal, 'profile':profile, 'cv':cv, 'yearly':yearly, 'importance':importance, 'segments':segments, 'points':points, 'cqr': json.loads(cqr_file.read_text()) if cqr_file.exists() else None}
+
+@lru_cache(maxsize=2)
+def read_market(key: str):
+    return load_market(ART, key)
+
+@lru_cache(maxsize=2)
+def read_model(key: str):
+    return joblib.load(ART / f'{key}_model.joblib')
+
+@lru_cache(maxsize=2)
+def read_cqr_models(key: str):
+    paths = [ART / f'{key}_cqr_{bound}.joblib' for bound in ('lower', 'upper')]
+    present = [path.exists() for path in paths]
+    if any(present) and not all(present):
+        raise HTTPException(503, 'Bộ mô hình CQR chưa đầy đủ.')
+    return [joblib.load(path) for path in paths] if all(present) else None
+
+def explain_prediction(model, frame):
+    pipeline = model.regressor_
+    if not hasattr(pipeline.named_steps['model'], 'get_booster'):
+        return None
+    engineered = pipeline.named_steps['features'].transform(frame)
+    processed = pipeline.named_steps['preprocess'].transform(engineered)
+    booster = pipeline.named_steps['model'].get_booster()
+    values = booster.predict(xgb.DMatrix(processed), pred_contribs=True)[0]
+    names = pipeline.named_steps['preprocess'].get_feature_names_out()
+    if len(names) != len(values)-1 or not np.isfinite(values).all():
+        raise HTTPException(500, 'Không tính được giải thích hợp lệ.')
+    grouped = {}
+    for name, value in zip(names, values[:-1]):
+        feature = 'location' if name.startswith('cat__') else name.removeprefix('num__')
+        grouped[feature] = grouped.get(feature, 0.) + float(value)
+    features = [{'feature': name, 'contribution': value} for name, value in grouped.items()]
+    return {'base_log_price': float(values[-1]), 'predicted_log_price': float(values.sum()), 'features': features}
+
+Market = Literal['ames', 'king_county']
+
+class PredictionInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    market: Market
+    living_area: float = Field(ge=300, le=15000, allow_inf_nan=False)
+    lot_area: float = Field(ge=300, le=2000000, allow_inf_nan=False)
+    bedrooms: int = Field(ge=0, le=15)
+    bathrooms: float = Field(ge=0, le=10, allow_inf_nan=False)
+    year_built: int = Field(ge=1800, le=2015)
+    sale_year: int = Field(ge=2006, le=2015)
+    location: str = Field(min_length=1, max_length=100)
+
+    @model_validator(mode='after')
+    def validate_period(self):
+        if self.year_built > self.sale_year:
+            raise ValueError('Năm xây dựng phải trước hoặc bằng năm giao dịch.')
+        return self
+
+@app.get('/api/health')
+def health():
+    return {'status':'ok'}
+
+@app.get('/api/markets/{market}')
+def market_info(market: Market):
+    return read_market(market)
+
+@app.post('/api/predict')
+def predict(item: PredictionInput):
+    market = read_market(item.market)
+    m = market['metrics']
+    if item.location not in m['locations']:
+        raise HTTPException(422, 'Khu vực không thuộc tập huấn luyện của thị trường đã chọn.')
+    if not m['year_min'] <= item.sale_year <= m['year_max']:
+        raise HTTPException(422, 'Năm giao dịch nằm ngoài giai đoạn của dữ liệu.')
+    if item.market == 'ames' and item.bathrooms % 1 != 0:
+        raise HTTPException(422, 'Ames chỉ sử dụng số phòng tắm đầy đủ.')
+    if item.market == 'king_county' and item.bathrooms * 4 % 1 != 0:
+        raise HTTPException(422, 'Số phòng tắm King County phải theo bước 0,25.')
+    row = item.model_dump(exclude={'market'})
+    frame = pd.DataFrame([row])
+    model = read_model(item.market)
+    prediction = float(model.predict(frame)[0])
+    if not np.isfinite(prediction):
+        raise HTTPException(500, 'Không tính được dự đoán hợp lệ.')
+    prediction = max(0, prediction)
+    radius = m['interval_radius']
+    if not np.isfinite(radius) or radius < 0:
+        raise HTTPException(503, 'Mô hình chưa có khoảng hiệu chỉnh hợp lệ.')
+    cqr = None
+    quantile_models = read_cqr_models(item.market)
+    if (market.get('cqr') is None) != (quantile_models is None):
+        raise HTTPException(503, 'Bộ mô hình và số liệu CQR chưa đồng bộ.')
+    if market.get('cqr') is not None:
+        bounds = [float(model.predict(frame)[0]) for model in quantile_models]
+        if not np.isfinite(bounds).all():
+            raise HTTPException(500, 'Không tính được khoảng dự đoán hợp lệ.')
+        correction = market['cqr']['correction']
+        if not np.isfinite(correction) or correction < 0:
+            raise HTTPException(503, 'Mô hình CQR chưa có hiệu chỉnh hợp lệ.')
+        cqr = {'lower': max(0, min(bounds) - correction), 'upper': max(0, max(bounds) + correction)}
+    warnings = [col for col in ['living_area','lot_area','bedrooms','bathrooms','year_built'] if not m['ranges'][col][0] <= row[col] <= m['ranges'][col][1]]
+    return {'prediction':prediction, 'lower':max(0,prediction-radius), 'upper':prediction+radius, 'warnings':warnings, 'explanation': explain_prediction(model, frame), 'cqr': cqr}
+
+
+````
+
+## backend-vercel/features.py
+
+SHA-256: `9c5173e97897c7db2beadc0fd62d0c915d1b92c099b3e984fa6e599639396492`
+
+````python
+def engineer(frame):
+    frame = frame.copy()
+    frame['house_age'] = (frame['sale_year'] - frame['year_built']).clip(lower=0)
+    return frame
+
+````
+
+## backend-vercel/main.py
+
+SHA-256: `9a8b74761a6f0c50f5115c523b295beef66341fc0abb128db44fa7c9a8b9e99e`
+
+````python
+from api import app
+
+````
+
+## backend-vercel/requirements.txt
+
+SHA-256: `deeb1f489fdd817c35aea54c451f929e479be00f8b6e3153fcfe3d599f7985c0`
+
+````text
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+xgboost-cpu==2.1.3
+joblib==1.4.2
+fastapi==0.115.5
+
+````
+
+## bao_cao.py
+
+SHA-256: `7bfbe84cfbaca03c1ea4f0a6a030e3cd5e419ff43cc2b835408de20f3d4857a9`
 
 ````python
 """Tạo báo cáo từ kết quả đã lưu; không huấn luyện hoặc lựa chọn lại mô hình."""
@@ -463,403 +797,104 @@ Rủi ro còn lại: dữ liệu cũ; Ames thiếu ID trong bản hiện dùng (
 Hướng nghiên cứu thêm: [Skew-adaptive conformal prediction, bản thảo 2026](https://arxiv.org/abs/2605.16145) điều chỉnh khoảng theo độ lệch và thang sai số cục bộ; dự án này chưa triển khai hay đánh giá phương pháp đó. Có thể nghiên cứu thêm đánh giá theo không gian, dữ liệu mới và đặc trưng chất lượng nhà, với quy trình lựa chọn mô hình trên tập huấn luyện riêng.
 ''')
 (root / 'BAO_CAO_KET_QUA.md').write_text('\n'.join(parts), encoding='utf-8')
+
 ````
 
-## `test_project.py`
+## cqr.py
+
+SHA-256: `1a1d09a56b9ede9873fa506c925e330f8a263006660b3f4eb4b2d84f3adec673`
 
 ````python
-import json
-import unittest
-import joblib
-import numpy as np
-import pandas as pd
-from sklearn.linear_model import Ridge
-from train import ROOT, load_data, make_model, scores, split_groups, temporal_split, conformal_radius
-from features import engineer
-
-class ProjectTest(unittest.TestCase):
-    def test_split_and_temporal_isolation(self):
-        for name in ('ames', 'king_county'):
-            x, y, groups = load_data(name)
-            fit, cal, test = split_groups(x, y, groups)
-            self.assertEqual(len(fit) + len(cal) + len(test), len(x))
-            self.assertFalse(set(groups[fit]) & set(groups[cal]))
-            self.assertFalse(set(groups[fit]) & set(groups[test]))
-            self.assertFalse(set(groups[cal]) & set(groups[test]))
-            past, future = temporal_split(x, groups)
-            self.assertLess(x.iloc[past].sale_year.max(), x.iloc[future].sale_year.min())
-            self.assertFalse(set(groups[past]) & set(groups[future]))
-
-    def test_engineering_and_unknown_location(self):
-        x, y, _ = load_data('ames')
-        self.assertTrue((engineer(x).house_age >= 0).all())
-        model = make_model(Ridge()).fit(x.iloc[:250], y.iloc[:250])
-        sample = x.iloc[:2].copy()
-        sample.loc[sample.index[0], 'location'] = 'unseen-location'
-        sample.loc[sample.index[1], 'location'] = np.nan
-        self.assertTrue(np.isfinite(model.predict(sample)).all())
-
-    def test_conformal_quantile(self):
-        self.assertEqual(conformal_radius(np.arange(1, 10)), 9)
-        self.assertTrue(np.isinf(conformal_radius(np.array([1, 2]))))
-        with self.assertRaises(ValueError):
-            conformal_radius(np.array([]))
-
-    def test_saved_models_match_test_results(self):
-        for name in ('ames', 'king_county'):
-            x, y, groups = load_data(name)
-            _, _, test = split_groups(x, y, groups)
-            model = joblib.load(ROOT / 'artifacts' / f'{name}_model.joblib')
-            metrics = json.loads((ROOT / 'artifacts' / f'{name}_metrics.json').read_text())
-            saved = pd.read_csv(ROOT / 'artifacts' / f'{name}_test_predictions.csv')
-            predicted = model.predict(x.iloc[test])
-            np.testing.assert_allclose(predicted, saved.predicted, rtol=1e-6)
-            self.assertAlmostEqual(scores(y.iloc[test], predicted)['mae'], metrics['mae'], places=4)
-            self.assertAlmostEqual(np.mean(np.abs(predicted-y.iloc[test].to_numpy()) <= metrics['interval_radius']), metrics['coverage'])
-
-if __name__ == '__main__':
-    unittest.main()
-````
-
-## `backend-vercel/api.py`
-
-````python
-from functools import lru_cache
+"""Exploratory split conformalized quantile regression for historical markets."""
 import json
 from pathlib import Path
-from typing import Literal
-
 import joblib
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, model_validator
+from xgboost import XGBRegressor
+from train import OUT, SEED, load_data, make_model, split_groups, conformal_radius
 
-ROOT = Path(__file__).resolve().parent
-ART = ROOT / 'artifacts' if (ROOT / 'artifacts').is_dir() else ROOT
-app = FastAPI(title='Residential Market Lab API', version='1.0.0')
-app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
 
-@lru_cache(maxsize=2)
-def read_market(key: str):
-    return json.loads((ART / f'{key}_market.json').read_text())
+def bounds(lower, upper, correction):
+    lower, upper = np.asarray(lower), np.asarray(upper)
+    if lower.shape != upper.shape or not np.isfinite(lower).all() or not np.isfinite(upper).all():
+        raise ValueError('Invalid quantile predictions')
+    if not np.isfinite(correction) or correction < 0:
+        raise ValueError('Invalid conformal correction')
+    lo, hi = np.minimum(lower, upper), np.maximum(lower, upper)
+    return np.maximum(0, lo - correction), np.maximum(0, hi + correction)
 
-@lru_cache(maxsize=2)
-def read_model(key: str):
-    return joblib.load(ART / f'{key}_model.joblib')
 
-Market = Literal['ames', 'king_county']
+def run_cqr(name, loader=load_data, output=OUT):
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    x, y, groups = loader(name)
+    fit, cal, test = split_groups(x, y, groups)
+    models = []
+    for q in (.05, .95):
+        estimator = XGBRegressor(objective='reg:quantileerror', quantile_alpha=q,
+                                 n_estimators=250, max_depth=4, learning_rate=.05,
+                                 subsample=.85, colsample_bytree=.85, n_jobs=2, random_state=SEED)
+        model = make_model(estimator).fit(x.iloc[fit], y.iloc[fit])
+        models.append(model)
+        joblib.dump(model, output / f'{name}_cqr_{"lower" if q == .05 else "upper"}.joblib', compress=3)
+    cal_lo, cal_hi = bounds(models[0].predict(x.iloc[cal]), models[1].predict(x.iloc[cal]), 0)
+    actual_cal = y.iloc[cal].to_numpy()
+    correction = max(0., conformal_radius(np.maximum(cal_lo - actual_cal, actual_cal - cal_hi)))
+    lo, hi = bounds(models[0].predict(x.iloc[test]), models[1].predict(x.iloc[test]), correction)
+    actual = y.iloc[test].to_numpy()
+    covered = (actual >= lo) & (actual <= hi)
+    segment = pd.qcut(actual, 4, labels=['low', 'medium_low', 'medium_high', 'high'])
+    details = pd.DataFrame({'segment': segment, 'covered': covered, 'width': hi-lo})
+    grouped = details.groupby('segment', observed=True).agg(count=('covered','size'), coverage=('covered','mean'), mean_width=('width','mean'))
+    metrics = {'correction': correction, 'coverage': float(covered.mean()), 'mean_width': float((hi-lo).mean()),
+               'segments': grouped.reset_index().to_dict('records'), 'test_is_exploratory': True}
+    (output / f'{name}_cqr.json').write_text(json.dumps(metrics, indent=2))
+    print(name, 'CQR', json.dumps(metrics), flush=True)
 
-class PredictionInput(BaseModel):
-    market: Market
-    living_area: float = Field(ge=300, le=15000, allow_inf_nan=False)
-    lot_area: float = Field(ge=300, le=2000000, allow_inf_nan=False)
-    bedrooms: int = Field(ge=0, le=15)
-    bathrooms: float = Field(ge=0, le=10, allow_inf_nan=False)
-    year_built: int = Field(ge=1800, le=2015)
-    sale_year: int = Field(ge=2006, le=2015)
-    location: str = Field(min_length=1, max_length=100)
 
-    @model_validator(mode='after')
-    def validate_period(self):
-        if self.year_built > self.sale_year:
-            raise ValueError('Năm xây dựng phải trước hoặc bằng năm giao dịch.')
-        return self
-
-@app.get('/api/health')
-def health():
-    return {'status':'ok'}
-
-@app.get('/api/markets/{market}')
-def market_info(market: Market):
-    return read_market(market)
-
-@app.post('/api/predict')
-def predict(item: PredictionInput):
-    market = read_market(item.market)
-    m = market['metrics']
-    if item.location not in m['locations']:
-        raise HTTPException(422, 'Khu vực không thuộc tập huấn luyện của thị trường đã chọn.')
-    if not m['year_min'] <= item.sale_year <= m['year_max']:
-        raise HTTPException(422, 'Năm giao dịch nằm ngoài giai đoạn của dữ liệu.')
-    if item.market == 'ames' and item.bathrooms % 1 != 0:
-        raise HTTPException(422, 'Ames chỉ sử dụng số phòng tắm đầy đủ.')
-    row = item.model_dump(exclude={'market'})
-    frame = pd.DataFrame([row])
-    prediction = float(read_model(item.market).predict(frame)[0])
-    if not np.isfinite(prediction):
-        raise HTTPException(500, 'Không tính được dự đoán hợp lệ.')
-    prediction = max(0, prediction)
-    radius = m['interval_radius']
-    warnings = [col for col in ['living_area','lot_area','bedrooms','bathrooms','year_built'] if not m['ranges'][col][0] <= row[col] <= m['ranges'][col][1]]
-    return {'prediction':prediction, 'lower':max(0,prediction-radius), 'upper':prediction+radius, 'warnings':warnings}
+if __name__ == '__main__':
+    OUT.mkdir(exist_ok=True)
+    for market in ('ames', 'king_county'):
+        run_cqr(market)
 
 ````
 
-## `backend-vercel/features.py`
+## features.py
+
+SHA-256: `9c5173e97897c7db2beadc0fd62d0c915d1b92c099b3e984fa6e599639396492`
 
 ````python
 def engineer(frame):
     frame = frame.copy()
     frame['house_age'] = (frame['sale_year'] - frame['year_built']).clip(lower=0)
     return frame
-````
-
-## `backend-vercel/main.py`
-
-````python
-from api import app
-````
-
-## `backend-vercel/requirements.txt`
-
-````
-numpy==1.26.4
-pandas==2.2.3
-scikit-learn==1.5.2
-xgboost-cpu==2.1.3
-joblib==1.4.2
-fastapi==0.115.5
-````
-
-## `backend/.dockerignore`
-
-````
-__pycache__/
-*.pyc
-.venv/
-.git/
-````
-
-## `backend/Dockerfile`
-
-````dockerfile
-FROM python:3.11-slim
-RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/* && useradd -m -u 1000 user
-USER user
-ENV HOME=/home/user PATH=/home/user/.local/bin:$PATH
-WORKDIR /home/user/app
-COPY --chown=user requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY --chown=user . .
-EXPOSE 7860
-CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "7860"]
-````
-
-## `backend/README.md`
-
-````markdown
----
-title: Residential Market Lab API
-emoji: 🏠
-colorFrom: green
-colorTo: blue
-sdk: docker
-app_port: 7860
----
-# Residential Market Lab API
-FastAPI phục vụ phân tích dữ liệu và dự đoán giá nhà lịch sử. Dùng Dockerfile để chạy trên Hugging Face Docker Spaces hoặc Render. Xem `/docs` để kiểm thử API. Space Docker yêu cầu nền tảng và tài khoản cho phép sử dụng CPU/Docker; bản Vercel đang được sử dụng cho triển khai công khai.
-````
-
-## `backend/api.py`
-
-````python
-from functools import lru_cache
-import json
-from pathlib import Path
-from typing import Literal
-
-import joblib
-import numpy as np
-import pandas as pd
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, model_validator
-
-ROOT = Path(__file__).resolve().parent
-ART = ROOT / 'artifacts' if (ROOT / 'artifacts').is_dir() else ROOT
-app = FastAPI(title='Residential Market Lab API', version='1.0.0')
-app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
-
-@lru_cache(maxsize=2)
-def read_market(key: str):
-    metrics = json.loads((ART / f'{key}_metrics.json').read_text())
-    temporal = json.loads((ART / f'{key}_temporal.json').read_text())
-    profile = json.loads((ART / f'{key}_data_profile.json').read_text())
-    cv = pd.read_csv(ART / f'{key}_cv.csv').round(4).to_dict('records')
-    yearly = pd.read_csv(ART / f'{key}_yearly.csv').round(2).to_dict('records')
-    importance = pd.read_csv(ART / f'{key}_importance.csv').round(2).to_dict('records')
-    errors = pd.read_csv(ART / f'{key}_test_predictions.csv')
-    errors['segment'] = pd.qcut(errors.actual, 4, labels=['Thấp', 'Trung bình thấp', 'Trung bình cao', 'Cao'])
-    errors['absolute_error'] = errors.error.abs()
-    grouped = errors.groupby('segment', observed=True).agg(count=('actual','size'), median=('actual','median'), mae=('absolute_error','mean'), bias=('error','mean'), coverage=('covered','mean')).reset_index()
-    segments = grouped.round(3).to_dict('records')
-    points = errors.sample(min(400, len(errors)), random_state=42)[['actual','predicted']].round(2).to_dict('records')
-    return {'id': key, 'name': 'Ames, Iowa' if key == 'ames' else 'King County, Washington', 'metrics':metrics, 'temporal':temporal, 'profile':profile, 'cv':cv, 'yearly':yearly, 'importance':importance, 'segments':segments, 'points':points}
-
-@lru_cache(maxsize=2)
-def read_model(key: str):
-    return joblib.load(ART / f'{key}_model.joblib')
-
-Market = Literal['ames', 'king_county']
-
-class PredictionInput(BaseModel):
-    market: Market
-    living_area: float = Field(ge=300, le=15000, allow_inf_nan=False)
-    lot_area: float = Field(ge=300, le=2000000, allow_inf_nan=False)
-    bedrooms: int = Field(ge=0, le=15)
-    bathrooms: float = Field(ge=0, le=10, allow_inf_nan=False)
-    year_built: int = Field(ge=1800, le=2015)
-    sale_year: int = Field(ge=2006, le=2015)
-    location: str = Field(min_length=1, max_length=100)
-
-    @model_validator(mode='after')
-    def validate_period(self):
-        if self.year_built > self.sale_year:
-            raise ValueError('Năm xây dựng phải trước hoặc bằng năm giao dịch.')
-        return self
-
-@app.get('/api/health')
-def health():
-    return {'status':'ok'}
-
-@app.get('/api/markets/{market}')
-def market_info(market: Market):
-    return read_market(market)
-
-@app.post('/api/predict')
-def predict(item: PredictionInput):
-    market = read_market(item.market)
-    m = market['metrics']
-    if item.location not in m['locations']:
-        raise HTTPException(422, 'Khu vực không thuộc tập huấn luyện của thị trường đã chọn.')
-    if not m['year_min'] <= item.sale_year <= m['year_max']:
-        raise HTTPException(422, 'Năm giao dịch nằm ngoài giai đoạn của dữ liệu.')
-    if item.market == 'ames' and item.bathrooms % 1 != 0:
-        raise HTTPException(422, 'Ames chỉ sử dụng số phòng tắm đầy đủ.')
-    row = item.model_dump(exclude={'market'})
-    frame = pd.DataFrame([row])
-    prediction = float(read_model(item.market).predict(frame)[0])
-    if not np.isfinite(prediction):
-        raise HTTPException(500, 'Không tính được dự đoán hợp lệ.')
-    prediction = max(0, prediction)
-    radius = m['interval_radius']
-    warnings = [col for col in ['living_area','lot_area','bedrooms','bathrooms','year_built'] if not m['ranges'][col][0] <= row[col] <= m['ranges'][col][1]]
-    return {'prediction':prediction, 'lower':max(0,prediction-radius), 'upper':prediction+radius, 'warnings':warnings}
 
 ````
 
-## `backend/app.py`
+## frontend/.gitignore
 
-````python
-import uvicorn
+SHA-256: `3a3bcf768c25d0483b1e4b81f5a2879def4f8160c994929ae3a997511dbd84ae`
 
-if __name__ == '__main__':
-    uvicorn.run('api:app', host='0.0.0.0', port=7860)
-````
-
-## `backend/features.py`
-
-````python
-def engineer(frame):
-    frame = frame.copy()
-    frame['house_age'] = (frame['sale_year'] - frame['year_built']).clip(lower=0)
-    return frame
-````
-
-## `backend/packages.txt`
-
-````
-libgomp1
-````
-
-## `backend/requirements.txt`
-
-````
-numpy==1.26.4
-pandas==2.2.3
-scikit-learn==1.5.2
-xgboost==2.1.3
-joblib==1.4.2
-fastapi==0.115.5
-uvicorn==0.32.1
-````
-
-## `backend/test_api.py`
-
-````python
-import unittest
-from unittest.mock import patch
-from fastapi.testclient import TestClient
-from api import app
-
-class ApiTest(unittest.TestCase):
-    def setUp(self):
-        self.client = TestClient(app)
-    def test_markets_and_predictions(self):
-        self.assertEqual(self.client.get('/api/health').json()['status'], 'ok')
-        for market in ('ames', 'king_county'):
-            r = self.client.get(f'/api/markets/{market}')
-            self.assertEqual(r.status_code, 200)
-            m = r.json()['metrics']
-            request = {'market':market,'living_area':1800,'lot_area':8000,'bedrooms':3,'bathrooms':2,'year_built':1970,'sale_year':m['year_max'],'location':m['locations'][0]}
-            result = self.client.post('/api/predict', json=request)
-            self.assertEqual(result.status_code, 200, result.text)
-            body = result.json()
-            self.assertLessEqual(body['lower'], body['prediction'])
-            self.assertGreaterEqual(body['upper'], body['prediction'])
-            request['location'] = 'not-a-location'
-            self.assertEqual(self.client.post('/api/predict', json=request).status_code, 422)
-            request['location'] = m['locations'][0]; request['year_built'] = 2015; request['sale_year'] = 2006
-            self.assertEqual(self.client.post('/api/predict', json=request).status_code, 422)
-    def test_nonfinite_predictions_return_error(self):
-        m = self.client.get('/api/markets/ames').json()['metrics']
-        request = {'market':'ames','living_area':1800,'lot_area':8000,'bedrooms':3,'bathrooms':2,'year_built':1970,'sale_year':m['year_max'],'location':m['locations'][0]}
-        for invalid in (float('nan'), float('inf'), float('-inf')):
-            with self.subTest(invalid=invalid), patch('api.read_model') as model:
-                model.return_value.predict.return_value = [invalid]
-                self.assertEqual(self.client.post('/api/predict', json=request).status_code, 500)
-
-    def test_removed_international_market(self):
-        self.assertEqual(self.client.get('/api/vietnam').status_code, 404)
-        self.assertEqual(self.client.post('/api/vietnam/predict', json={}).status_code, 404)
-        self.assertEqual(self.client.get('/api/markets/vietnam').status_code, 422)
-
-    def test_input_bounds(self):
-        r = self.client.post('/api/predict', json={'market':'ames','living_area':-1,'lot_area':8000,'bedrooms':3,'bathrooms':2,'year_built':1970,'sale_year':2010,'location':'anything'})
-        self.assertEqual(r.status_code, 422)
-
-if __name__ == '__main__':
-    unittest.main()
-````
-
-## `frontend/.gitignore`
-
-````
+````text
 node_modules/
 dist/
 .DS_Store
+
 ````
 
-## `frontend/.openai/hosting.json`
+## frontend/index.html
 
-````json
-{
-  "project_id": "appgprj_6afbee32fcf88191996a3b62a7a72069",
-  "static": {
-    "directory": "dist"
-  }
-}
-````
-
-## `frontend/index.html`
+SHA-256: `b041820bf52aeb0d9be1456a6fd7d9db8e37f44208ccd877b849713dab2a8c80`
 
 ````html
 <!doctype html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0d3933"><meta name="description" content="Phân tích thị trường và dự đoán giá nhà từ dữ liệu lịch sử."><title>Residential Market Lab</title><script src="/config.js"></script></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+
 ````
 
-## `frontend/package-lock.json`
+## frontend/package-lock.json
+
+SHA-256: `71d355216fa46b8e5274c849a4019d232fc9463f1e5b7fba99055155a8fdaa82`
 
 ````json
 {
@@ -2465,21 +2500,73 @@ dist/
     }
   }
 }
+
 ````
 
-## `frontend/package.json`
+## frontend/package.json
+
+SHA-256: `d489fe8700ded3a1c5a05c9afe1c45d6f04dc1dae19931b482bac68767403432`
 
 ````json
-{"name":"residential-market-lab","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","preview":"vite preview --host 127.0.0.1"},"dependencies":{"lucide-react":"0.468.0","react":"18.3.1","react-dom":"18.3.1","recharts":"2.15.1"},"devDependencies":{"vite":"6.4.6"}}
+{
+  "name": "residential-market-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test src/*.test.js"
+  },
+  "dependencies": {
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "recharts": "2.15.1"
+  },
+  "devDependencies": {
+    "vite": "6.4.6"
+  }
+}
+
 ````
 
-## `frontend/public/config.js`
+## frontend/public/config.js
+
+SHA-256: `2ccf3fea030c22826f47142d1972778ccbe0626847d0e40636b093521c4637fd`
 
 ````javascript
-window.MARKET_API_URL = 'https://residential-market-api.vercel.app';
+window.MARKET_API_URL = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+  ? '' : 'https://residential-market-api.vercel.app';
+
 ````
 
-## `frontend/src/Charts.jsx`
+## frontend/src/ChartPanel.jsx
+
+SHA-256: `151c3523c88a4c946e94f865044ea27ded7b5d1f9ebf3eeed573946da4245047`
+
+````jsx
+import React, {Component, Suspense, lazy} from 'react';
+const Charts = lazy(() => import('./Charts.jsx'));
+
+class ChartBoundary extends Component {
+  state = {failed:false};
+  static getDerivedStateFromError() { return {failed:true}; }
+  render() {
+    return this.state.failed ? <p role="status">Chưa tải được biểu đồ. Bạn vẫn có thể xem bảng số liệu bên dưới; tải lại trang để thử lại.</p> : this.props.children;
+  }
+}
+
+export default function ChartPanel(props) {
+  return <ChartBoundary><Suspense fallback={<p role="status">Đang tải biểu đồ…</p>}><Charts {...props}/></Suspense></ChartBoundary>;
+}
+
+````
+
+## frontend/src/Charts.jsx
+
+SHA-256: `0b56450e2cda553161640b5494b4d2a2d10d01af536b5ae2aae23400a749c8b9`
 
 ````jsx
 import React from 'react';
@@ -2488,52 +2575,146 @@ const usd = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',
 export default function Charts({kind,data}){
   return <ResponsiveContainer width="100%" height="100%">{kind==='yearly'?<LineChart data={data} margin={{top:15,right:15,bottom:5,left:25}}><CartesianGrid vertical={false} stroke="#e8efec"/><XAxis dataKey="year" tickLine={false} axisLine={false}/><YAxis tickFormatter={v=>`$${Math.round(v/1000)}k`} tickLine={false} axisLine={false}/><Tooltip formatter={v=>usd(v)}/><Line type="monotone" dataKey="median" name="Giá trung vị" stroke="#137b6b" strokeWidth={3} dot={{r:4}}/></LineChart>:<BarChart data={data} layout="vertical" margin={{left:30,right:20}}><CartesianGrid horizontal={false} stroke="#edf1ef"/><XAxis type="number" tickFormatter={v=>`${Math.round(v/1000)}k`}/><YAxis type="category" dataKey="feature" width={120} tick={{fontSize:11}}/><Tooltip formatter={v=>usd(v)}/><Bar dataKey="importance" name="Tăng MAE" fill="#167d6c" radius={[0,4,4,0]}/></BarChart>}</ResponsiveContainer>;
 }
+
 ````
 
-## `frontend/src/main.jsx`
+## frontend/src/api.js
+
+SHA-256: `43578c175a55e311b86251fd140e3347b2644e18094a5804318be8747c0c26ec`
+
+````javascript
+const numeric = value => typeof value === 'number' && Number.isFinite(value);
+const interval = value => value && numeric(value.lower) && numeric(value.upper) && value.lower >= 0 && value.upper >= value.lower;
+
+export function resolveApi({hostname, configured, environment}) {
+  const local = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(hostname);
+  return (environment || configured || (local ? 'http://127.0.0.1:8000' : '')).replace(/\/$/, '');
+}
+
+export function validPrediction(value) {
+  return value && numeric(value.prediction) && value.prediction >= 0 && interval(value) &&
+    Array.isArray(value.warnings) && value.warnings.every(item => typeof item === 'string') &&
+    (value.cqr == null || interval(value.cqr)) &&
+    (value.explanation == null || (Array.isArray(value.explanation.features) &&
+      value.explanation.features.every(item => typeof item.feature === 'string' && numeric(item.contribution))));
+}
+
+export async function requestJSON(url, {signal, ...options} = {}, timeout = 30000) {
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (signal?.aborted) controller.abort();
+  signal?.addEventListener('abort', abort, {once:true});
+  const timer = setTimeout(abort, timeout);
+  try {
+    const response = await fetch(url, {...options, signal:controller.signal});
+    const body = await response.json().catch(() => null);
+    if (!response.ok) {
+      throw new Error(typeof body?.detail === 'string' ? body.detail :
+        response.status === 422 ? 'Vui lòng kiểm tra lại các trường đã nhập.' : 'Máy chủ chưa xử lý được yêu cầu. Vui lòng thử lại.');
+    }
+    if (!body) throw new Error('Máy chủ trả dữ liệu chưa hợp lệ. Vui lòng thử lại.');
+    return body;
+  } catch (error) {
+    if (signal?.aborted) throw new DOMException('Request cancelled', 'AbortError');
+    if (controller.signal.aborted) throw new Error('Máy chủ phản hồi quá lâu. Vui lòng thử lại.');
+    if (error instanceof TypeError) throw new Error('Không thể kết nối tới máy chủ. Vui lòng thử lại.');
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
+  }
+}
+
+````
+
+## frontend/src/api.test.js
+
+SHA-256: `f20d4f5f852fe76e604f23952c4429f776fe4f92883d2020100cf9fba9e0ea6b`
+
+````javascript
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {requestJSON, resolveApi, validPrediction} from './api.js';
+
+test('API selection supports local development and explicit environment override', () => {
+  assert.equal(resolveApi({hostname:'localhost', configured:''}), 'http://127.0.0.1:8000');
+  assert.equal(resolveApi({hostname:'site', configured:'https://prod/', environment:'https://preview/'}), 'https://preview');
+});
+test('malformed or nonfinite predictions do not reach rendering', () => {
+  const response={prediction:10, lower:0, upper:20, cqr:null, explanation:null, warnings:[]};
+  assert.ok(validPrediction(response));
+  assert.ok(!validPrediction({...response, prediction:NaN}));
+  assert.ok(!validPrediction({...response, cqr:{lower:3,upper:2}}));
+});
+test('HTTP failures, cancellation and timeout produce useful errors', async t => {
+  const original=globalThis.fetch;
+  t.after(()=>{globalThis.fetch=original});
+  globalThis.fetch=async()=>({ok:false,status:502,json:async()=>{throw new SyntaxError('HTML gateway page')}});
+  await assert.rejects(requestJSON('/'),/Máy chủ chưa xử lý/);
+  globalThis.fetch=async()=>({ok:false,status:422,json:async()=>({detail:'Năm xây dựng không hợp lệ.'})});
+  await assert.rejects(requestJSON('/'),/Năm xây dựng/);
+  globalThis.fetch=async(_url,{signal})=>new Promise((_resolve,reject)=>{
+    const abort=()=>reject(new DOMException('aborted','AbortError'));
+    if(signal.aborted)abort();else signal.addEventListener('abort',abort,{once:true});
+  });
+  await assert.rejects(requestJSON('/',{},5),/phản hồi quá lâu/);
+  const controller=new AbortController();
+  const request=requestJSON('/',{signal:controller.signal}); controller.abort();
+  await assert.rejects(request,{name:'AbortError'});
+});
+
+````
+
+## frontend/src/main.jsx
+
+SHA-256: `739305684d57b2235398d607bf186093abc752cc23fa442e77efb4c41f5e6089`
 
 ````jsx
-import React, {useEffect, useState, useRef, Suspense, lazy} from 'react';
+import React, {useEffect, useState, useRef, useCallback} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ArrowDownRight, ArrowRight, BarChart3, Building2, CircleHelp, Compass, MapPin, ShieldCheck, Sparkles, TrendingUp} from 'lucide-react';
-const Charts = lazy(() => import('./Charts.jsx'));
+import {ArrowRight, BarChart3, Building2, CircleHelp, Compass, MapPin, ShieldCheck, Sparkles, TrendingUp} from 'lucide-react';
+import ChartPanel from './ChartPanel.jsx';
+import {requestJSON, resolveApi, validPrediction} from './api.js';
 import './style.css';
 import {presets, applyPreset, comparePredictions} from './scenarios.js';
 
-const LOCAL = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const API = (window.MARKET_API_URL || import.meta.env.VITE_API_URL || (LOCAL ? 'http://127.0.0.1:8000' : '')).replace(/\/$/, '');
+const API = resolveApi({hostname:window.location.hostname, configured:window.MARKET_API_URL, environment:import.meta.env.VITE_API_URL});
 const usd = n => new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const number = n => new Intl.NumberFormat('en-US', {maximumFractionDigits:0}).format(n);
 const pct = n => `${(n*100).toFixed(1)}%`;
-const labels = {living_area:'Diện tích sử dụng',lot_area:'Diện tích đất',bedrooms:'Phòng ngủ',bathrooms:'Phòng tắm',year_built:'Năm xây dựng',sale_year:'Năm giao dịch',location:'Khu vực'};
+const labels = {living_area:'Diện tích sử dụng',lot_area:'Diện tích đất',bedrooms:'Phòng ngủ',bathrooms:'Phòng tắm',year_built:'Năm xây dựng',sale_year:'Năm giao dịch',location:'Khu vực',house_age:'Tuổi nhà'};
 const init = {living_area:1800,lot_area:8000,bedrooms:3,bathrooms:2,year_built:1970,sale_year:2010,location:''};
 
 function App(){
   const [market,setMarket]=useState('ames'), [data,setData]=useState(null), [loadError,setLoadError]=useState(''), [tab,setTab]=useState('predict');
   const [form,setForm]=useState(init), [result,setResult]=useState(null), [error,setError]=useState(''), [busy,setBusy]=useState(false);
   const [reference,setReference]=useState(null), [preset,setPreset]=useState('balanced'), [showInsight,setShowInsight]=useState(false), [reload,setReload]=useState(0);
-  const requestId = useRef(0), resultRef = useRef(null);
+  const requestId = useRef(0), resultRef = useRef(null), predictionController = useRef(null);
+  const cancelPrediction = useCallback(() => {requestId.current++; predictionController.current?.abort(); setBusy(false)},[]);
+  useEffect(()=>()=>{requestId.current++; predictionController.current?.abort()},[]);
   useEffect(()=>{if(result && tab==='predict') resultRef.current?.focus()},[result,tab]);
   useEffect(()=>{
-    const controller=new AbortController(); requestId.current++; setBusy(false); setReference(null); setPreset('balanced'); setShowInsight(false); setData(null); setResult(null); setError(''); setLoadError('');
+    const controller=new AbortController(); cancelPrediction(); setReference(null); setPreset('balanced'); setShowInsight(false); setData(null); setResult(null); setError(''); setLoadError('');
     if(!API){setLoadError('Chưa cấu hình địa chỉ API. Hãy đặt MARKET_API_URL trong config.js.');return ()=>controller.abort()}
-    fetch(`${API}/api/markets/${market}`,{signal:controller.signal}).then(r=>{if(!r.ok)throw new Error();return r.json()}).then(v=>{setData(v);setForm({...init,sale_year:v.metrics.year_max,location:v.metrics.locations[0]})}).catch(e=>{if(e.name!=='AbortError')setLoadError('Không kết nối được backend. Vui lòng thử lại sau; máy chủ có thể đang khởi động.')});
+    requestJSON(`${API}/api/markets/${market}`,{signal:controller.signal}).then(v=>{if(controller.signal.aborted)return;setData(v);setForm({...init,sale_year:v.metrics.year_max,location:v.metrics.locations[0]})}).catch(e=>{if(e.name!=='AbortError')setLoadError('Không kết nối được backend. Vui lòng thử lại sau; máy chủ có thể đang khởi động.')});
     return ()=>controller.abort();
-  },[market,reload]);
+  },[market,reload,cancelPrediction]);
   const m=data?.metrics;
-  const navigate = target => {setTab(target); (document.getElementById('workspace') || document.getElementById('selection'))?.scrollIntoView({behavior:'smooth'})};
-  const update = e => {requestId.current++; setBusy(false); setPreset(null); const {name,value}=e.target;setForm(v=>({...v,[name]:value}));setResult(null);setError('')};
-  const choosePreset = id => {requestId.current++; setBusy(false); setForm(v=>applyPreset(v,id)); setPreset(id); setResult(null); setError('')};
+  const navigate = target => {setTab(target); (document.getElementById('workspace') || document.getElementById('selection'))?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  const update = e => {cancelPrediction(); setPreset(null); const {name,value}=e.target;setForm(v=>({...v,[name]:value}));setResult(null);setError('')};
+  const choosePreset = id => {cancelPrediction(); setForm(v=>applyPreset(v,id)); setPreset(id); setResult(null); setError('')};
   const comparison = comparePredictions(reference?.result, result);
   async function predict(e){
     e.preventDefault(); setError('');setResult(null);
     if(Number(form.year_built)>Number(form.sale_year)){setError('Năm xây dựng phải trước hoặc bằng năm giao dịch.');return}
-    const id=++requestId.current; setBusy(true);
+    cancelPrediction();
+    const controller=new AbortController(); predictionController.current=controller;
+    const id=requestId.current; setBusy(true);
     try {const body={...form,market}; for(const key of ['living_area','lot_area','bedrooms','bathrooms','year_built','sale_year'])body[key]=Number(body[key]);
-      const res=await fetch(`${API}/api/predict`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-      if(!res.ok){const detail=await res.json();throw new Error(typeof detail.detail==='string'?detail.detail:'Vui lòng kiểm tra lại các trường đã nhập.')}
-      const prediction=await res.json(); if(id===requestId.current)setResult(prediction);
-    } catch(err){if(id===requestId.current)setError(err instanceof TypeError ? 'Không thể kết nối tới máy chủ. Vui lòng thử lại.' : (err.message || 'Không thể kết nối tới máy chủ.'))} finally{if(id===requestId.current)setBusy(false)}
+      const prediction=await requestJSON(`${API}/api/predict`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:controller.signal});
+      if(!validPrediction(prediction))throw new Error('Kết quả dự đoán chưa hợp lệ. Vui lòng thử lại.');
+      if(id===requestId.current)setResult(prediction);
+    } catch(err){if(id===requestId.current && err.name!=='AbortError')setError(err.message || 'Không thể kết nối tới máy chủ.')} finally{if(id===requestId.current)setBusy(false)}
   }
   return <div className="shell">
     <aside className="sidebar"><div className="brand"><div className="brand-icon"><Building2 size={20}/></div><div><strong>Market Lab</strong><small>RESIDENTIAL RESEARCH</small></div></div><div className="side-label">KHÔNG GIAN NGHIÊN CỨU</div><button aria-label="Tổng quan và dự đoán" title="Tổng quan" className={`side-link ${tab==='predict'?'active':''}`} onClick={()=>navigate('predict')}><Compass size={18}/> Tổng quan <span>01</span></button><button aria-label="Thị trường" title="Thị trường" className={`side-link ${tab==='market'?'active':''}`} onClick={()=>navigate('market')}><TrendingUp size={18}/> Thị trường <span>02</span></button><button aria-label="Mô hình và sai số" title="Mô hình và sai số" className={`side-link ${tab==='models'?'active':''}`} onClick={()=>navigate('models')}><BarChart3 size={18}/> Mô hình <span>03</span></button><div className="side-bottom"><div className="side-icon"><ShieldCheck size={19}/></div><strong>Dữ liệu có bối cảnh</strong><p>Một góc nhìn học thuật về thị trường nhà ở Hoa Kỳ.</p><span>ML FINAL PROJECT · 2026</span></div></aside>
@@ -2543,22 +2724,29 @@ function App(){
       {loadError?<div className="notice error" role="alert">{loadError} <button className="retry" type="button" onClick={()=>setReload(n=>n+1)}>Thử lại</button></div>:!data?<div className="notice" role="status">Đang tải dữ liệu và mô hình…</div>:<><section className="metrics" aria-label="Chỉ số kiểm thử"><Metric label="GIAO DỊCH" value={number(m.rows)} note={`${m.year_min} — ${m.year_max}`}/><Metric label="MAE KIỂM THỬ" value={usd(m.mae)} note="Sai số tuyệt đối trung bình"/><Metric label="RMSE KIỂM THỬ" value={usd(m.rmse)} note="Nhạy với sai số lớn"/><Metric label="R² KIỂM THỬ" value={m.r2.toFixed(3)} note="Mức độ phù hợp của mô hình"/></section>
       <section id="workspace" className="workspace"><div className="section-head"><div><div className="eyebrow dark"><span/> PHÂN TÍCH & DỰ ĐOÁN</div><h2>Khám phá dữ liệu</h2></div><span className="dataset"><MapPin size={14}/> {data.name} · {m.year_min}–{m.year_max}</span></div><div className="tabs" role="group" aria-label="Nội dung phân tích">{[['predict','Ước lượng giá'],['market','Thị trường'],['models','Mô hình & sai số'],['method','Phương pháp']].map(([k,v])=><button key={k} aria-pressed={tab===k} className={tab===k?'current':''} onClick={()=>setTab(k)}>{v}</button>)}</div>
       {tab==='predict' && <><div className="lab-intro"><div><span className="lab-index">THE INTERACTIVE LAB <span> / 01</span></span><h3>Nếu ngôi nhà thay đổi,<br/><em>giá dự đoán sẽ ra sao?</em></h3><p>Chọn một mẫu nhà, điều chỉnh theo ý bạn và so sánh hai phương án với cùng một mô hình.</p><div className="lab-steps"><span><b>1</b> Chọn mẫu</span><i/><span><b>2</b> Điều chỉnh</span><i/><span><b>3</b> So sánh</span></div></div><div className="blueprint" aria-hidden="true"><div className="blueprint-label">PROPERTY STUDY <span>01 / 03</span></div><div className="blueprint-house"><div className="blueprint-roof"/><div className="blueprint-body"><span/><span/><span/></div><div className="blueprint-ground"/></div><div className="blueprint-stats"><span>DIỆN TÍCH SỬ DỤNG<strong>{number(Number(form.living_area)||0)} <small>ft²</small></strong></span><span>PHÒNG NGỦ<strong>{form.bedrooms}</strong></span></div></div></div>
-      <div className="prediction-layout"><div className="panel form-panel"><div className="panel-heading"><div><span className="kicker">01 / PROPERTY DETAILS</span><h3>Thông tin bất động sản</h3><p>Nhập các đặc điểm trong phạm vi dữ liệu lịch sử.</p></div><div className="small-icon"><Building2 size={20}/></div></div><form onSubmit={predict}><div className="preset-heading"><div><span className="kicker">BẮT ĐẦU TỪ MỘT Ý TƯỞNG</span><p>Chọn mẫu để điền nhanh, sau đó tự điều chỉnh.</p></div><span className="preset-note">KHÔNG CÓ ĐÁP ÁN ĐÚNG</span></div><div className="preset-grid" role="group" aria-label="Chọn mẫu nhà">{presets.map((item,index)=><button type="button" key={item.id} aria-pressed={preset===item.id} className={`preset-card ${preset===item.id?'chosen':''}`} onClick={()=>choosePreset(item.id)}><span className="preset-number">0{index+1}</span><strong>{item.name}</strong><small>{item.description}</small><span className="preset-size">{number(item.living_area)} ft² <ArrowRight size={14}/></span></button>)}</div><div className="form-grid"><Field label="Diện tích sử dụng" unit="ft²"><input name="living_area" type="number" min="300" max="15000" step="any" value={form.living_area} onChange={update} required/></Field><div className="range-field"><div><label htmlFor="living-range">Thử thay đổi diện tích sử dụng</label><strong>{number(Number(form.living_area)||0)} ft²</strong></div><input id="living-range" aria-label="Điều chỉnh diện tích sử dụng" name="living_area" type="range" min="300" max="15000" step="any" value={form.living_area} onChange={update}/><div className="range-ends"><span>300 ft²</span><span>15.000 ft²</span></div></div><Field label="Diện tích đất" unit="ft²"><input name="lot_area" type="number" min="300" max="2000000" step="any" value={form.lot_area} onChange={update} required/></Field><Field label="Số phòng ngủ"><input name="bedrooms" type="number" min="0" max="15" step="1" value={form.bedrooms} onChange={update} required/></Field><Field label={market==='ames'?'Phòng tắm đầy đủ':'Số phòng tắm'}><input name="bathrooms" type="number" min="0" max="10" step={market==='ames'?'1':'0.25'} value={form.bathrooms} onChange={update} required/></Field><Field label="Năm xây dựng"><input name="year_built" type="number" min="1800" max={m.year_max} value={form.year_built} onChange={update} required/></Field><Field label="Năm giao dịch"><select name="sale_year" value={form.sale_year} onChange={update}>{Array.from({length:m.year_max-m.year_min+1},(_,i)=>m.year_min+i).map(y=><option key={y}>{y}</option>)}</select></Field><Field label="Khu vực / mã ZIP" wide><select name="location" value={form.location} onChange={update}>{m.locations.map(x=><option key={x} value={x}>{x.replaceAll('_',' ')}</option>)}</select></Field></div><div className="form-hint"><CircleHelp size={15}/> 1 ft² ≈ 0,093 m². Giá được thể hiện bằng USD lịch sử.</div>{error&&<div className="notice error" role="alert">{error}</div>}<button className="submit" disabled={busy}>{busy?'Đang tính toán…':'Ước lượng giá'} {!busy&&<ArrowRight size={17}/>}</button></form></div>
-        <div className="result-column"><div className="panel result-panel" aria-live="polite" tabIndex="-1" ref={resultRef}><div className="kicker">02 / MODEL ESTIMATE</div><div className="result-icon"><Sparkles size={23}/></div><h3>{result?'Kết quả ước lượng':'Bắt đầu với dữ liệu'}</h3><p>{result?'Giá dự đoán cho thông tin bạn đã nhập.':'Chọn thông số của căn nhà để xem ước lượng từ mô hình.'}</p>{result?<><div className="estimate">{usd(result.prediction)}</div><div className="interval"><span>KHOẢNG DỰ ĐOÁN 90%</span><strong>{usd(result.lower)} — {usd(result.upper)}</strong></div>{result.warnings.length>0&&<div className="notice warning" role="alert">Ngoài khoảng 1–99% dữ liệu huấn luyện: {result.warnings.map(k=>labels[k]).join(', ')}. Dự đoán có thể kém tin cậy.</div>}{comparison&&<div className="comparison"><span>SO VỚI PHƯƠNG ÁN ĐÃ GHIM</span><strong>{comparison.difference>=0?'+':'−'}{usd(Math.abs(comparison.difference))} {comparison.percent!==null&&<small>({comparison.percent>=0?'+':'−'}{Math.abs(comparison.percent*100).toFixed(1)}%)</small>}</strong><p>Chênh lệch giữa hai dự đoán, không chứng minh nguyên nhân.</p></div>}<button type="button" className="pin-button" onClick={()=>{setReference({result,form:{...form}});setResult(null)}}>{reference?'Ghim kết quả này thay thế':'Ghim để so sánh'} <ArrowRight size={15}/></button></>:<div className="placeholder"><span/><span/><span/></div>}{reference&&<div className="reference-card"><div><span>PHƯƠNG ÁN ĐÃ GHIM</span><strong>{usd(reference.result.prediction)}</strong><small>{number(Number(reference.form.living_area))} ft² · {reference.form.bedrooms} phòng ngủ</small></div><button type="button" aria-label="Bỏ phương án đã ghim" onClick={()=>setReference(null)}>Bỏ ghim</button></div>}<div className="result-foot"><ShieldCheck size={17}/><span>Khoảng dự đoán được hiệu chỉnh trên tập dữ liệu riêng, không bảo đảm đúng cho từng căn nhà.</span></div></div><div className="note-card"><div className="note-icon"><CircleHelp size={18}/></div><div><strong>Đọc kết quả trong bối cảnh</strong><p>Giao dịch {m.year_min}–{m.year_max} không phản ánh trực tiếp giá hiện tại. Trên 25% nhà có giá thực cao nhất trong tập kiểm thử, mô hình có xu hướng dự đoán thấp; độ bao phủ khoảng là {pct(data.segments[data.segments.length-1].coverage)}.</p><button type="button" className="text-link" onClick={()=>navigate('models')}>Xem phân tích sai số <ArrowRight size={14}/></button></div></div></div></div></>}
-      {tab==='market' && <div className="two-col"><div className="panel chart-panel"><span className="kicker">MARKET OVERVIEW</span><h3>Giá giao dịch trung vị</h3><p>Mô tả các căn được bán theo năm, đơn vị USD.</p><div className="chart"><Suspense fallback={<p>Đang tải biểu đồ…</p>}><Charts kind="yearly" data={data.yearly}/></Suspense></div><details className="chart-data"><summary>Xem số liệu theo năm</summary><div className="table-wrap"><table><thead><tr><th>Năm</th><th>Số giao dịch</th><th>Giá trung vị</th></tr></thead><tbody>{data.yearly.map(r=><tr key={r.year}><td>{r.year}</td><td>{number(r.size)}</td><td>{usd(r.median)}</td></tr>)}</tbody></table></div></details><p className="footnote">Giá trung vị chưa điều chỉnh cơ cấu nhà và lạm phát. {market==='king_county' && 'King County chỉ bao phủ một phần của cả 2014 và 2015.'}</p></div><div className="panel insights"><span className="kicker">DATA PROFILE</span><h3>Bức tranh dữ liệu</h3><Info label="Giá trung vị toàn bộ" value={usd(m.median_price)}/><Info label="Dòng có năm xây sau năm bán" value={number(data.profile.built_after_sale)}/><Info label="Giá trị thiếu trong đầu vào" value={number(Object.values(data.profile.missing_features).reduce((a,b)=>a+b,0))}/><Info label="Giao dịch lặp mã căn nhà" value={market==='ames'?'Không có mã':number(data.profile.repeated_group_rows)}/><p className="footnote">Các giá trị bất thường được giữ lại để tránh tự suy đoán nguyên nhân.</p></div></div>}
-      {tab==='models' && <><div className="panel"><span className="kicker">MODEL BENCHMARK · 5 FOLDS</span><h3>So sánh các mô hình</h3><p>Chọn mô hình theo RMSE trung bình trên tập huấn luyện.</p><div className="table-wrap"><table><thead><tr><th>Mô hình</th><th>RMSE CV</th><th>MAE CV</th><th>R² CV</th></tr></thead><tbody>{data.cv.map(r=><tr key={r.model}><td>{r.model}{r.model===m.model&&<span className="badge">ĐƯỢC CHỌN</span>}</td><td>{usd(r.cv_rmse)}</td><td>{usd(r.cv_mae)}</td><td>{r.cv_r2.toFixed(3)}</td></tr>)}</tbody></table></div></div><div className="two-col spaced"><div className="panel chart-panel"><span className="kicker">EXPLAINABILITY</span><h3>Đặc trưng ảnh hưởng</h3><p>Mức tăng MAE khi hoán vị đặc trưng, không phải quan hệ nhân quả.</p><div className="chart"><Suspense fallback={<p>Đang tải biểu đồ…</p>}><Charts kind="importance" data={data.importance.map(x=>({...x,feature:labels[x.feature]}))}/></Suspense></div><details className="chart-data"><summary>Xem số liệu đặc trưng</summary><div className="table-wrap"><table><thead><tr><th>Đặc trưng</th><th>Mức tăng MAE</th></tr></thead><tbody>{data.importance.map(x=><tr key={x.feature}><td>{labels[x.feature]}</td><td>{usd(x.importance)}</td></tr>)}</tbody></table></div></details></div><div className="panel insights"><span className="kicker">MODEL DIAGNOSTICS</span><h3>Đánh giá theo thời gian</h3><p>Thử nghiệm thăm dò: học từ các năm trước và kiểm tra năm {data.temporal.test_year}.</p><Info label="RMSE" value={usd(data.temporal.rmse)}/><Info label="MAE" value={usd(data.temporal.mae)}/><Info label="R²" value={data.temporal.r2.toFixed(3)}/><p className="footnote">Dữ liệu được dùng lại; đây không phải tập kiểm thử ngoài độc lập.</p></div></div><div className="discovery spaced"><div><span className="kicker">MỘT CÂU HỎI ĐỂ KHÁM PHÁ</span><h3>Khoảng dự đoán 90% có chính xác như nhau với nhà đắt tiền?</h3><p>Thử xem nhóm 25% căn có giá thực tế cao nhất trong tập kiểm thử.</p></div><div className="discovery-action">{showInsight?<div className="discovery-answer" role="status"><span>ĐỘ BAO PHỦ THỰC NGHIỆM</span><strong>{pct(data.segments[data.segments.length-1].coverage)}</strong><small>ở nhóm giá cao; độ bao phủ chung là {pct(m.coverage)}. Đây là kết quả trên dữ liệu kiểm thử, không bảo đảm cho từng nhóm.</small></div>:<button type="button" onClick={()=>setShowInsight(true)}>Khám phá câu trả lời <ArrowRight size={16}/></button>}</div></div><div className="panel spaced"><span className="kicker">ERROR ANALYSIS</span><h3>Sai số theo phân khúc giá</h3><p>Sai lệch = dự đoán − giá thực; phân khúc được xác định sau kiểm thử.</p><div className="table-wrap"><table><thead><tr><th>Phân khúc</th><th>Số căn</th><th>MAE</th><th>Sai lệch</th><th>Bao phủ</th></tr></thead><tbody>{data.segments.map(r=><tr key={r.segment}><td>{r.segment}</td><td>{number(r.count)}</td><td>{usd(r.mae)}</td><td>{usd(r.bias)}</td><td>{pct(r.coverage)}</td></tr>)}</tbody></table></div><p className="footnote">Bao phủ theo nhóm là kết quả thực nghiệm; mô hình không bảo đảm 90% cho từng phân khúc.</p></div></>}
-      {tab==='method' && <div className="panel methodology"><span className="kicker">THE SCIENCE BEHIND THE NUMBERS</span><h3>Phương pháp & giới hạn</h3><div className="method-grid"><article><b>01</b><h4>Tách dữ liệu</h4><p>Tách huấn luyện, hiệu chỉnh và kiểm thử; King County được chia theo mã căn nhà để giảm rò rỉ.</p></article><article><b>02</b><h4>Huấn luyện</h4><p>So sánh median baseline, Ridge, Random Forest và XGBoost; biến mục tiêu được biến đổi log1p.</p></article><article><b>03</b><h4>Độ bất định</h4><p>Split conformal dùng sai số hiệu chỉnh để tạo khoảng dự đoán 90%. Độ bao phủ quan sát: {pct(m.coverage)}.</p></article><article><b>04</b><h4>Giới hạn</h4><p>Dữ liệu cũ, một số đặc trưng chưa đầy đủ; sai lệch theo thời gian hoặc địa lý ảnh hưởng độ tin cậy.</p></article></div><div className="notice">Tính trao đổi giữa dữ liệu hiệu chỉnh và dữ liệu mới là giả định quan trọng. Độ bao phủ không bảo đảm cho từng căn hoặc từng phân khúc.</div></div>}
+      <div className="prediction-layout"><div className="panel form-panel"><div className="panel-heading"><div><span className="kicker">01 / PROPERTY DETAILS</span><h3>Thông tin bất động sản</h3><p>Nhập các đặc điểm trong phạm vi dữ liệu lịch sử.</p></div><div className="small-icon"><Building2 size={20}/></div></div><form onSubmit={predict}><div className="preset-heading"><div><span className="kicker">BẮT ĐẦU TỪ MỘT Ý TƯỞNG</span><p>Chọn mẫu để điền nhanh, sau đó tự điều chỉnh.</p></div><span className="preset-note">KHÔNG CÓ ĐÁP ÁN ĐÚNG</span></div><div className="preset-grid" role="group" aria-label="Chọn mẫu nhà">{presets.map((item,index)=><button type="button" key={item.id} aria-pressed={preset===item.id} className={`preset-card ${preset===item.id?'chosen':''}`} onClick={()=>choosePreset(item.id)}><span className="preset-number">0{index+1}</span><strong>{item.name}</strong><small>{item.description}</small><span className="preset-size">{number(item.living_area)} ft² <ArrowRight size={14}/></span></button>)}</div><div className="form-grid"><Field label="Diện tích sử dụng" unit="ft²"><input name="living_area" type="number" min="300" max="15000" step="any" value={form.living_area} onChange={update} required/></Field><div className="range-field"><div><label htmlFor="living-range">Thử thay đổi diện tích sử dụng</label><strong>{number(Number(form.living_area)||0)} ft²</strong></div><input id="living-range" aria-label="Điều chỉnh diện tích sử dụng" name="living_area" type="range" min="300" max="15000" step="any" value={form.living_area} onChange={update}/><div className="range-ends"><span>300 ft²</span><span>15.000 ft²</span></div></div><Field label="Diện tích đất" unit="ft²"><input name="lot_area" type="number" min="300" max="2000000" step="any" value={form.lot_area} onChange={update} required/></Field><Field label="Số phòng ngủ"><input name="bedrooms" type="number" min="0" max="15" step="1" value={form.bedrooms} onChange={update} required/></Field><Field label={market==='ames'?'Phòng tắm đầy đủ':'Số phòng tắm'}><input name="bathrooms" type="number" min="0" max="10" step={market==='ames'?'1':'0.25'} value={form.bathrooms} onChange={update} required/></Field><Field label="Năm xây dựng"><input name="year_built" type="number" min="1800" max={form.sale_year} value={form.year_built} onChange={update} required/></Field><Field label="Năm giao dịch"><select name="sale_year" value={form.sale_year} onChange={update}>{Array.from({length:m.year_max-m.year_min+1},(_,i)=>m.year_min+i).map(y=><option key={y}>{y}</option>)}</select></Field><Field label="Khu vực / mã ZIP" wide><select name="location" value={form.location} onChange={update}>{m.locations.map(x=><option key={x} value={x}>{x.replaceAll('_',' ')}</option>)}</select></Field></div><div className="form-hint"><CircleHelp size={15}/> 1 ft² ≈ 0,093 m². Giá được thể hiện bằng USD lịch sử.</div>{error&&<div className="notice error" role="alert">{error}</div>}<button className="submit" disabled={busy}>{busy?'Đang tính toán…':'Ước lượng giá'} {!busy&&<ArrowRight size={17}/>}</button></form></div>
+        <div className="result-column"><div className="panel result-panel" aria-live="polite" tabIndex="-1" ref={resultRef}><div className="kicker">02 / MODEL ESTIMATE</div><div className="result-icon"><Sparkles size={23}/></div><h3>{result?'Kết quả ước lượng':'Bắt đầu với dữ liệu'}</h3><p>{result?'Giá dự đoán cho thông tin bạn đã nhập.':'Chọn thông số của căn nhà để xem ước lượng từ mô hình.'}</p>{result?<><div className="estimate">{usd(result.prediction)}</div><div className="interval"><span>KHOẢNG DỰ ĐOÁN 90%</span><strong>{usd(result.lower)} — {usd(result.upper)}</strong></div>{result.cqr&&<div className="interval"><span>KHOẢNG CQR 90% · THỬ NGHIỆM</span><strong>{usd(result.cqr.lower)} — {usd(result.cqr.upper)}</strong><p>Khoảng thích ứng theo căn nhà, có thể không chứa dự đoán điểm từ mô hình riêng; mức bao phủ không được bảo đảm cho từng căn hoặc từng phân khúc.</p></div>}{result.explanation&&<Explanation explanation={result.explanation}/>}{result.warnings.length>0&&<div className="notice warning" role="alert">Ngoài khoảng 1–99% dữ liệu huấn luyện: {result.warnings.map(k=>labels[k]).join(', ')}. Dự đoán có thể kém tin cậy.</div>}{comparison&&<div className="comparison"><span>SO VỚI PHƯƠNG ÁN ĐÃ GHIM</span><strong>{comparison.difference>=0?'+':'−'}{usd(Math.abs(comparison.difference))} {comparison.percent!==null&&<small>({comparison.percent>=0?'+':'−'}{Math.abs(comparison.percent*100).toFixed(1)}%)</small>}</strong><p>Chênh lệch giữa hai dự đoán, không chứng minh nguyên nhân.</p></div>}<button type="button" className="pin-button" onClick={()=>{setReference({result,form:{...form}});setResult(null)}}>{reference?'Ghim kết quả này thay thế':'Ghim để so sánh'} <ArrowRight size={15}/></button></>:<div className="placeholder"><span/><span/><span/></div>}{reference&&<div className="reference-card"><div><span>PHƯƠNG ÁN ĐÃ GHIM</span><strong>{usd(reference.result.prediction)}</strong><small>{number(Number(reference.form.living_area))} ft² · {reference.form.bedrooms} phòng ngủ</small></div><button type="button" aria-label="Bỏ phương án đã ghim" onClick={()=>setReference(null)}>Bỏ ghim</button></div>}<div className="result-foot"><ShieldCheck size={17}/><span>Khoảng dự đoán được hiệu chỉnh trên tập dữ liệu riêng, không bảo đảm đúng cho từng căn nhà.</span></div></div><div className="note-card"><div className="note-icon"><CircleHelp size={18}/></div><div><strong>Đọc kết quả trong bối cảnh</strong><p>Giao dịch {m.year_min}–{m.year_max} không phản ánh trực tiếp giá hiện tại. Trên 25% nhà có giá thực cao nhất trong tập kiểm thử, mô hình có xu hướng dự đoán thấp; độ bao phủ khoảng là {pct(data.segments[data.segments.length-1].coverage)}.</p><button type="button" className="text-link" onClick={()=>navigate('models')}>Xem phân tích sai số <ArrowRight size={14}/></button></div></div></div></div></>}
+      {tab==='market' && <div className="two-col"><div className="panel chart-panel"><span className="kicker">MARKET OVERVIEW</span><h3>Giá giao dịch trung vị</h3><p>Mô tả các căn được bán theo năm, đơn vị USD.</p><div className="chart"><ChartPanel kind="yearly" data={data.yearly}/></div><details className="chart-data"><summary>Xem số liệu theo năm</summary><div className="table-wrap"><table><thead><tr><th>Năm</th><th>Số giao dịch</th><th>Giá trung vị</th></tr></thead><tbody>{data.yearly.map(r=><tr key={r.year}><td>{r.year}</td><td>{number(r.size)}</td><td>{usd(r.median)}</td></tr>)}</tbody></table></div></details><p className="footnote">Giá trung vị chưa điều chỉnh cơ cấu nhà và lạm phát. {market==='king_county' && 'King County chỉ bao phủ một phần của cả 2014 và 2015.'}</p></div><div className="panel insights"><span className="kicker">DATA PROFILE</span><h3>Bức tranh dữ liệu</h3><Info label="Giá trung vị toàn bộ" value={usd(m.median_price)}/><Info label="Dòng có năm xây sau năm bán" value={number(data.profile.built_after_sale)}/><Info label="Giá trị thiếu trong đầu vào" value={number(Object.values(data.profile.missing_features).reduce((a,b)=>a+b,0))}/><Info label="Giao dịch lặp mã căn nhà" value={market==='ames'?'Không có mã':number(data.profile.repeated_group_rows)}/><p className="footnote">Các giá trị bất thường được giữ lại để tránh tự suy đoán nguyên nhân.</p></div></div>}
+      {tab==='models' && <><div className="panel"><span className="kicker">MODEL BENCHMARK · 5 FOLDS</span><h3>So sánh các mô hình</h3><p>Chọn mô hình theo RMSE trung bình trên tập huấn luyện.</p><div className="table-wrap"><table><thead><tr><th>Mô hình</th><th>RMSE CV</th><th>MAE CV</th><th>R² CV</th></tr></thead><tbody>{data.cv.map(r=><tr key={r.model}><td>{r.model}{r.model===m.model&&<span className="badge">ĐƯỢC CHỌN</span>}</td><td>{usd(r.cv_rmse)}</td><td>{usd(r.cv_mae)}</td><td>{r.cv_r2.toFixed(3)}</td></tr>)}</tbody></table></div></div><div className="two-col spaced"><div className="panel chart-panel"><span className="kicker">EXPLAINABILITY</span><h3>Đặc trưng ảnh hưởng</h3><p>Mức tăng MAE khi hoán vị đặc trưng, không phải quan hệ nhân quả.</p><div className="chart"><ChartPanel kind="importance" data={data.importance.map(x=>({...x,feature:labels[x.feature]}))}/></div><details className="chart-data"><summary>Xem số liệu đặc trưng</summary><div className="table-wrap"><table><thead><tr><th>Đặc trưng</th><th>Mức tăng MAE</th></tr></thead><tbody>{data.importance.map(x=><tr key={x.feature}><td>{labels[x.feature]}</td><td>{usd(x.importance)}</td></tr>)}</tbody></table></div></details></div><div className="panel insights"><span className="kicker">MODEL DIAGNOSTICS</span><h3>Đánh giá theo thời gian</h3><p>Thử nghiệm thăm dò: học từ các năm trước và kiểm tra năm {data.temporal.test_year}.</p><Info label="RMSE" value={usd(data.temporal.rmse)}/><Info label="MAE" value={usd(data.temporal.mae)}/><Info label="R²" value={data.temporal.r2.toFixed(3)}/><p className="footnote">Dữ liệu được dùng lại; đây không phải tập kiểm thử ngoài độc lập.</p></div></div>{data.cqr?.segments?.some(s=>s.segment==='high')&&<div className="panel spaced"><span className="kicker">UNCERTAINTY LAB · THỬ NGHIỆM</span><h3>So sánh khoảng dự đoán 90%</h3><p>So sánh trên tập kiểm thử cũ; nhóm giá cao được xác định bằng giá thực sau giao dịch.</p><div className="table-wrap"><table><thead><tr><th>Phương pháp</th><th>Bao phủ chung</th><th>Bao phủ nhóm giá cao</th><th>Độ rộng trung bình</th></tr></thead><tbody><tr><td>Split conformal</td><td>{pct(m.coverage)}</td><td>{pct(data.segments[data.segments.length-1].coverage)}</td><td>{Number.isFinite(m.interval_mean_width)?usd(m.interval_mean_width):'—'}</td></tr><tr><td>CQR</td><td>{pct(data.cqr.coverage)}</td><td>{pct(data.cqr.segments.find(s=>s.segment==='high').coverage)}</td><td>{usd(data.cqr.mean_width)}</td></tr></tbody></table></div><details className="chart-data"><summary>Xem đánh đổi ở từng phân khúc giá</summary><div className="table-wrap"><table><thead><tr><th>Phân khúc giá thực</th><th>Split conformal</th><th>CQR</th><th>Độ rộng CQR</th></tr></thead><tbody>{data.cqr.segments.map((segment,index)=><tr key={segment.segment}><td>{data.segments[index]?.segment || segment.segment}</td><td>{data.segments[index]?pct(data.segments[index].coverage):'—'}</td><td>{pct(segment.coverage)}</td><td>{usd(segment.mean_width)}</td></tr>)}</tbody></table></div></details><p className="footnote">Kết quả mang tính thăm dò, không bảo đảm độ bao phủ cho từng phân khúc. Khoảng CQR có thể không chứa dự đoán điểm từ mô hình riêng.</p></div>}<div className="discovery spaced"><div><span className="kicker">MỘT CÂU HỎI ĐỂ KHÁM PHÁ</span><h3>Khoảng dự đoán 90% có chính xác như nhau với nhà đắt tiền?</h3><p>Thử xem nhóm 25% căn có giá thực tế cao nhất trong tập kiểm thử.</p></div><div className="discovery-action">{showInsight?<div className="discovery-answer" role="status"><span>ĐỘ BAO PHỦ THỰC NGHIỆM</span><strong>{pct(data.segments[data.segments.length-1].coverage)}</strong><small>ở nhóm giá cao; độ bao phủ chung là {pct(m.coverage)}. Đây là kết quả trên dữ liệu kiểm thử, không bảo đảm cho từng nhóm.</small></div>:<button type="button" onClick={()=>setShowInsight(true)}>Khám phá câu trả lời <ArrowRight size={16}/></button>}</div></div><div className="panel spaced"><span className="kicker">ERROR ANALYSIS</span><h3>Sai số theo phân khúc giá</h3><p>Sai lệch = dự đoán − giá thực; phân khúc được xác định sau kiểm thử.</p><div className="table-wrap"><table><thead><tr><th>Phân khúc</th><th>Số căn</th><th>MAE</th><th>Sai lệch</th><th>Bao phủ</th></tr></thead><tbody>{data.segments.map(r=><tr key={r.segment}><td>{r.segment}</td><td>{number(r.count)}</td><td>{usd(r.mae)}</td><td>{usd(r.bias)}</td><td>{pct(r.coverage)}</td></tr>)}</tbody></table></div><p className="footnote">Bao phủ theo nhóm là kết quả thực nghiệm; mô hình không bảo đảm 90% cho từng phân khúc.</p></div></>}
+      {tab==='method' && <div className="panel methodology"><span className="kicker">THE SCIENCE BEHIND THE NUMBERS</span><h3>Phương pháp & giới hạn</h3><div className="method-grid"><article><b>01</b><h4>Tách dữ liệu</h4><p>Tách huấn luyện, hiệu chỉnh và kiểm thử; King County được chia theo mã căn nhà để giảm rò rỉ.</p></article><article><b>02</b><h4>Huấn luyện</h4><p>So sánh median baseline, Ridge, Random Forest và XGBoost; biến mục tiêu được biến đổi log1p.</p></article><article><b>03</b><h4>Độ bất định</h4><p>Split conformal dùng sai số hiệu chỉnh để tạo khoảng dự đoán 90%. CQR thử nghiệm dùng hai mô hình phân vị và tập hiệu chỉnh riêng. Độ bao phủ split conformal quan sát: {pct(m.coverage)}.</p></article><article><b>04</b><h4>Giới hạn</h4><p>Dữ liệu cũ, một số đặc trưng chưa đầy đủ; sai lệch theo thời gian hoặc địa lý ảnh hưởng độ tin cậy.</p></article></div><div className="notice">Tính trao đổi giữa dữ liệu hiệu chỉnh và dữ liệu mới là giả định quan trọng. Độ bao phủ không bảo đảm cho từng căn hoặc từng phân khúc.</div></div>}
       </section></>}
       <footer><div><Building2 size={18}/> <strong>Market Lab</strong><span> · </span>Dự án môn Machine Learning</div><span>Dữ liệu lịch sử · Chỉ phục vụ học tập</span></footer></div></main></div>
+}
+function Explanation({explanation}){
+  const features=[...explanation.features].sort((a,b)=>Math.abs(b.contribution)-Math.abs(a.contribution));
+  return <details className="explanation"><summary>Vì sao mô hình đưa ra giá này?</summary><p>TreeSHAP phân bổ chênh lệch giữa dự đoán và giá trị tham chiếu trên thang log(1 + giá), không phải USD.</p><ul>{features.map(item=><li key={item.feature}><span>{labels[item.feature] || item.feature}</span><strong>{item.contribution>=0?'+':'−'}{Math.abs(item.contribution).toFixed(3)}</strong></li>)}</ul><p>Dấu +/− thể hiện hướng đóng góp vào dự đoán của mô hình, không chứng minh nguyên nhân. Tuổi nhà được tính từ năm xây và năm giao dịch.</p></details>
 }
 function Field({label,unit,wide,children}){return <label className={wide?'field wide':'field'}><span>{label} {unit&&<small>({unit})</small>}</span>{children}</label>}
 function Metric({label,value,note}){return <div className="metric"><span>{label}</span><strong>{value}</strong><small>{note}</small></div>}
 function Info({label,value}){return <div className="info-row"><span>{label}</span><strong>{value}</strong></div>}
 
 createRoot(document.getElementById('root')).render(<App/>);
+
 ````
 
-## `frontend/src/scenarios.js`
+## frontend/src/scenarios.js
+
+SHA-256: `7c4e3cfe8cd3136aeea8f9544b9a28c8b631d03e1ba282405b9d5f4690678edf`
 
 ````javascript
 export const presets = [
@@ -2579,9 +2767,12 @@ export function comparePredictions(reference, current) {
   const difference = current.prediction - reference.prediction;
   return {difference, percent: reference.prediction > 0 ? difference / reference.prediction : null};
 }
+
 ````
 
-## `frontend/src/scenarios.test.js`
+## frontend/src/scenarios.test.js
+
+SHA-256: `ea312d0a95cf7bb5f3a85a4c5aba832d0d311812db1cb0d7df3954ed6205ae92`
 
 ````javascript
 import {test} from 'node:test';
@@ -2602,9 +2793,12 @@ test('comparison reports direction and handles zero references', () => {
   assert.deepEqual(comparePredictions({prediction:0},{prediction:20}),{difference:20,percent:null});
   assert.equal(comparePredictions(null,{prediction:20}),null);
 });
+
 ````
 
-## `frontend/src/style.css`
+## frontend/src/style.css
+
+SHA-256: `9635d3a621cf461c986428dcb2574a5855f0cb8630eae129e8450a476068b7f0`
 
 ````css
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -2642,11 +2836,15 @@ body{background:var(--paper)}
 @media(max-width:680px){.content{padding:16px 16px 0}.topbar{height:56px;padding:0 16px}.crumb,.top-note{font-size:9px}.hero{min-height:0;border-radius:18px}.hero>div:first-child{padding:34px 26px}.hero h1{font-size:36px}.hero p{font-size:14px}.selection{margin-top:30px}.metrics{gap:9px}.metric{padding:16px 13px}.metric strong{font-size:19px}.metric small{font-size:11px}.tabs{display:flex;gap:8px}.tabs button{flex:1 1 42%;text-align:center;padding:10px}.panel{padding:20px}.lab-intro h3{font-size:24px}.lab-intro>div:first-child{padding:24px}.field input,.field select{font-size:16px}}
 @media(max-width:360px){.hero h1{font-size:31px}.metric strong{font-size:17px}.tabs button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.hero-btn{transition:none}.hero-btn:hover{transform:none}}
+.explanation{border-top:1px solid #d1e4cf;margin:0 0 14px;color:#294f3d}.explanation summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:3px}.explanation summary:before{content:'+';font-size:20px;margin-right:8px}.explanation[open] summary:before{content:'−'}.explanation p{font-size:12px;line-height:1.5;color:#4d6857}.explanation ul{list-style:none;padding:0;margin:12px 0}.explanation li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d5e5d2;font-size:13px}.explanation strong{font-variant-numeric:tabular-nums}
+
 ````
 
-## `pipeline/README.md`
+## pipeline/README.md
 
-````markdown
+SHA-256: `7eb0c4d3ccdc89deac7ca0792fe668a3938e4ac94d359af33c1e502b08575fa0`
+
+````text
 # Data pipeline cho Ames và King County
 
 Pipeline xử lý hai bộ dữ liệu lịch sử ban đầu của dự án, **Ames** và **King County**. Dữ liệu đầu vào là hai snapshot cục bộ `data/ames.csv` và `data/king_county.csv`, được kiểm tra bằng `SHA256SUMS`. Đây là dữ liệu lịch sử và pipeline không tự thu thập giá nhà mới.
@@ -2660,22 +2858,28 @@ python -m unittest discover -s pipeline -p 'test*.py' -v
 ```
 
 Xem [hướng dẫn Airflow](airflow/README.md) để chạy tự động theo lịch. Trên macOS, XGBoost có thể cần OpenMP. Không công bố data lake hoặc nạp mô hình joblib không đáng tin cậy.
+
 ````
 
-## `pipeline/airflow/Dockerfile`
+## pipeline/airflow/Dockerfile
 
-````dockerfile
+SHA-256: `a88c8149cf7e30b424aa344a4f5db7cfe0d3324fae151eeacb6a18c9fbed1518`
+
+````text
 FROM apache/airflow:2.10.5-python3.11
 USER root
 RUN python -m venv /opt/mlenv && chown -R airflow:root /opt/mlenv
 USER airflow
 COPY --chown=airflow:root requirements-ml.txt /tmp/requirements-ml.txt
 RUN /opt/mlenv/bin/pip install --no-cache-dir -r /tmp/requirements-ml.txt
+
 ````
 
-## `pipeline/airflow/README.md`
+## pipeline/airflow/README.md
 
-````markdown
+SHA-256: `404050cfbd7f8db8f5bab639ae12677092d3c22917952f08da4ff2f7573c1a83`
+
+````text
 # Airflow + DuckDB: Ames và King County
 
 DAG `residential_market_pipeline` chỉ xử lý **Ames và King County**, là hai thị trường lịch sử ban đầu. Apache Airflow điều phối; PostgreSQL lưu metadata Airflow; Parquet lưu các lớp bronze/silver; DuckDB lưu tổng hợp theo năm; `train.py` hiện có huấn luyện và đánh giá ML cho từng thị trường. Tất cả chạy cục bộ qua Docker Compose.
@@ -2701,9 +2905,12 @@ sed -n 's/^AIRFLOW_ADMIN_PASSWORD=//p' .env
 ```
 
 Trong Airflow, mở DAG `residential_market_pipeline` để xem trạng thái, log, retry hoặc chạy thủ công. Không chia sẻ `.env`. Dừng và giữ dữ liệu bằng `docker compose stop`; khởi động lại bằng `docker compose start`. Tránh `docker compose down -v` nếu cần giữ metadata và log. Data lake chứa các bản ghi giao dịch: cần giữ riêng tư; không đưa lên Git.
+
 ````
 
-## `pipeline/airflow/compose.yaml`
+## pipeline/airflow/compose.yaml
+
+SHA-256: `4c128721f48624ce430f71a480cff92f7e3ba75117a567421b6686615902f6df`
 
 ````yaml
 x-airflow-common: &airflow-common
@@ -2779,9 +2986,12 @@ services:
 volumes:
   postgres_data:
   airflow_logs:
+
 ````
 
-## `pipeline/airflow/dags/property_pipeline.py`
+## pipeline/airflow/dags/property_pipeline.py
+
+SHA-256: `b0ef658217d7704ad3c2e55448d48e81c5047d8050c682b0ec8e4ad4e42f8dcc`
 
 ````python
 """Weekly pipeline for the original Ames and King County datasets."""
@@ -2814,9 +3024,12 @@ with DAG(
                 prior=task
         if previous:previous >> group
         previous=group
+
 ````
 
-## `pipeline/airflow/init_env.py`
+## pipeline/airflow/init_env.py
+
+SHA-256: `5b8e4c58f478b2e76eb0116f427b0020dc7778117499fe4c443c2979d1bacb0c`
 
 ````python
 """Create local Airflow credentials without printing or replacing them."""
@@ -2837,11 +3050,14 @@ else:
     with os.fdopen(fd,'w') as f:
         f.write(''.join(f'{k}={v}\n' for k,v in values.items()))
     print('Created private .env.')
-````
-
-## `pipeline/airflow/requirements-ml.txt`
 
 ````
+
+## pipeline/airflow/requirements-ml.txt
+
+SHA-256: `c2ba466b517f28ddb2f19c5f0ccde99314dbfbe05722f2ca4da2a95b17dff930`
+
+````text
 numpy==1.26.4
 pandas==2.2.3
 pyarrow==17.0.0
@@ -2849,11 +3065,14 @@ scikit-learn==1.5.2
 xgboost-cpu==2.1.3
 joblib==1.4.2
 duckdb==1.1.3
-````
-
-## `pipeline/requirements.txt`
 
 ````
+
+## pipeline/requirements.txt
+
+SHA-256: `d7fd42f4edcb2bd1adb28f9474a67a58047166971b99f2d4bf3c3b282b140f73`
+
+````text
 numpy==1.26.4
 pandas==2.2.3
 pyarrow==17.0.0
@@ -2861,9 +3080,12 @@ scikit-learn==1.5.2
 xgboost==2.1.3
 joblib==1.4.2
 duckdb==1.1.3
+
 ````
 
-## `pipeline/test_us.py`
+## pipeline/test_us.py
+
+SHA-256: `577586939da3feb22143bbabbcd4bf0160bdb039bcd6c770d52e3a4f51a82b9b`
 
 ````python
 import json
@@ -2892,8 +3114,9 @@ class PipelineTests(unittest.TestCase):
                 metrics={'mae':1.,'rmse':2.,'r2':.9,'model':'test','rows':len(x),'fit_rows':100,'calibration_rows':20,'test_rows':20}
                 (us.original.OUT/f'{name}_metrics.json').write_text(json.dumps(metrics))
                 (us.original.OUT/f'{name}_model.joblib').write_bytes(b'test')
-            with patch.object(us.original,'run',side_effect=fake_training):
+            with patch.object(us.original,'run',side_effect=fake_training), patch('cqr.run_cqr') as train_cqr:
                 us.execute('train',market,key)
+                train_cqr.assert_called_once()
             us.execute('warehouse',market,key)
             self.assertTrue(latest.exists())
             db=duckdb.connect(str(Path(tmp)/'us'/'warehouse'/'markets.duckdb'),read_only=True)
@@ -2905,6 +3128,17 @@ class PipelineTests(unittest.TestCase):
             us.execute('ingest',market,'unchanged-run')
             self.assertFalse((path/'ingest.done').exists())
 
+    def test_training_rejects_silver_modified_after_quality(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(us,'LAKE',Path(tmp)):
+            for stage in ('check','ingest','process','quality'):
+                us.execute(stage,'ames','tampered')
+            folder,_=us.paths('ames','tampered')
+            with (folder/'silver.parquet').open('ab') as file:
+                file.write(b'changed')
+            with patch.object(us.original,'run') as train, self.assertRaisesRegex(ValueError,'Silver'):
+                us.execute('train','ames','tampered')
+            train.assert_not_called()
+
     def test_rejects_changed_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(us,'LAKE',Path(tmp)), patch.object(us,'expected_hash',return_value='0'*64):
             with self.assertRaisesRegex(ValueError,'SHA256SUMS'):
@@ -2912,9 +3146,12 @@ class PipelineTests(unittest.TestCase):
             _,latest=us.paths('king_county','changed');self.assertFalse(latest.exists())
 
 if __name__=='__main__':unittest.main()
+
 ````
 
-## `pipeline/us.py`
+## pipeline/us.py
+
+SHA-256: `3b57c7d9828cc8546cac8b0c72c2f8690bd099666173fb81a1605f11953b86ce`
 
 ````python
 """Airflow stages for the two original historical US datasets."""
@@ -2972,7 +3209,7 @@ def execute(stage,market,run_key):
         if statefile.exists():return
         source=ROOT/'data'/f'{market}.csv';sha=digest(source)
         if sha!=expected_hash(market):raise ValueError('Nguồn dữ liệu không khớp SHA256SUMS.')
-        code={str(p.relative_to(ROOT)):digest(p) for p in [Path(__file__).resolve(),ROOT/'train.py',ROOT/'features.py']}
+        code={str(p.relative_to(ROOT)):digest(p) for p in [Path(__file__).resolve(),ROOT/'train.py',ROOT/'cqr.py',ROOT/'features.py']}
         prev=json.loads(latest.read_text()) if latest.exists() else {}
         state={'market':market,'run_key':run_key,'sha256':sha,'code_sha256':code,'unchanged':sha==prev.get('sha256') and code==prev.get('code_sha256'),'status':'checked'}
         save(statefile,state);return
@@ -3011,17 +3248,22 @@ def execute(stage,market,run_key):
         silver=folder/'silver.parquet'
         if digest(silver)!=state['silver_sha256']:raise ValueError('Silver không khớp checksum.')
         frame=pd.read_parquet(silver)
-        if len(frame)<100 or frame.target.isna().any() or (frame.target<=0).any() or frame.group_id.isna().any():raise ValueError('Không đạt kiểm tra chất lượng.')
+        if len(frame)<100 or not np.isfinite(frame.target).all() or np.isinf(frame[original.FEATURES[:-1]].to_numpy(dtype=float)).any() or (frame.target<=0).any() or frame.group_id.isna().any():raise ValueError('Không đạt kiểm tra chất lượng.')
         fit,cal,test=original.split_groups(frame[original.FEATURES],frame.target,frame.group_id.to_numpy())
         if min(len(fit),len(cal),len(test))==0:raise ValueError('Không đủ dữ liệu để chia tập.')
         state['quality']={'rows':len(frame),'fit_rows':len(fit),'calibration_rows':len(cal),'test_rows':len(test)}
     elif stage=='train':
+        if digest(folder/'silver.parquet')!=state['silver_sha256']:
+            raise ValueError('Silver thay đổi sau bước kiểm tra chất lượng.')
         frame=pd.read_parquet(folder/'silver.parquet')
         out=folder/'gold';out.mkdir(mode=0o700,exist_ok=True)
         prev_out,prev_loader=original.OUT,original.load_data
         original.OUT=out
         original.load_data=lambda name: (frame[original.FEATURES].copy(),frame.target.copy(),frame.group_id.to_numpy()) if name==market else (_ for _ in ()).throw(ValueError('Unknown market'))
-        try:original.run(market)
+        try:
+            original.run(market)
+            from cqr import run_cqr
+            run_cqr(market, loader=original.load_data, output=out)
         finally:original.OUT,original.load_data=prev_out,prev_loader
         metrics=json.loads((out/f'{market}_metrics.json').read_text())
         if not all(np.isfinite(metrics[k]) for k in ['mae','rmse','r2']):raise ValueError('Chỉ số mô hình không hợp lệ.')
@@ -3058,4 +3300,423 @@ def main():
     print(args.market,args.stage,'OK',flush=True)
 
 if __name__=='__main__':main()
+
+````
+
+## prepare_deploy.py
+
+SHA-256: `e9e03e805efa05dee0f524eaa69c2316cd2a679226915991e515ab8b4fb92073`
+
+````python
+"""Validate trained artifacts, then synchronize the two standalone API packages."""
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+
+from backend.api import load_market
+from cqr import bounds
+from train import ROOT, conformal_radius, load_data, scores, split_groups
+
+MARKETS = ('ames', 'king_county')
+
+
+def validate_market(art, name):
+    data = load_market(art, name)
+    x, y, groups = load_data(name)
+    fit, cal, test = split_groups(x, y, groups)
+    for field, expected in {'rows':len(x), 'fit_rows':len(fit), 'calibration_rows':len(cal), 'test_rows':len(test)}.items():
+        if data['metrics'][field] != expected:
+            raise ValueError(f'{name}: inconsistent {field}')
+    model = joblib.load(art / f'{name}_model.joblib')
+    predicted = model.predict(x.iloc[test])
+    saved = pd.read_csv(art / f'{name}_test_predictions.csv')
+    np.testing.assert_allclose(saved.actual, y.iloc[test], rtol=1e-10)
+    np.testing.assert_allclose(saved.predicted, predicted, rtol=1e-6)
+    for field, value in scores(y.iloc[test], predicted).items():
+        np.testing.assert_allclose(data['metrics'][field], value, rtol=1e-6)
+    radius = conformal_radius(np.abs(y.iloc[cal].to_numpy() - model.predict(x.iloc[cal])))
+    np.testing.assert_allclose(data['metrics']['interval_radius'], radius, rtol=1e-6)
+    np.testing.assert_allclose(data['metrics']['coverage'], np.mean(np.abs(y.iloc[test]-predicted) <= radius))
+    quantiles = [joblib.load(art / f'{name}_cqr_{side}.joblib') for side in ('lower', 'upper')]
+    lo, hi = bounds(*(m.predict(x.iloc[cal]) for m in quantiles), 0)
+    correction = max(0., conformal_radius(np.maximum(lo-y.iloc[cal], y.iloc[cal]-hi)))
+    np.testing.assert_allclose(data['cqr']['correction'], correction, rtol=1e-6)
+    lo, hi = bounds(*(m.predict(x.iloc[test]) for m in quantiles), correction)
+    np.testing.assert_allclose(data['cqr']['coverage'], np.mean((y.iloc[test]>=lo)&(y.iloc[test]<=hi)))
+    np.testing.assert_allclose(data['cqr']['mean_width'], np.mean(hi-lo), rtol=1e-6)
+    segments = pd.qcut(y.iloc[test].to_numpy(), 4, labels=['low','medium_low','medium_high','high'])
+    for label, saved_segment in zip(segments.categories, data['cqr']['segments']):
+        mask = segments == label
+        if saved_segment['segment'] != label or saved_segment['count'] != int(mask.sum()):
+            raise ValueError(f'{name}: inconsistent CQR segment')
+        np.testing.assert_allclose(saved_segment['coverage'], np.mean(((y.iloc[test].to_numpy()>=lo)&(y.iloc[test].to_numpy()<=hi))[mask]))
+        np.testing.assert_allclose(saved_segment['mean_width'], np.mean((hi-lo)[mask]), rtol=1e-6)
+    if len(data['cqr']['segments']) != 4:
+        raise ValueError(f'{name}: incomplete CQR segments')
+    return data
+
+
+def prepare(art=ROOT / 'artifacts', destinations=None):
+    art = Path(art)
+    destinations = destinations or [ROOT/'backend', ROOT/'backend-vercel']
+    # Check every market before modifying either deployment package.
+    markets = {name: validate_market(art, name) for name in MARKETS}
+    for destination in map(Path, destinations):
+        output = destination / 'artifacts'
+        output.mkdir(parents=True, exist_ok=True)
+        for name, data in markets.items():
+            (output/f'{name}_market.json').write_text(json.dumps(data, ensure_ascii=False, allow_nan=False), encoding='utf-8')
+            for suffix in ('model.joblib', 'cqr.json', 'cqr_lower.joblib', 'cqr_upper.joblib'):
+                shutil.copy2(art/f'{name}_{suffix}', output/f'{name}_{suffix}')
+        for source in (ROOT/'backend'/'api.py', ROOT/'features.py'):
+            target = destination/source.name
+            if source.resolve() != target.resolve():
+                shutil.copy2(source, target)
+        files = [destination/'api.py', destination/'features.py', *sorted(output.glob('*_market.json')),
+                 *sorted(output.glob('*_model.joblib')), *sorted(output.glob('*_cqr*'))]
+        manifest = {p.relative_to(destination).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+        (output/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+        print(f'{destination.name}: validated and synchronized {len(manifest)} files')
+
+
+if __name__ == '__main__':
+    prepare()
+
+````
+
+## requirements-dev.txt
+
+SHA-256: `4b9f52905c686448684042367049fdd63cb1459033b3d54d9e490927708e97c1`
+
+````text
+-r backend/requirements.txt
+-r pipeline/requirements.txt
+httpx==0.27.2
+
+````
+
+## test_high_price_analysis.py
+
+SHA-256: `908e6e7ba147ce38fc167ef0f1eea1c697b0cf5f95bc9a21e058c1e7c64bf7ae`
+
+````python
+import unittest
+
+from analyze_high_price import quantile, summarize
+
+
+class HighPriceAnalysisTest(unittest.TestCase):
+    def test_group_boundaries_and_error_sign(self):
+        rows = [{'actual': value, 'predicted': value - 1, 'covered': value < 4}
+                for value in (1, 2, 3, 4)]
+        self.assertEqual(quantile([1, 2, 3, 4], .25), 1.75)
+        _, groups = summarize(rows, 'actual')
+        self.assertEqual([group['n'] for group in groups], [1, 1, 1, 1])
+        self.assertTrue(all(group['bias'] == -1 for group in groups))
+        self.assertEqual(groups[-1]['coverage'], 0)
+
+    def test_tied_values_are_not_split(self):
+        rows = [{'actual': 5, 'predicted': 5, 'covered': True} for _ in range(4)]
+        _, groups = summarize(rows, 'actual')
+        self.assertEqual(groups[0]['n'], 4)
+        self.assertEqual(groups[1:], [None, None, None])
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+````
+
+## test_project.py
+
+SHA-256: `fedfe21ad5079c3b0effc31de44b835d7986f3e89effd8b2f4bcbf60f70d1d45`
+
+````python
+import json
+import unittest
+from unittest.mock import patch
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import Ridge
+from train import ROOT, load_data, make_model, scores, split_groups, temporal_split, conformal_radius
+from features import engineer
+from cqr import bounds
+
+class ProjectTest(unittest.TestCase):
+    def test_split_and_temporal_isolation(self):
+        for name in ('ames', 'king_county'):
+            x, y, groups = load_data(name)
+            fit, cal, test = split_groups(x, y, groups)
+            self.assertEqual(len(fit) + len(cal) + len(test), len(x))
+            self.assertFalse(set(groups[fit]) & set(groups[cal]))
+            self.assertFalse(set(groups[fit]) & set(groups[test]))
+            self.assertFalse(set(groups[cal]) & set(groups[test]))
+            past, future = temporal_split(x, groups)
+            self.assertLess(x.iloc[past].sale_year.max(), x.iloc[future].sale_year.min())
+            self.assertFalse(set(groups[past]) & set(groups[future]))
+
+    def test_engineering_and_unknown_location(self):
+        x, y, _ = load_data('ames')
+        self.assertTrue((engineer(x).house_age >= 0).all())
+        model = make_model(Ridge()).fit(x.iloc[:250], y.iloc[:250])
+        sample = x.iloc[:2].copy()
+        sample.loc[sample.index[0], 'location'] = 'unseen-location'
+        sample.loc[sample.index[1], 'location'] = np.nan
+        self.assertTrue(np.isfinite(model.predict(sample)).all())
+
+    def test_conformal_quantile(self):
+        self.assertEqual(conformal_radius(np.arange(1, 10)), 9)
+        self.assertTrue(np.isinf(conformal_radius(np.array([1, 2]))))
+        with self.assertRaises(ValueError):
+            conformal_radius(np.array([]))
+
+    def test_invalid_training_and_calibration_values_are_rejected(self):
+        for value in (float('nan'), float('inf')):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                conformal_radius([1., value])
+            with self.assertRaises(ValueError):
+                scores([1.], [value])
+            with self.assertRaises(ValueError):
+                bounds([1.], [value], 0.)
+        with self.assertRaises(ValueError):
+            bounds([1.], [2.], -1.)
+        raw = pd.read_csv(ROOT / 'data/ames.csv').iloc[:3].copy().astype({'Sale_Price':float, 'Gr_Liv_Area':float})
+        raw.loc[raw.index[0], 'Sale_Price'] = np.inf
+        with patch('train.pd.read_csv', return_value=raw), self.assertRaises(ValueError):
+            load_data('ames')
+        raw.loc[raw.index[0], 'Sale_Price'] = 100.
+        raw.loc[raw.index[0], 'Gr_Liv_Area'] = np.inf
+        with patch('train.pd.read_csv', return_value=raw), self.assertRaises(ValueError):
+            load_data('ames')
+
+    def test_cqr_bounds_and_saved_coverage(self):
+        lower, upper = bounds(np.array([20., 2.]), np.array([10., 5.]), 3.)
+        np.testing.assert_array_equal(lower, [7., 0.])
+        np.testing.assert_array_equal(upper, [23., 8.])
+        for name in ('ames', 'king_county'):
+            x, y, groups = load_data(name)
+            _, _, test = split_groups(x, y, groups)
+            lower_model = joblib.load(ROOT / 'artifacts' / f'{name}_cqr_lower.joblib')
+            upper_model = joblib.load(ROOT / 'artifacts' / f'{name}_cqr_upper.joblib')
+            metrics = json.loads((ROOT / 'artifacts' / f'{name}_cqr.json').read_text())
+            lo, hi = bounds(lower_model.predict(x.iloc[test]), upper_model.predict(x.iloc[test]), metrics['correction'])
+            self.assertTrue(np.all(lo <= hi))
+            self.assertAlmostEqual(np.mean((y.iloc[test] >= lo) & (y.iloc[test] <= hi)), metrics['coverage'])
+
+    def test_saved_models_match_test_results(self):
+        for name in ('ames', 'king_county'):
+            x, y, groups = load_data(name)
+            _, _, test = split_groups(x, y, groups)
+            model = joblib.load(ROOT / 'artifacts' / f'{name}_model.joblib')
+            metrics = json.loads((ROOT / 'artifacts' / f'{name}_metrics.json').read_text())
+            saved = pd.read_csv(ROOT / 'artifacts' / f'{name}_test_predictions.csv')
+            predicted = model.predict(x.iloc[test])
+            np.testing.assert_allclose(predicted, saved.predicted, rtol=1e-6)
+            self.assertAlmostEqual(scores(y.iloc[test], predicted)['mae'], metrics['mae'], places=4)
+            self.assertAlmostEqual(np.mean(np.abs(predicted-y.iloc[test].to_numpy()) <= metrics['interval_radius']), metrics['coverage'])
+
+if __name__ == '__main__':
+    unittest.main()
+
+````
+
+## test_release.py
+
+SHA-256: `5fdc3c0fce7c1d7af1cb8dde529f883228a1753493969d6b0258da6ff481f655`
+
+````python
+import hashlib
+import json
+import tempfile
+import unittest
+from copy import deepcopy
+from pathlib import Path
+from unittest.mock import patch
+
+import prepare_deploy as release
+
+
+class ReleaseTest(unittest.TestCase):
+    def test_verified_bundle_has_matching_manifest(self):
+        with tempfile.TemporaryDirectory() as folder:
+            destination = Path(folder)/'package'
+            release.prepare(destinations=[destination])
+            manifest = json.loads((destination/'artifacts/manifest.json').read_text())
+            for name, expected in manifest.items():
+                self.assertEqual(hashlib.sha256((destination/name).read_bytes()).hexdigest(), expected)
+            self.assertIn('interval_mean_width', json.loads((destination/'artifacts/ames_market.json').read_text())['metrics'])
+
+    def test_inconsistent_metadata_blocks_packaging(self):
+        data = deepcopy(release.load_market(release.ROOT/'artifacts','ames'))
+        data['cqr']['correction'] += 100.
+        with tempfile.TemporaryDirectory() as folder, patch.object(release,'load_market',return_value=data):
+            destination = Path(folder)/'package'
+            with self.assertRaises(AssertionError):
+                release.prepare(destinations=[destination])
+            self.assertFalse(destination.exists())
+
+    def test_corrupt_segment_metrics_are_rejected(self):
+        data = deepcopy(release.load_market(release.ROOT/'artifacts','ames'))
+        data['cqr']['segments'][0]['coverage'] = 0.
+        with patch.object(release, 'load_market', return_value=data), self.assertRaises(AssertionError):
+            release.validate_market(release.ROOT/'artifacts', 'ames')
+
+````
+
+## train.py
+
+SHA-256: `9647c4461e9f2aae3e37d88532d93ef99bf3c7fe4ef075fa217de50c2979f417`
+
+````python
+from pathlib import Path
+import json
+import numpy as np
+import pandas as pd
+import joblib
+from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.dummy import DummyRegressor
+from sklearn.impute import SimpleImputer
+from sklearn.inspection import permutation_importance
+from sklearn.linear_model import Ridge
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.model_selection import GroupKFold, GroupShuffleSplit, cross_validate
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler, FunctionTransformer
+from xgboost import XGBRegressor
+from features import engineer
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / 'artifacts'
+SEED = 42
+FEATURES = ['living_area', 'lot_area', 'bedrooms', 'bathrooms', 'year_built', 'sale_year', 'location']
+
+def load_data(name):
+    if name == 'ames':
+        d = pd.read_csv(ROOT / 'data/ames.csv')
+        x = d[['Gr_Liv_Area','Lot_Area','Bedroom_AbvGr','Full_Bath','Year_Built','Year_Sold','Neighborhood']].copy()
+        y = d['Sale_Price']
+        groups = np.arange(len(d))
+    elif name == 'king_county':
+        d = pd.read_csv(ROOT / 'data/king_county.csv')
+        d['sale_year'] = pd.to_numeric(d['date'].astype(str).str[:4])
+        x = d[['sqft_living','sqft_lot','bedrooms','bathrooms','yr_built','sale_year','zipcode']].copy()
+        y = d['price']
+        groups = d['id'].to_numpy()
+    else:
+        raise ValueError(f'Unknown dataset: {name}')
+    if not np.isfinite(y).all() or (y <= 0).any() or pd.isna(groups).any():
+        raise ValueError(f'{name}: missing group/price or non-positive price')
+    x.columns = FEATURES
+    numeric = x[FEATURES[:-1]].to_numpy(dtype=float)
+    if np.isinf(numeric).any() or x.isna().all().any():
+        raise ValueError(f'{name}: infinite inputs or entirely missing feature')
+    x['location'] = x['location'].map(lambda value: str(value) if pd.notna(value) else np.nan)
+    return x, y, groups
+
+def make_model(model):
+    pre = ColumnTransformer([
+        ('num', Pipeline([('impute', SimpleImputer(strategy='median')), ('scale', StandardScaler())]), FEATURES[:-1] + ['house_age']),
+        ('cat', Pipeline([('impute', SimpleImputer(strategy='most_frequent')), ('encode', OneHotEncoder(handle_unknown='ignore'))]), ['location'])
+    ])
+    return TransformedTargetRegressor(regressor=Pipeline([
+        ('features', FunctionTransformer(engineer, validate=False)), ('preprocess', pre), ('model', model)
+    ]), func=np.log1p, inverse_func=np.expm1)
+
+def scores(y, pred):
+    if not np.isfinite(y).all() or not np.isfinite(pred).all():
+        raise ValueError('Non-finite targets or predictions')
+    return {'rmse': float(np.sqrt(mean_squared_error(y, pred))), 'mae': float(mean_absolute_error(y, pred)), 'r2': float(r2_score(y, pred))}
+
+def split_groups(x, y, groups):
+    development, test = next(GroupShuffleSplit(n_splits=1, test_size=.2, random_state=SEED).split(x, y, groups))
+    fit_local, cal_local = next(GroupShuffleSplit(n_splits=1, test_size=.2, random_state=SEED+1).split(x.iloc[development], y.iloc[development], groups[development]))
+    return development[fit_local], development[cal_local], test
+
+def conformal_radius(residuals, alpha=.1):
+    residuals = np.asarray(residuals, dtype=float)
+    if residuals.ndim != 1 or residuals.size == 0 or not np.isfinite(residuals).all() or not 0 < alpha < 1:
+        raise ValueError('Calibration residuals and alpha must be valid')
+    rank = int(np.ceil((len(residuals)+1)*(1-alpha)))
+    # For tiny calibration samples the finite-sample conformal interval is infinite.
+    if rank > len(residuals):
+        return float('inf')
+    return float(np.partition(residuals, rank-1)[rank-1])
+
+def temporal_split(x, groups):
+    last_year = int(x.sale_year.max())
+    test = np.flatnonzero(x.sale_year.to_numpy() == last_year)
+    fit = np.flatnonzero((x.sale_year.to_numpy() < last_year) & ~np.isin(groups, groups[test]))
+    return fit, test
+
+def run(name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    x, y, groups = load_data(name)
+    fit, cal, test = split_groups(x, y, groups)
+    candidates = {
+        'Median baseline': DummyRegressor(strategy='median'),
+        'Ridge': Ridge(alpha=10.0),
+        'Random Forest': RandomForestRegressor(n_estimators=80, min_samples_leaf=3, max_features=.8, n_jobs=2, random_state=SEED),
+        'XGBoost': XGBRegressor(n_estimators=250, max_depth=4, learning_rate=.05, subsample=.85, colsample_bytree=.85, n_jobs=2, random_state=SEED),
+        'XGBoost (depth 3)': XGBRegressor(n_estimators=250, max_depth=3, learning_rate=.05, subsample=.85, colsample_bytree=.85, n_jobs=2, random_state=SEED),
+    }
+    cv = GroupKFold(n_splits=5)
+    rows = []
+    for label, estimator in candidates.items():
+        print(f'{name}: {label}', flush=True)
+        cvresult = cross_validate(make_model(estimator), x.iloc[fit], y.iloc[fit], groups=groups[fit], cv=cv,
+                                  scoring={'rmse':'neg_root_mean_squared_error','mae':'neg_mean_absolute_error','r2':'r2'}, n_jobs=1)
+        rows.append({'model':label, 'cv_rmse':float(-cvresult['test_rmse'].mean()), 'cv_rmse_std':float(cvresult['test_rmse'].std()), 'cv_mae':float(-cvresult['test_mae'].mean()), 'cv_r2':float(cvresult['test_r2'].mean())})
+    results = pd.DataFrame(rows).sort_values('cv_rmse')
+    winner = results.iloc[0]['model']
+    model = make_model(candidates[winner]).fit(x.iloc[fit], y.iloc[fit])
+    residuals = np.abs(y.iloc[cal].to_numpy() - model.predict(x.iloc[cal]))
+    radius = conformal_radius(residuals)
+    pred = model.predict(x.iloc[test])
+    metrics = scores(y.iloc[test], pred)
+    metrics.update({'model':winner, 'rows':len(x), 'fit_rows':len(fit), 'calibration_rows':len(cal), 'test_rows':len(test), 'interval_radius':radius, 'coverage':float(np.mean(np.abs(y.iloc[test].to_numpy()-pred)<=radius)), 'median_price':float(y.median()), 'year_min':int(x.sale_year.min()), 'year_max':int(x.sale_year.max()), 'locations':sorted(x.iloc[fit].location.dropna().unique().tolist()), 'ranges': {col: [float(x.iloc[fit][col].quantile(.01)), float(x.iloc[fit][col].quantile(.99))] for col in FEATURES[:-1]}})
+    errors = x.iloc[test].copy()
+    errors['actual'] = y.iloc[test].to_numpy(); errors['predicted'] = pred
+    errors['error'] = errors['predicted'] - errors['actual']
+    errors['covered'] = errors['error'].abs() <= radius
+    errors.to_csv(OUT / f'{name}_test_predictions.csv', index=False)
+    # Permutation uses a sample of the untouched test set only after selection.
+    sample = np.random.RandomState(SEED).choice(len(test), min(500,len(test)), replace=False)
+    importance = permutation_importance(model, x.iloc[test].iloc[sample], y.iloc[test].iloc[sample], scoring='neg_mean_absolute_error', n_repeats=5, random_state=SEED, n_jobs=1)
+    pd.DataFrame({'feature':FEATURES,'importance':importance.importances_mean,'std':importance.importances_std}).sort_values('importance',ascending=False).to_csv(OUT / f'{name}_importance.csv',index=False)
+    results.to_csv(OUT / f'{name}_cv.csv', index=False)
+    profile = {'rows':len(x), 'missing_features':x.isna().sum().to_dict(),
+               'missing_targets':int(y.isna().sum()), 'nonpositive_prices':int((y <= 0).sum()),
+               'built_after_sale':int((x.year_built > x.sale_year).sum()),
+               'repeated_group_rows':int(len(groups)-len(np.unique(groups))),
+               'zero_bedrooms':int((x.bedrooms == 0).sum()),
+               'price_quantiles':{str(k):float(v) for k,v in y.quantile([0,.25,.5,.75,1]).items()}}
+    (OUT / f'{name}_data_profile.json').write_text(json.dumps(profile, indent=2))
+    pd.DataFrame({'year':x.sale_year, 'price':y}).groupby('year').price.agg(['size','median','mean']).reset_index().to_csv(OUT / f'{name}_yearly.csv', index=False)
+    # This fixed-configuration diagnostic reuses previously examined data.
+    last_year = int(x.sale_year.max())
+    temporal_fit, temporal_test = temporal_split(x, groups)
+    temporal_model = make_model(XGBRegressor(n_estimators=250, max_depth=4, learning_rate=.05, subsample=.85, colsample_bytree=.85, n_jobs=2, random_state=SEED))
+    temporal_model.fit(x.iloc[temporal_fit], y.iloc[temporal_fit])
+    temporal_scores = scores(y.iloc[temporal_test], temporal_model.predict(x.iloc[temporal_test]))
+    temporal_scores.update({'test_year':last_year, 'train_rows':len(temporal_fit), 'test_rows':len(temporal_test), 'excluded_repeat_rows':int((x.sale_year < last_year).sum() - len(temporal_fit))})
+    (OUT / f'{name}_temporal.json').write_text(json.dumps(temporal_scores, indent=2))
+    (OUT / f'{name}_metrics.json').write_text(json.dumps(metrics, indent=2))
+    joblib.dump(model, OUT / f'{name}_model.joblib', compress=3)
+    print(name, json.dumps({k:v for k,v in metrics.items() if k!='locations'}), flush=True)
+
+if __name__ == '__main__':
+    OUT.mkdir(exist_ok=True)
+    for dataset in ['ames','king_county']:
+        run(dataset)
+    from cqr import run_cqr
+    for dataset in ['ames','king_county']:
+        run_cqr(dataset)
+
 ````
